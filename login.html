@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Client Login | GreenSol Services</title>
+  <meta name="description" content="Sign in to the GreenSol client portal to track projects, upload files and download stamped plan sets.">
+  <meta name="theme-color" content="#0B1F3A">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="login" data-no-fab class="bg-white font-sans text-slate-600 antialiased">
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <div class="grid min-h-screen lg:grid-cols-2">
+    <!-- LEFT: form -->
+    <div class="flex flex-col px-5 py-6 sm:px-10 lg:px-16">
+      <div class="flex items-center justify-between gap-4">
+        <a href="index.html" class="hit rounded-lg" aria-label="GreenSol Services, home" data-logo></a>
+        <a href="index.html" class="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-slate-600 transition hover:text-navy-900"><i data-icon="arrow-left" class="h-4 w-4"></i> Back to website</a>
+      </div>
+
+      <main id="main" class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-8 sm:py-12">
+        <h1 class="font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">Welcome back</h1>
+        <p class="mt-2 text-slate-600">Sign in to track projects, upload files and download stamped plan sets.</p>
+
+        <div class="mt-6 flex gap-3 rounded-2xl bg-sun-50 p-4 text-sm text-sun-900 ring-1 ring-sun-200">
+          <i data-icon="info" class="mt-0.5 h-5 w-5 shrink-0 text-sun-700"></i>
+          <p><strong>Demo portal:</strong> any email and password will work.
+            <button type="button" id="fill-demo" class="hit font-semibold underline underline-offset-2 hover:text-sun-800">Fill in a demo login</button></p>
+        </div>
+
+        <form id="login-form" class="mt-8 space-y-5" novalidate>
+          <div class="field">
+            <label for="email" class="field-label">Work email</label>
+            <input id="email" name="email" type="email" autocomplete="email" class="input" placeholder="you@company.com">
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <div class="flex items-center justify-between">
+              <label for="password" class="field-label">Password</label>
+              <button type="button" id="forgot" class="hit mb-1.5 text-sm font-semibold text-brand-700 transition hover:text-brand-800">Forgot password?</button>
+            </div>
+            <div class="relative">
+              <input id="password" name="password" type="password" autocomplete="current-password" class="input pr-12" placeholder="Enter your password">
+              <button type="button" id="toggle-pw" class="touch-target absolute right-0.5 top-1/2 grid h-11 w-11 -translate-y-1/2 sm:right-1.5 sm:h-10 sm:w-10 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-navy-900" aria-label="Show password" aria-pressed="false"><i data-icon="eye" class="h-5 w-5"></i></button>
+            </div>
+            <p class="field-error"></p>
+          </div>
+          <label class="touch-target flex cursor-pointer items-center gap-3 text-sm text-slate-600 max-sm:min-h-[44px]">
+            <input type="checkbox" name="remember" class="checkbox" checked> Keep me signed in
+          </label>
+          <button type="submit" class="btn btn-primary btn-lg w-full">Sign in <i data-icon="arrow-right" class="arrow h-5 w-5"></i></button>
+        </form>
+
+        <p class="mt-8 text-center text-sm text-slate-600">New to GreenSol? <a href="quote.html" class="hit font-semibold text-brand-700 transition hover:text-brand-800">Get a free quote</a></p>
+      </main>
+
+      <p class="text-xs text-slate-500">© <span data-year></span> GreenSol Services · <a href="legal.html#privacy" class="hit hover:text-navy-900">Privacy</a> · <a href="legal.html#terms" class="hit hover:text-navy-900">Terms</a></p>
+    </div>
+
+    <!-- RIGHT: brand panel -->
+    <div class="relative isolate hidden overflow-hidden bg-navy-900 lg:block">
+      <img data-img="login" data-w="1100" data-h="1340" data-q="60" alt="Aerial view of rows of solar panels on a large solar farm" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-50" loading="lazy" decoding="async">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950 via-navy-900/80 to-navy-900/30"></div>
+      <div class="flex h-full flex-col justify-end p-12 xl:p-16">
+        <p class="eyebrow eyebrow-light">Client portal</p>
+        <h2 class="mt-4 max-w-md font-display text-4xl font-bold leading-tight text-white">Every project. One dashboard.</h2>
+        <ul class="mt-8 space-y-4 text-slate-200">
+          <li class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-brand-500/20 text-brand-300"><i data-icon="activity" class="h-4 w-4"></i></span> Live status from design to approval</li>
+          <li class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-brand-500/20 text-brand-300"><i data-icon="cloud-upload" class="h-4 w-4"></i></span> Upload files and message your team</li>
+          <li class="flex items-center gap-3"><span class="grid h-8 w-8 place-items-center rounded-full bg-brand-500/20 text-brand-300"><i data-icon="download" class="h-4 w-4"></i></span> Download stamped plan sets anytime</li>
+        </ul>
+        <figure id="login-quote" class="mt-10 rounded-2xl bg-white/10 p-6 ring-1 ring-white/15 backdrop-blur"></figure>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/login.js"></script>
+</body>
+</html>

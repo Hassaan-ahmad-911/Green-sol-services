@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Client Portal | GreenSol Services</title>
+  <meta name="description" content="GreenSol client portal: track projects, upload documents and download stamped plan sets.">
+  <meta name="theme-color" content="#0B1F3A">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Demo "auth": send visitors to the login page if they haven't signed in -->
+  <script>try { if (!localStorage.getItem('gs_portal_user')) location.replace('login.html'); } catch (e) { /* storage blocked: show demo anyway */ }</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="dashboard" data-no-fab class="bg-slate-50 font-sans text-slate-600 antialiased">
+  <a href="#view" class="skip-link">Skip to content</a>
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside id="sidebar" class="sidebar fixed inset-y-0 left-0 z-50 flex w-[272px] -translate-x-full flex-col border-r border-slate-200 bg-white lg:translate-x-0" aria-label="Portal navigation">
+    <div class="flex h-16 shrink-0 items-center justify-between border-b border-slate-100 px-5">
+      <a href="index.html" class="hit rounded-lg" aria-label="GreenSol Services website" data-logo></a>
+      <button type="button" class="grid h-11 w-11 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 lg:hidden" aria-label="Close menu" data-sidebar-close><i data-icon="x" class="h-5 w-5"></i></button>
+    </div>
+    <div class="p-4">
+      <a href="quote.html?from=portal" class="btn btn-primary w-full"><i data-icon="plus" class="h-5 w-5"></i> New Order</a>
+    </div>
+    <nav class="flex-1 space-y-1 overflow-y-auto px-3 pb-4" aria-label="Portal">
+      <p class="px-3 pb-2 pt-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Workspace</p>
+      <a href="#overview" class="side-link" data-nav="overview"><i data-icon="dashboard" class="h-5 w-5"></i> Overview</a>
+      <a href="#projects" class="side-link" data-nav="projects"><i data-icon="folder" class="h-5 w-5"></i> Projects <span id="nav-count" class="ml-auto rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600"></span></a>
+      <a href="#documents" class="side-link" data-nav="documents"><i data-icon="file-text" class="h-5 w-5"></i> Documents</a>
+      <a href="#billing" class="side-link" data-nav="billing"><i data-icon="credit-card" class="h-5 w-5"></i> Billing</a>
+      <a href="#support" class="side-link" data-nav="support"><i data-icon="headset" class="h-5 w-5"></i> Support</a>
+      <p class="px-3 pb-2 pt-5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Account</p>
+      <a href="#settings" class="side-link" data-nav="settings"><i data-icon="settings" class="h-5 w-5"></i> Settings</a>
+      <a href="index.html" class="side-link"><i data-icon="home" class="h-5 w-5"></i> Back to website</a>
+    </nav>
+    <div class="shrink-0 border-t border-slate-100 p-4">
+      <div id="pm-card" class="rounded-2xl bg-mist p-4"></div>
+    </div>
+  </aside>
+  <div class="menu-overlay fixed inset-0 z-40 bg-navy-950/40 backdrop-blur-sm lg:hidden" data-sidebar-overlay hidden></div>
+
+  <!-- ===================== MAIN COLUMN ===================== -->
+  <div class="lg:pl-[272px]">
+    <header class="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur sm:px-6 lg:px-8">
+      <button type="button" class="grid h-11 w-11 place-items-center rounded-lg text-navy-900 transition hover:bg-slate-100 lg:hidden" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false" data-sidebar-open><i data-icon="menu" class="h-6 w-6"></i></button>
+
+      <form id="search-form" class="relative hidden max-w-md flex-1 md:block" role="search">
+        <label for="global-search" class="sr-only">Search projects</label>
+        <i data-icon="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+        <input id="global-search" type="search" autocomplete="off" placeholder="Search projects, addresses or IDs…" class="touch-target input min-h-[42px] rounded-xl bg-slate-50 py-2 pl-10 text-sm">
+      </form>
+
+      <div class="ml-auto flex items-center gap-1 sm:gap-2">
+        <a href="#projects" class="grid h-11 w-11 place-items-center rounded-lg text-slate-600 transition hover:bg-slate-100 md:hidden" aria-label="Search projects"><i data-icon="search" class="h-5 w-5"></i></a>
+        <span class="hidden items-center gap-1.5 rounded-full bg-sun-50 px-2.5 py-1 text-xs font-semibold text-sun-800 ring-1 ring-sun-200 sm:inline-flex"><span class="h-1.5 w-1.5 rounded-full bg-sun-500"></span> Demo mode</span>
+
+        <div class="relative" data-dropdown>
+          <button type="button" class="relative grid h-11 w-11 place-items-center rounded-lg text-slate-600 transition hover:bg-slate-100 lg:h-10 lg:w-10" aria-label="Notifications" aria-expanded="false" aria-haspopup="true" data-dropdown-trigger>
+            <i data-icon="bell" class="h-5 w-5"></i>
+            <span id="notif-dot" class="absolute right-2 top-2 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span>
+          </button>
+          <div id="notif-panel" class="dropdown absolute right-0 top-full z-40 mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl max-sm:fixed max-sm:inset-x-3 max-sm:top-[4.5rem] max-sm:mt-0 max-sm:w-auto border border-slate-200 bg-white p-2 shadow-lift" data-dropdown-panel></div>
+        </div>
+
+        <div class="relative" data-dropdown>
+          <button type="button" class="flex items-center gap-2.5 rounded-xl p-1 transition hover:bg-slate-100 max-lg:min-h-[44px] max-lg:min-w-[44px] max-lg:justify-center sm:pr-2" aria-label="Account menu" aria-expanded="false" aria-haspopup="true" data-dropdown-trigger>
+            <span id="user-avatar"></span>
+            <span class="hidden text-left sm:block">
+              <span id="user-name" class="block text-sm font-semibold leading-tight text-navy-900"></span>
+              <span id="user-company" class="block text-xs text-slate-500"></span>
+            </span>
+            <i data-icon="chevron-down" class="hidden h-4 w-4 text-slate-400 sm:block"></i>
+          </button>
+          <div class="dropdown absolute right-0 top-full z-40 mt-2 w-60 rounded-2xl max-sm:fixed max-sm:inset-x-3 max-sm:top-[4.5rem] max-sm:mt-0 max-sm:w-auto border border-slate-200 bg-white p-2 shadow-lift" data-dropdown-panel>
+            <p id="user-email" class="truncate px-3 pb-2 pt-1.5 text-xs text-slate-500"></p>
+            <a href="#settings" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-icon="settings" class="h-4 w-4 text-slate-400"></i> Account settings</a>
+            <a href="#billing" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-icon="credit-card" class="h-4 w-4 text-slate-400"></i> Billing</a>
+            <a href="index.html" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-medium text-slate-700 hover:bg-slate-50"><i data-icon="home" class="h-4 w-4 text-slate-400"></i> Back to website</a>
+            <div class="my-1 border-t border-slate-100"></div>
+            <a href="login.html?logout=1" class="flex min-h-[44px] items-center gap-3 rounded-xl px-3 text-sm font-medium text-red-600 hover:bg-red-50"><i data-icon="log-out" class="h-4 w-4"></i> Sign out</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="view" class="mx-auto max-w-[1400px] px-4 py-6 outline-none sm:px-6 lg:px-8 lg:py-8" tabindex="-1"></main>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

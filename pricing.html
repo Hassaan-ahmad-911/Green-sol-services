@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pricing: Solar Plan Sets from $130, PE Stamps from $99 | GreenSol Services</title>
+  <meta name="description" content="Transparent pricing for solar permit plan sets, PE stamps and permitting. No minimums, no contracts, volume discounts up to 20%. Try the cost calculator.">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simple, Transparent Pricing | GreenSol Services">
+  <meta property="og:description" content="Plan sets from $130. PE stamps from $99. No minimums, no contracts.">
+  <meta property="og:url" content="https://greensolservices.com/pricing">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="pricing" class="bg-white font-sans text-slate-600 antialiased">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- PAGE HERO -->
+    <section class="relative isolate overflow-hidden">
+      <div class="page-hero-glow absolute inset-0 -z-10"></div>
+      <div class="bg-grid absolute inset-0 -z-10"></div>
+      <div class="mx-auto max-w-7xl px-5 pb-10 pt-8 text-center sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
+        <nav aria-label="Breadcrumb" class="reveal flex justify-center">
+          <ol class="flex items-center gap-2 text-sm text-slate-500">
+            <li><a href="index.html" class="hit transition hover:text-navy-900">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="font-medium text-navy-900" aria-current="page">Pricing</li>
+          </ol>
+        </nav>
+        <h1 class="reveal mx-auto mt-6 max-w-3xl font-display text-[clamp(2rem,8.8vw,2.25rem)] font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-5xl lg:text-6xl">Simple pricing. No surprises.</h1>
+        <p class="reveal mx-auto mt-5 max-w-2xl text-lg text-slate-600 sm:text-xl">Pay per project. No minimums, no contracts and no setup fees.</p>
+        <ul class="reveal mt-8 flex flex-wrap justify-center gap-2.5 text-sm font-semibold text-navy-900">
+          <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-slate-200"><i data-icon="sparkles" class="h-4 w-4 text-sun-600"></i> First plan set free</li>
+          <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-slate-200"><i data-icon="file-check" class="h-4 w-4 text-brand-700"></i> Free AHJ revisions</li>
+          <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-slate-200"><i data-icon="trending-up" class="h-4 w-4 text-brand-700"></i> Volume discounts up to 20%</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PRICE CARDS (data.js → pricing.plans) -->
+    <section class="pb-14 pt-6 sm:pb-24 sm:pt-10 lg:pb-28" aria-label="Price list">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div id="pricing-cards" class="grid items-stretch gap-6 md:grid-cols-2 lg:grid-cols-4" data-stagger></div>
+
+        <!-- Add-ons -->
+        <div class="reveal mt-14 sm:mt-20 grid gap-8 rounded-[2rem] border border-slate-200 bg-mist p-5 sm:p-10 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-4">
+            <p class="eyebrow">Add-ons</p>
+            <h2 class="mt-3 font-display text-2xl font-bold tracking-tight text-navy-900 sm:text-3xl">Add what you need</h2>
+            <p class="mt-3 text-slate-600">Bundle extra services with any plan set. Same simple pricing.</p>
+          </div>
+          <ul id="addons" class="grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:col-span-8"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COST CALCULATOR -->
+    <section id="calculator" class="bg-mist py-14 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-2xl text-center">
+          <p class="reveal eyebrow">Cost calculator</p>
+          <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl lg:text-[2.75rem] lg:leading-tight">Estimate your monthly cost</h2>
+          <p class="reveal mt-4 text-lg text-slate-600">Move the slider and pick your services. Prices update instantly.</p>
+        </div>
+
+        <div class="reveal mt-10 sm:mt-14 grid grid-cols-1 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-soft lg:grid-cols-12">
+          <form id="calc-form" class="p-5 sm:p-10 lg:col-span-7" novalidate>
+            <div>
+              <div class="flex items-end justify-between gap-4">
+                <label for="calc-projects" class="field-label mb-0 text-base">Projects per month</label>
+                <output id="calc-projects-out" for="calc-projects" class="font-display text-3xl font-extrabold text-navy-900">20</output>
+              </div>
+              <input id="calc-projects" type="range" min="1" max="150" step="1" value="20" class="range mt-2 lg:mt-5" aria-describedby="calc-tier-hint">
+              <div class="flex justify-between text-xs text-slate-500 lg:mt-2"><span>1</span><span>50</span><span>100</span><span>150</span></div>
+            </div>
+
+            <fieldset class="mt-10">
+              <legend class="field-label text-base">Services per project</legend>
+              <div class="mt-2 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200">
+                <label class="flex cursor-pointer items-center justify-between gap-4 p-4 transition hover:bg-slate-50 sm:px-5">
+                  <span class="flex items-center gap-3.5">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 max-[359px]:hidden"><i data-icon="file-text" class="h-5 w-5"></i></span>
+                    <span><span class="block font-semibold text-navy-900">Residential plan set</span><span class="text-sm text-slate-500" data-price="planSet"></span></span>
+                  </span>
+                  <span class="switch"><input type="checkbox" id="calc-planset" checked aria-label="Include residential plan set"><span class="switch-track"></span></span>
+                </label>
+
+                <div class="p-4 sm:px-5">
+                  <div class="flex items-center gap-3.5">
+                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 max-[359px]:hidden"><i data-icon="stamp" class="h-5 w-5"></i></span>
+                    <span id="stamps-label" class="font-semibold text-navy-900">PE stamps</span>
+                  </div>
+                  <div class="segmented mt-3" role="radiogroup" aria-labelledby="stamps-label">
+                    <label><input type="radio" name="calc-stamps" value="none"><span>None</span></label>
+                    <label><input type="radio" name="calc-stamps" value="one"><span><span class="seg-full">One · <span data-price="peStamp"></span></span><span class="seg-compact">One<small class="text-[11px] font-medium opacity-75" data-price="peStamp"></small></span></span></label>
+                    <label><input type="radio" name="calc-stamps" value="both" checked><span><span class="seg-full">Both · <span data-price="bothStamps"></span></span><span class="seg-compact">Both<small class="text-[11px] font-medium opacity-75" data-price="bothStamps"></small></span></span></label>
+                  </div>
+                </div>
+
+                <div id="calc-addons" class="divide-y divide-slate-100"></div>
+              </div>
+            </fieldset>
+          </form>
+
+          <div class="relative isolate overflow-hidden bg-navy-900 p-5 text-white sm:p-10 lg:col-span-5" aria-live="polite">
+            <div class="dark-glow absolute inset-0 -z-10"></div>
+            <div class="bg-grid-dark absolute inset-0 -z-10 opacity-60"></div>
+            <p class="text-sm font-semibold uppercase tracking-wider text-slate-300">Estimated monthly cost</p>
+            <p id="calc-monthly" class="mt-2 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">$0</p>
+            <p class="mt-1 text-sm text-slate-400"><span id="calc-annual">$0</span> per year</p>
+
+            <dl class="mt-8 space-y-3 text-sm">
+              <div class="flex items-center justify-between gap-4"><dt class="text-slate-300">List price per project</dt><dd id="calc-per" class="font-semibold">$0</dd></div>
+              <div class="flex items-center justify-between gap-4"><dt class="text-slate-300">Volume discount</dt><dd id="calc-discount" class="font-semibold text-brand-300">None</dd></div>
+              <div class="flex items-center justify-between gap-4 border-t border-white/10 pt-3"><dt class="text-slate-300">Your price per project</dt><dd id="calc-net" class="font-display text-lg font-bold">$0</dd></div>
+            </dl>
+
+            <div class="mt-6">
+              <div id="calc-tiers" class="flex h-2 gap-0.5 overflow-hidden rounded-full" aria-hidden="true"></div>
+              <p id="calc-tier-hint" class="mt-2 text-xs text-slate-400"></p>
+            </div>
+
+            <div class="mt-8 rounded-2xl bg-brand-500/10 p-5 ring-1 ring-brand-400/30">
+              <p class="flex items-center gap-2 text-sm font-semibold text-brand-300"><i data-icon="trending-up" class="h-4 w-4"></i> You save vs. a typical provider</p>
+              <p class="mt-2 font-display text-3xl font-bold"><span id="calc-save-month">$0</span><span class="text-base font-medium text-slate-300"> /month</span></p>
+              <p class="text-sm text-slate-300"><span id="calc-save-year">$0</span> per year</p>
+            </div>
+
+            <a id="calc-cta" href="quote.html" class="btn btn-primary btn-lg mt-8 w-full">Get this quote <i data-icon="arrow-right" class="arrow h-5 w-5"></i></a>
+            <p class="mt-4 text-center text-xs leading-relaxed text-slate-400">First residential plan set free for new clients. AHJ and utility fees are billed at cost.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOLUME DISCOUNTS + COMPARISON -->
+    <section class="py-14 sm:py-24 lg:py-28">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="reveal card flex flex-col overflow-hidden lg:col-span-5">
+          <div class="p-6 sm:p-8">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100"><i data-icon="trending-up" class="h-5 w-5"></i></span>
+            <h2 class="mt-5 font-display text-2xl font-bold text-navy-900">Volume discounts</h2>
+            <p class="mt-2 text-slate-600">Applied automatically, based on monthly projects.</p>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <caption class="sr-only">Volume discount tiers</caption>
+              <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <tr><th scope="col" class="px-3 py-3 min-[360px]:px-4 sm:px-8">Projects / month</th><th scope="col" class="px-2 py-3 min-[360px]:px-3">Discount</th><th scope="col" class="px-3 py-3 text-right min-[360px]:px-4 sm:px-8">Plan set</th></tr>
+              </thead>
+              <tbody id="volume-rows" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div class="mt-auto border-t border-slate-100 p-6 sm:px-8">
+            <p class="flex items-start gap-3 text-sm text-slate-600"><i data-icon="info" class="mt-0.5 h-4 w-4 shrink-0 text-brand-700"></i> The discount applies to every service on your monthly invoice, including PE stamps and permit running.</p>
+            <a href="#calculator" class="hit link-arrow mt-4 text-sm">Find your rate in the calculator <i data-icon="arrow-right" class="h-4 w-4"></i></a>
+          </div>
+        </div>
+
+        <div class="reveal card overflow-hidden lg:col-span-7">
+          <div class="p-6 sm:p-8">
+            <span class="grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100"><i data-icon="target" class="h-5 w-5"></i></span>
+            <h2 class="mt-5 font-display text-2xl font-bold text-navy-900">GreenSol vs. a typical provider</h2>
+            <p class="mt-2 text-slate-600">Faster, simpler and more affordable.</p>
+          </div>
+          <!-- Phones: one card per row instead of a 3-column table -->
+          <ul id="compare-cards" class="space-y-3 px-5 pb-2 sm:hidden"></ul>
+          <div class="hidden overflow-x-auto sm:block">
+            <table class="w-full text-left text-sm">
+              <caption class="sr-only">Comparison of GreenSol and a typical provider</caption>
+              <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <tr>
+                  <th scope="col" class="px-6 py-3 sm:px-8"><span class="sr-only">Feature</span></th>
+                  <th scope="col" class="px-3 py-3 text-brand-800">GreenSol</th>
+                  <th scope="col" class="px-6 py-3 sm:px-8">Typical provider</th>
+                </tr>
+              </thead>
+              <tbody id="compare-rows" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <p class="px-5 py-4 text-xs text-slate-500 sm:px-8">Typical provider figures are market estimates for comparison.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING FAQ -->
+    <section class="bg-mist py-14 sm:py-24">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div class="lg:col-span-4">
+          <p class="reveal eyebrow">Pricing FAQ</p>
+          <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl">Good questions</h2>
+          <p class="reveal mt-4 text-lg text-slate-600">Still unsure? We’re happy to walk you through it.</p>
+          <div class="reveal mt-8 flex flex-wrap gap-3">
+            <a href="faq.html" class="btn btn-secondary">All FAQs</a>
+            <button type="button" class="btn btn-dark" data-book-call><i data-icon="calendar" class="h-4 w-4"></i> Book a Call</button>
+          </div>
+        </div>
+        <div id="pricing-faq" class="space-y-3 lg:col-span-8" data-accordion="single"></div>
+      </div>
+    </section>
+
+    <div data-cta-band data-class="pt-14 sm:pt-24 lg:pt-28" data-title="Try us on your next project." data-text="Your first residential plan set is free. No contract, no minimums."></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/pricing.js"></script>
+</body>
+</html>

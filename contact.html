@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact Us | GreenSol Services</title>
+  <meta name="description" content="Contact GreenSol Services for solar plan sets, PE stamps and permitting. Call, email, WhatsApp or book a call. We reply within one business hour.">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact GreenSol Services">
+  <meta property="og:description" content="Questions, quotes or a quick hello. We reply within one business hour.">
+  <meta property="og:url" content="https://greensolservices.com/contact">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/theme.js"></script>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="contact" class="bg-white font-sans text-slate-600 antialiased">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="relative isolate overflow-hidden">
+      <div class="page-hero-glow absolute inset-0 -z-10"></div>
+      <div class="bg-grid absolute inset-0 -z-10"></div>
+      <div class="mx-auto max-w-7xl px-5 pb-12 pt-8 text-center sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
+        <nav aria-label="Breadcrumb" class="reveal flex justify-center">
+          <ol class="flex items-center gap-2 text-sm text-slate-500">
+            <li><a href="index.html" class="hit transition hover:text-navy-900">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li class="font-medium text-navy-900" aria-current="page">Contact</li>
+          </ol>
+        </nav>
+        <h1 class="reveal mt-6 font-display text-[clamp(2rem,8.8vw,2.25rem)] font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-5xl lg:text-6xl">Let’s talk solar permits</h1>
+        <p class="reveal mx-auto mt-5 max-w-2xl text-lg text-slate-600 sm:text-xl">Questions, quotes or a quick hello. We reply within one business hour.</p>
+      </div>
+    </section>
+
+    <section class="pb-14 sm:pb-20">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <!-- FORM -->
+        <div class="reveal lg:col-span-7">
+          <div class="card p-5 sm:p-10">
+            <div id="contact-form-wrap">
+              <h2 class="font-display text-2xl font-bold text-navy-900">Send us a message</h2>
+              <p class="mt-1.5 text-slate-600">Tell us about your project and we’ll get right back to you.</p>
+              <form id="contact-form" class="mt-8 grid gap-5 sm:grid-cols-2" novalidate>
+                <div class="field">
+                  <label for="c-name" class="field-label">Full name <span class="req">*</span></label>
+                  <input id="c-name" name="name" class="input" autocomplete="name" placeholder="Jordan Hayes">
+                  <p class="field-error"></p>
+                </div>
+                <div class="field">
+                  <label for="c-email" class="field-label">Work email <span class="req">*</span></label>
+                  <input id="c-email" name="email" type="email" class="input" autocomplete="email" placeholder="you@company.com">
+                  <p class="field-error"></p>
+                </div>
+                <div class="field">
+                  <label for="c-phone" class="field-label">Phone</label>
+                  <input id="c-phone" name="phone" type="tel" class="input" autocomplete="tel" placeholder="(555) 123-4567">
+                  <p class="field-error"></p>
+                </div>
+                <div class="field">
+                  <label for="c-company" class="field-label">Company</label>
+                  <input id="c-company" name="company" class="input" autocomplete="organization" placeholder="Lakeshore Solar Co.">
+                </div>
+                <div class="field sm:col-span-2">
+                  <label for="c-topic" class="field-label">What can we help with?</label>
+                  <select id="c-topic" name="topic" class="input"></select>
+                </div>
+                <div class="field sm:col-span-2">
+                  <label for="c-message" class="field-label">Message <span class="req">*</span></label>
+                  <textarea id="c-message" name="message" class="input" rows="5" placeholder="Number of projects per month, states you work in, anything else…"></textarea>
+                  <p class="field-error"></p>
+                </div>
+                <label class="touch-target flex cursor-pointer items-start gap-3 text-sm text-slate-600 max-sm:min-h-[44px] max-sm:py-1 sm:col-span-2">
+                  <input type="checkbox" name="updates" class="checkbox mt-0.5">
+                  <span>Send me occasional permitting tips and code updates.</span>
+                </label>
+                <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+                  <p class="text-xs text-slate-500">By sending, you agree to our <a href="legal.html#privacy" class="hit font-medium text-brand-700 hover:underline">Privacy Policy</a>.</p>
+                  <button type="submit" class="btn btn-primary btn-lg">Send message <i data-icon="send" class="h-5 w-5"></i></button>
+                </div>
+              </form>
+            </div>
+
+            <div id="contact-success" class="py-8 text-center" hidden>
+              <svg class="check-anim mx-auto h-20 w-20 text-brand-600" viewBox="0 0 56 56" fill="none" aria-hidden="true"><circle cx="28" cy="28" r="26" stroke="currentColor" stroke-width="2.5"/><path d="m17 29 7 7 15-16" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h2 id="contact-success-title" class="mt-6 font-display text-2xl font-bold text-navy-900" tabindex="-1">Message sent!</h2>
+              <p id="contact-success-text" class="mx-auto mt-3 max-w-md text-slate-600"></p>
+              <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <a href="quote.html" class="btn btn-primary">Start a quote</a>
+                <button type="button" id="contact-again" class="btn btn-secondary">Send another message</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACT OPTIONS -->
+        <div class="space-y-5 lg:col-span-5">
+          <div class="reveal relative isolate overflow-hidden rounded-[20px] bg-navy-900 p-6 text-white sm:p-8">
+            <div class="cta-glow absolute inset-0 -z-10"></div>
+            <h2 class="font-display text-xl font-bold">Fastest ways to reach us</h2>
+            <div class="mt-6 grid gap-3">
+              <a data-link="whatsapp" class="btn btn-lg w-full bg-[#1DA851] text-white hover:bg-[#178F45]"><i data-icon="whatsapp" class="h-5 w-5"></i> Chat on WhatsApp</a>
+              <button type="button" class="btn btn-light btn-lg w-full" data-book-call><i data-icon="calendar" class="h-5 w-5 text-brand-700"></i> Book a call</button>
+              <a data-link="phone" class="btn btn-outline-light btn-lg w-full"><i data-icon="phone" class="h-5 w-5"></i> <span data-bind="company.phone"></span></a>
+            </div>
+          </div>
+
+          <div class="reveal card p-6">
+            <ul class="space-y-5">
+              <li class="flex items-start gap-4">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><i data-icon="mail" class="h-5 w-5"></i></span>
+                <div class="min-w-0"><p class="text-sm text-slate-500">Email</p><a data-link="email" class="hit break-anywhere font-semibold text-navy-900 hover:text-brand-700" data-bind="company.email"></a></div>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><i data-icon="phone" class="h-5 w-5"></i></span>
+                <div class="min-w-0"><p class="text-sm text-slate-500">Phone</p><a data-link="phone" class="hit font-semibold text-navy-900 hover:text-brand-700" data-bind="company.phone"></a></div>
+              </li>
+              <li class="flex items-start gap-4">
+                <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><i data-icon="map-pin" class="h-5 w-5"></i></span>
+                <div>
+                  <p class="text-sm text-slate-500">Office</p>
+                  <p class="font-semibold text-navy-900" id="c-address"></p>
+                  <a data-link="map" class="hit mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800">Get directions <i data-icon="external" class="h-3.5 w-3.5"></i></a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="reveal card p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="font-display text-lg font-bold text-navy-900">Business hours</h2>
+              <span id="open-status" class="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold"></span>
+            </div>
+            <dl id="hours-list" class="mt-4 space-y-2.5 text-sm"></dl>
+            <p class="mt-4 text-xs text-slate-500">All times Central Time. Messages sent after hours are answered first thing the next business day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="px-5 pb-14 sm:px-6 sm:pb-24 lg:px-8 lg:pb-28" aria-label="Office location">
+      <div class="reveal relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-slate-200 bg-slate-100 shadow-soft">
+        <!-- Fallback shown while the map loads -->
+        <div class="bg-grid absolute inset-0 -z-10 opacity-80" aria-hidden="true"></div>
+        <div class="absolute inset-0 -z-10 grid place-items-center" aria-hidden="true">
+          <span class="grid h-14 w-14 place-items-center rounded-full bg-brand-700 text-white shadow-lift ring-8 ring-brand-600/15"><i data-icon="map-pin" class="h-7 w-7"></i></span>
+        </div>
+        <iframe id="map-frame" title="Map showing the GreenSol Services office area in Houston, Texas" class="relative block aspect-[4/3] h-auto w-full border-0 sm:aspect-auto sm:h-[440px]" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="absolute right-6 top-6 hidden rounded-2xl bg-white/95 p-5 shadow-lift ring-1 ring-slate-900/5 backdrop-blur md:block">
+          <p class="flex items-center gap-2 font-display font-bold text-navy-900">
+            <span class="inline-block h-6 w-6">
+              <svg viewBox="0 0 40 40" class="h-6 w-6" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#0B1F3A"/><circle cx="27" cy="14" r="4.6" fill="#F59E0B"/><path d="M8.5 31.5C8.5 22.5 15 17 25.5 17.5 26 27 19.5 32 8.5 31.5Z" fill="#16A34A"/></svg>
+            </span>
+            <span data-bind="company.name"></span>
+          </p>
+          <p class="mt-1 text-sm text-slate-600" id="map-address"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/contact.js"></script>
+</body>
+</html>
