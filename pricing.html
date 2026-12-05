@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Pricing: Solar Plan Sets from $130, PE Stamps from $99 | GreenSol Services</title>
-  <meta name="description" content="Transparent pricing for solar permit plan sets, PE stamps and permitting. No minimums, no contracts, volume discounts up to 20%. Try the cost calculator.">
+  <title>Pricing: Solar Designs from Rs 15,000, Engineer Stamps from Rs 10,000 | GreenSol Services</title>
+  <meta name="description" content="Transparent rupee pricing for solar designs, engineer stamps and net metering approval in Pakistan. No minimums, no contracts, volume discounts up to 20%. Try the cost calculator.">
   <meta name="theme-color" content="#0B1F3A">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Simple, Transparent Pricing | GreenSol Services">
-  <meta property="og:description" content="Plan sets from $130. PE stamps from $99. No minimums, no contracts.">
+  <meta property="og:description" content="Solar designs from Rs 15,000. Engineer stamps from Rs 10,000. No minimums, no contracts.">
   <meta property="og:url" content="https://greensolservices.com/pricing">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,8 +39,8 @@
         <h1 class="reveal mx-auto mt-6 max-w-3xl font-display text-[clamp(2rem,8.8vw,2.25rem)] font-extrabold leading-[1.12] tracking-tight text-navy-900 sm:text-5xl lg:text-6xl">Simple pricing. No surprises.</h1>
         <p class="reveal mx-auto mt-5 max-w-2xl text-lg text-slate-600 sm:text-xl">Pay per project. No minimums, no contracts and no setup fees.</p>
         <ul class="reveal mt-8 flex flex-wrap justify-center gap-2.5 text-sm font-semibold text-navy-900">
-          <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-slate-200"><i data-icon="sparkles" class="h-4 w-4 text-sun-600"></i> First plan set free</li>
-          <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-slate-200"><i data-icon="file-check" class="h-4 w-4 text-brand-700"></i> Free AHJ revisions</li>
+          <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-slate-200"><i data-icon="sparkles" class="h-4 w-4 text-sun-600"></i> First design free</li>
+          <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-slate-200"><i data-icon="file-check" class="h-4 w-4 text-brand-700"></i> Free DISCO revisions</li>
           <li class="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-sm ring-1 ring-slate-200"><i data-icon="trending-up" class="h-4 w-4 text-brand-700"></i> Volume discounts up to 20%</li>
         </ul>
       </div>
@@ -89,15 +89,15 @@
                 <label class="flex cursor-pointer items-center justify-between gap-4 p-4 transition hover:bg-slate-50 sm:px-5">
                   <span class="flex items-center gap-3.5">
                     <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 max-[359px]:hidden"><i data-icon="file-text" class="h-5 w-5"></i></span>
-                    <span><span class="block font-semibold text-navy-900">Residential plan set</span><span class="text-sm text-slate-500" data-price="planSet"></span></span>
+                    <span><span class="block font-semibold text-navy-900">Residential solar design</span><span class="text-sm text-slate-500" data-price="planSet"></span></span>
                   </span>
-                  <span class="switch"><input type="checkbox" id="calc-planset" checked aria-label="Include residential plan set"><span class="switch-track"></span></span>
+                  <span class="switch"><input type="checkbox" id="calc-planset" checked aria-label="Include residential solar design"><span class="switch-track"></span></span>
                 </label>
 
                 <div class="p-4 sm:px-5">
                   <div class="flex items-center gap-3.5">
                     <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700 max-[359px]:hidden"><i data-icon="stamp" class="h-5 w-5"></i></span>
-                    <span id="stamps-label" class="font-semibold text-navy-900">PE stamps</span>
+                    <span id="stamps-label" class="font-semibold text-navy-900">Engineer stamps</span>
                   </div>
                   <div class="segmented mt-3" role="radiogroup" aria-labelledby="stamps-label">
                     <label><input type="radio" name="calc-stamps" value="none"><span>None</span></label>
@@ -115,13 +115,14 @@
             <div class="dark-glow absolute inset-0 -z-10"></div>
             <div class="bg-grid-dark absolute inset-0 -z-10 opacity-60"></div>
             <p class="text-sm font-semibold uppercase tracking-wider text-slate-300">Estimated monthly cost</p>
-            <p id="calc-monthly" class="mt-2 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">$0</p>
-            <p class="mt-1 text-sm text-slate-400"><span id="calc-annual">$0</span> per year</p>
+            <p id="calc-monthly" class="mt-2 whitespace-nowrap font-display text-[clamp(2rem,9.5vw,3rem)] font-extrabold tracking-tight sm:text-6xl lg:text-[clamp(2.5rem,4vw,3.75rem)]">Rs 0</p>
+            <p class="mt-1 text-sm text-slate-400"><span id="calc-annual">Rs 0</span> per year</p>
 
             <dl class="mt-8 space-y-3 text-sm">
-              <div class="flex items-center justify-between gap-4"><dt class="text-slate-300">List price per project</dt><dd id="calc-per" class="font-semibold">$0</dd></div>
+              <div class="flex items-center justify-between gap-4"><dt class="text-slate-300">List price per project</dt><dd id="calc-per" class="font-semibold">Rs 0</dd></div>
               <div class="flex items-center justify-between gap-4"><dt class="text-slate-300">Volume discount</dt><dd id="calc-discount" class="font-semibold text-brand-300">None</dd></div>
-              <div class="flex items-center justify-between gap-4 border-t border-white/10 pt-3"><dt class="text-slate-300">Your price per project</dt><dd id="calc-net" class="font-display text-lg font-bold">$0</dd></div>
+              <div class="flex items-center justify-between gap-4 border-t border-white/10 pt-3"><dt class="text-slate-300">Your price per project</dt><dd id="calc-net" class="font-display text-lg font-bold">Rs 0</dd></div>
+              <div id="calc-offer-row" class="flex items-center justify-between gap-4"><dt class="text-slate-300">First design free <span class="text-slate-400">(new clients, one time)</span></dt><dd id="calc-offer" class="whitespace-nowrap font-semibold text-brand-300">−Rs 0</dd></div>
             </dl>
 
             <div class="mt-6">
@@ -131,12 +132,12 @@
 
             <div class="mt-8 rounded-2xl bg-brand-500/10 p-5 ring-1 ring-brand-400/30">
               <p class="flex items-center gap-2 text-sm font-semibold text-brand-300"><i data-icon="trending-up" class="h-4 w-4"></i> You save vs. a typical provider</p>
-              <p class="mt-2 font-display text-3xl font-bold"><span id="calc-save-month">$0</span><span class="text-base font-medium text-slate-300"> /month</span></p>
-              <p class="text-sm text-slate-300"><span id="calc-save-year">$0</span> per year</p>
+              <p class="mt-2 font-display text-3xl font-bold"><span id="calc-save-month">Rs 0</span><span class="text-base font-medium text-slate-300"> /month</span></p>
+              <p class="text-sm text-slate-300"><span id="calc-save-year">Rs 0</span> per year</p>
             </div>
 
             <a id="calc-cta" href="quote.html" class="btn btn-primary btn-lg mt-8 w-full">Get this quote <i data-icon="arrow-right" class="arrow h-5 w-5"></i></a>
-            <p class="mt-4 text-center text-xs leading-relaxed text-slate-400">First residential plan set free for new clients. AHJ and utility fees are billed at cost.</p>
+            <p class="mt-4 text-center text-xs leading-relaxed text-slate-400">Your first residential design is free. DISCO and NEPRA fees are billed at cost.</p>
           </div>
         </div>
       </div>
@@ -155,13 +156,13 @@
             <table class="w-full text-left text-sm">
               <caption class="sr-only">Volume discount tiers</caption>
               <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                <tr><th scope="col" class="px-3 py-3 min-[360px]:px-4 sm:px-8">Projects / month</th><th scope="col" class="px-2 py-3 min-[360px]:px-3">Discount</th><th scope="col" class="px-3 py-3 text-right min-[360px]:px-4 sm:px-8">Plan set</th></tr>
+                <tr><th scope="col" class="px-3 py-3 min-[360px]:px-4 sm:px-8">Projects / month</th><th scope="col" class="px-2 py-3 min-[360px]:px-3">Discount</th><th scope="col" class="px-3 py-3 text-right min-[360px]:px-4 sm:px-8">Solar design</th></tr>
               </thead>
               <tbody id="volume-rows" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
           <div class="mt-auto border-t border-slate-100 p-6 sm:px-8">
-            <p class="flex items-start gap-3 text-sm text-slate-600"><i data-icon="info" class="mt-0.5 h-4 w-4 shrink-0 text-brand-700"></i> The discount applies to every service on your monthly invoice, including PE stamps and permit running.</p>
+            <p class="flex items-start gap-3 text-sm text-slate-600"><i data-icon="info" class="mt-0.5 h-4 w-4 shrink-0 text-brand-700"></i> The discount applies to every service on your monthly invoice, including engineer stamps and net metering approval.</p>
             <a href="#calculator" class="hit link-arrow mt-4 text-sm">Find your rate in the calculator <i data-icon="arrow-right" class="h-4 w-4"></i></a>
           </div>
         </div>
@@ -208,7 +209,7 @@
       </div>
     </section>
 
-    <div data-cta-band data-class="pt-14 sm:pt-24 lg:pt-28" data-title="Try us on your next project." data-text="Your first residential plan set is free. No contract, no minimums."></div>
+    <div data-cta-band data-class="pt-14 sm:pt-24 lg:pt-28" data-title="Try us on your next project." data-text="Your first residential design is free. No contract, no minimums."></div>
   </main>
 
   <div id="site-footer"></div>

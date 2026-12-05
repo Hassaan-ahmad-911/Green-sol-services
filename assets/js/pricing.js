@@ -25,7 +25,7 @@
       </li>`).join('');
   }
 
-  // Fill inline price labels (e.g. "$130 per project")
+  // Fill inline price labels (e.g. "Rs 15,000 per project")
   $$('[data-price]').forEach((el) => {
     const v = PRICE[el.dataset.price];
     el.textContent = el.closest('.segmented') ? money(v) : `${money(v)} per project`;
@@ -33,10 +33,10 @@
 
   /* ---------- Calculator ---------- */
   const CALC_ADDONS = [
-    { key: 'permitting', label: 'Permit running', icon: 'send', quote: 'permitting' },
-    { key: 'interconnection', label: 'Interconnection & PTO', icon: 'plug', quote: 'interconnection' },
+    { key: 'interconnection', label: 'Net metering approval', icon: 'plug', quote: 'interconnection' },
+    { key: 'permitting', label: 'Building & society NOC', icon: 'send', quote: 'permitting' },
     { key: 'proposal', label: 'Sales proposal + shade report', icon: 'presentation', quote: 'proposal' },
-    { key: 'battery', label: 'Battery / ESS add-on', icon: 'battery', quote: 'battery' },
+    { key: 'battery', label: 'Battery / hybrid add-on', icon: 'battery', quote: 'battery' },
   ];
   const addonWrap = $('#calc-addons');
   if (addonWrap) {
@@ -55,6 +55,7 @@
     monthly: $('#calc-monthly'), annual: $('#calc-annual'), per: $('#calc-per'), discount: $('#calc-discount'),
     net: $('#calc-net'), tiers: $('#calc-tiers'), hint: $('#calc-tier-hint'),
     saveMonth: $('#calc-save-month'), saveYear: $('#calc-save-year'), cta: $('#calc-cta'),
+    offer: $('#calc-offer'), offerRow: $('#calc-offer-row'),
   };
 
   if (el.tiers) {
@@ -87,7 +88,12 @@
     tween(el.annual, monthly * 12, (v) => money(Math.round(v)));
     el.per.textContent = money(list);
     el.discount.textContent = tier.discount ? `${tier.discount}% (${tier.label} / mo)` : 'None yet';
-    el.net.textContent = money(netPer, netPer % 1 ? 2 : 0);
+    el.net.textContent = money(Math.round(netPer));
+    // New clients: the first residential design is free (one time, at full list price)
+    if (el.offerRow) {
+      el.offerRow.hidden = !el.planset.checked;
+      el.offer.textContent = money(-PRICE.planSet);
+    }
     tween(el.saveMonth, saveMonth, (v) => money(Math.round(v)));
     tween(el.saveYear, saveMonth * 12, (v) => money(Math.round(v)));
 
@@ -108,7 +114,7 @@
     if (stamps === 'one') services.push('structural-stamp');
     if (stamps === 'both') services.push('structural-stamp', 'electrical-stamp');
     chosen.forEach((k) => services.push(k));
-    el.cta.href = `quote.html?projects=${n}${services.length ? `&services=${services.join(',')}` : ''}`;
+    el.cta.href = `quote.html?projects=${n}${services.length ? `&services=${services.join(',')}` : ''}${el.planset.checked ? '&offer=first-free' : ''}`;
 
     highlightTier(idx);
   }
@@ -131,12 +137,12 @@
   }
   if (volumeRows) {
     volumeRows.innerHTML = tiers.map((t) => {
-      const price = PRICE.planSet * (1 - t.discount / 100);
+      const price = Math.round(PRICE.planSet * (1 - t.discount / 100));
       return `
         <tr class="transition-colors duration-300">
           <td class="whitespace-nowrap px-3 py-4 font-semibold text-navy-900 min-[360px]:px-4 sm:px-8">${t.label}<span data-tier-tag hidden class="ml-2 rounded-full bg-brand-700 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">You</span></td>
           <td class="px-2 py-4 min-[360px]:px-3 ${t.discount ? 'font-semibold text-brand-700' : 'text-slate-500'}">${t.discount ? `${t.discount}% off` : 'Standard'}</td>
-          <td class="px-3 py-4 text-right font-display font-bold text-navy-900 min-[360px]:px-4 sm:px-8">${money(price, price % 1 ? 2 : 0)}</td>
+          <td class="px-3 py-4 text-right font-display font-bold text-navy-900 min-[360px]:px-4 sm:px-8">${money(price)}</td>
         </tr>`;
     }).join('');
   }

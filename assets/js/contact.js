@@ -10,10 +10,10 @@
   const H = C.hours;
 
   /* Address + map */
-  const addressLine = `${C.address.street}, ${C.address.city}, ${C.address.state} ${C.address.zip}`;
-  $('#c-address').innerHTML = `${escapeHtml(C.address.street)}<br>${escapeHtml(C.address.city)}, ${C.address.state} ${C.address.zip}`;
+  const addressLine = `${C.address.street}, ${C.address.area}, ${C.address.city}, ${C.address.country}`;
+  $('#c-address').innerHTML = `${escapeHtml(C.address.street)}<br>${escapeHtml(C.address.area)}, ${escapeHtml(C.address.city)}, ${escapeHtml(C.address.country)}`;
   $('#map-address').textContent = addressLine;
-  $('#map-frame').src = `https://maps.google.com/maps?q=${encodeURIComponent(C.mapQuery)}&t=&z=11&ie=UTF8&iwloc=&output=embed`;
+  $('#map-frame').src = `https://maps.google.com/maps?q=${encodeURIComponent(C.mapQuery)}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
 
   /* Topics */
   $('#c-topic').innerHTML = D.contactTopics.map((t) => `<option>${t}</option>`).join('');

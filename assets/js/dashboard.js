@@ -25,8 +25,8 @@
      Helpers
      ------------------------------------------------------------------------ */
   const at = (hrs) => new Date(NOW - hrs * HOUR);
-  const fmtDate = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  const fmtDateTime = (d) => d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const fmtDate = (d) => d.toLocaleDateString('en-PK', { month: 'short', day: 'numeric' });
+  const fmtDateTime = (d) => d.toLocaleString('en-PK', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
   const ago = (hrs) => {
     if (hrs < 1 / 60) return 'just now';
     if (hrs < 1) return `${Math.round(hrs * 60)} min ago`;
@@ -34,7 +34,7 @@
     const days = Math.round(hrs / 24);
     return `${days} day${days === 1 ? '' : 's'} ago`;
   };
-  const fmtKw = (kw) => `${Number(kw).toLocaleString('en-US', { maximumFractionDigits: 2 })} kW`;
+  const fmtKw = (kw) => `${Number(kw).toLocaleString('en-PK', { maximumFractionDigits: 2 })} kW`;
   const card = (inner, cls = '') => `<section class="rounded-2xl border border-slate-200 bg-white ${cls}">${inner}</section>`;
   const avatar = (photo, name, size = 'h-9 w-9') => `<img src="${imgUrl(photo, 96, 96, 'crop=faces')}" alt="${escapeHtml(name)}" width="36" height="36" class="${size} shrink-0 rounded-full object-cover">`;
   const initials = (name) => name.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
@@ -42,13 +42,18 @@
   /* ------------------------------------------------------------------------
      Project data
      ------------------------------------------------------------------------ */
-  const STAGES = ['Order received', 'Design & drafting', 'Quality check', 'PE review & stamp', 'Submitted to AHJ', 'Permit approved'];
+  const STAGES = ['Order received', 'Design & drafting', 'Quality check', 'Engineer review & stamp', 'Submitted to DISCO', 'Net metering approved'];
   const DONE = { drawing: 1, 'pe-review': 3, submitted: 5, approved: 6 }; // stages completed per status
   const ORDER = ['drawing', 'pe-review', 'submitted', 'approved'];
 
   const savedOrders = store.get('gs_orders', []).map((o) => {
     const hrs = Math.max(0.01, (NOW - o.createdAt) / HOUR);
-    return { ...o, createdHrs: hrs, updatedHrs: hrs, isNew: true };
+    // Orders saved by older versions of the demo used US field names
+    return {
+      ...o, createdHrs: hrs, updatedHrs: hrs, isNew: true,
+      province: o.province || '', postcode: o.postcode || '',
+      disco: o.disco || 'Confirming your DISCO', tariff: o.tariff || 'A-1 Residential',
+    };
   });
 
   function docsFor(p, done, times) {
@@ -59,17 +64,17 @@
       if (p.files) add(`Uploaded files (${p.files})`, 'Received', 'You', p.createdHrs, 'zip');
     } else {
       add('Site photos.zip', big ? '86.2 MB' : '24.6 MB', 'You', p.createdHrs, 'zip');
-      add('Utility bill.pdf', '0.8 MB', 'You', p.createdHrs);
+      add('Electricity bill.pdf', '0.8 MB', 'You', p.createdHrs);
       add(big ? 'Roof survey.pdf' : 'Roof measurements.pdf', big ? '5.4 MB' : '1.2 MB', 'You', p.createdHrs);
     }
-    if (done >= 3) add(`Plan set v1, ${p.id}.pdf`, big ? '18.9 MB' : '6.4 MB', 'GreenSol', times[2]);
+    if (done >= 3) add(`Solar design v1, ${p.id}.pdf`, big ? '18.9 MB' : '6.4 MB', 'GreenSol', times[2]);
     if (done >= 4) {
-      add('Plan set (PE stamped).pdf', big ? '19.6 MB' : '6.9 MB', 'GreenSol', times[3]);
+      add('Solar design (engineer stamped).pdf', big ? '19.6 MB' : '6.9 MB', 'GreenSol', times[3]);
       add('Structural letter (stamped).pdf', '0.6 MB', 'GreenSol', times[3]);
       add('Electrical calcs (stamped).pdf', '0.9 MB', 'GreenSol', times[3]);
     }
-    if (done >= 5) add('AHJ submission receipt.pdf', '0.2 MB', 'GreenSol', times[4]);
-    if (done >= 6) add('Approved permit.pdf', '1.1 MB', 'GreenSol', times[5]);
+    if (done >= 5) add('DISCO submission receipt.pdf', '0.2 MB', 'GreenSol', times[4]);
+    if (done >= 6) add('Net metering approval letter.pdf', '1.1 MB', 'GreenSol', times[5]);
     return docs.sort((a, b) => a.hrs - b.hrs);
   }
 
@@ -260,7 +265,7 @@
                 <a href="#project/${p.id}" class="hit font-semibold text-navy-900 transition hover:text-brand-700">${escapeHtml(p.customer)}</a>
                 <p class="text-xs text-slate-500">${p.id}${p.isNew ? ' · <span class="font-semibold text-brand-700">New</span>' : ''}</p>
               </td>
-              <td class="px-3 py-3.5 text-slate-600">${escapeHtml(p.city)}, ${escapeHtml(p.state)}</td>
+              <td class="px-3 py-3.5 text-slate-600">${escapeHtml(p.city)}</td>
               ${compact ? '' : `<td class="hidden px-3 py-3.5 text-slate-600 xl:table-cell">${p.type}</td><td class="hidden px-3 py-3.5 text-slate-600 xl:table-cell">${fmtKw(p.kw)}</td>`}
               <td class="px-3 py-3.5"><span class="badge ${S[p.status].badge}">${S[p.status].label}</span></td>
               <td class="whitespace-nowrap px-3 py-3.5 text-slate-500">${ago(p.updatedHrs)}</td>
@@ -277,7 +282,7 @@
               <span class="min-w-0 truncate font-semibold text-navy-900">${escapeHtml(p.customer)}</span>
               <span class="badge ${S[p.status].badge}">${S[p.status].label}</span>
             </span>
-            <span class="mt-1 block text-sm text-slate-500"><span class="whitespace-nowrap">${p.id}</span> · <span class="whitespace-nowrap">${escapeHtml(p.city)}, ${escapeHtml(p.state)}</span> · <span class="whitespace-nowrap">${fmtKw(p.kw)}</span></span>
+            <span class="mt-1 block text-sm text-slate-500"><span class="whitespace-nowrap">${p.id}</span> · <span class="whitespace-nowrap">${escapeHtml(p.city)}</span> · <span class="whitespace-nowrap">${fmtKw(p.kw)}</span></span>
             <span class="mt-1 flex items-center gap-1.5 text-xs text-slate-400">${icon('clock', 'h-3.5 w-3.5')} Updated ${ago(p.updatedHrs)}${p.isNew ? ' · <span class="font-semibold text-brand-700">New</span>' : ''}</span>
           </span>
           <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-50 text-slate-500" aria-hidden="true">${icon('chevron-right', 'h-5 w-5')}</span>
@@ -294,7 +299,7 @@
     const approved = projects.filter((p) => p.status === 'approved').length;
     const hour = new Date().getHours();
     const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-    const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const today = new Date().toLocaleDateString('en-PK', { weekday: 'long', month: 'long', day: 'numeric' });
     const c = counts();
     const attention = projects.filter((p) => p.attention);
     const events = projects
@@ -325,10 +330,10 @@
       </div>
 
       <div class="mt-6 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-        ${kpi('Active projects', active, 'layers', 'In design, review or permitting', '#projects?filter=active')}
-        ${kpi('In review', inReview, 'clock', 'With our PE or the AHJ', '#projects?filter=review')}
-        ${kpi('Approved', approved, 'badge-check', 'Permits issued, ready to install', '#projects?filter=approved')}
-        ${kpi('Avg. turnaround', `${P.avgTurnaroundHrs} h`, 'zap', 'Plan sets, last 30 days', '#projects')}
+        ${kpi('Active projects', active, 'layers', 'In design, review or approval', '#projects?filter=active')}
+        ${kpi('In review', inReview, 'clock', 'With our engineer or the DISCO', '#projects?filter=review')}
+        ${kpi('Approved', approved, 'badge-check', 'Net metering approved', '#projects?filter=approved')}
+        ${kpi('Avg. turnaround', `${P.avgTurnaroundHrs} h`, 'zap', 'Designs, last 30 days', '#projects')}
       </div>
 
       ${card(`
@@ -391,9 +396,9 @@
     () => 'order received',
     () => 'design completed',
     () => 'passed quality check',
-    () => 'PE stamped',
-    (p) => `submitted to ${escapeHtml(p.ahj)}`,
-    (p) => `approved by ${escapeHtml(p.ahj)}`,
+    () => 'engineer stamped',
+    (p) => `submitted to ${escapeHtml(p.disco)}`,
+    (p) => `approved by ${escapeHtml(p.disco)}`,
   ];
 
   /* ------------------------------------------------------------------------
@@ -405,7 +410,7 @@
     let q = params.get('q') || '';
     const c = counts();
     const FILTERS = [['all', 'All', projects.length], ...ORDER.map((k, i) => [k, S[k].label, c[i]])];
-    const SPECIAL = { active: 'Active projects', review: 'In review (PE or AHJ)' };
+    const SPECIAL = { active: 'Active projects', review: 'In review (engineer or DISCO)' };
     if (search && search.value !== q) search.value = q;
 
     view.innerHTML = `
@@ -432,7 +437,7 @@
       const statusOk = filter === 'all' || p.status === filter
         || (filter === 'active' && p.status !== 'approved')
         || (filter === 'review' && (p.status === 'pe-review' || p.status === 'submitted'));
-      const text = `${p.customer} ${p.id} ${p.city} ${p.state} ${p.address} ${p.ahj}`.toLowerCase();
+      const text = `${p.customer} ${p.id} ${p.city} ${p.province} ${p.address} ${p.disco}`.toLowerCase();
       return statusOk && (!q || text.includes(q.toLowerCase()));
     };
 
@@ -464,27 +469,27 @@
      ------------------------------------------------------------------------ */
   const STAGE_DESC = [
     () => 'Files received and checked by our intake team.',
-    () => 'Plan set drafted to your AHJ’s requirements.',
+    () => 'Design drafted to your DISCO’s requirements.',
     () => 'A second engineer reviews every calc and detail.',
-    () => 'Structural and electrical review and PE stamps.',
-    (p) => `Filed with ${escapeHtml(p.ahj)}.`,
-    (p, current) => (current ? 'Plan check in progress, typically 5–10 business days.' : `Permit issued by ${escapeHtml(p.ahj)}.`),
+    () => 'Structural and electrical review and engineer stamps.',
+    (p) => `Net metering file submitted to ${escapeHtml(p.disco)}.`,
+    (p, current) => (current ? 'DISCO review in progress, typically 30–60 days.' : `Net metering approved by ${escapeHtml(p.disco)}.`),
   ];
   const ACTIVITY_TEXT = [
     () => 'Order received.',
     () => 'Finished the design and drafting.',
-    () => 'The plan set passed quality check.',
-    () => 'Reviewed and PE stamped the plan set.',
-    (p) => `Submitted the permit to ${escapeHtml(p.ahj)}.`,
-    (p) => `Permit approved by ${escapeHtml(p.ahj)}.`,
+    () => 'The design passed quality check.',
+    () => 'Reviewed and engineer stamped the design.',
+    (p) => `Submitted the net metering file to ${escapeHtml(p.disco)}.`,
+    (p) => `Net metering approved by ${escapeHtml(p.disco)}.`,
   ];
   // What's happening now, for each stage that can be in progress
-  const NOW_LABEL = ['Reviewing your files', 'Design & drafting', 'Quality check', 'PE review & stamp', 'Submitting to the AHJ', 'Waiting for AHJ approval'];
+  const NOW_LABEL = ['Reviewing your files', 'Design & drafting', 'Quality check', 'Engineer review & stamp', 'Submitting to the DISCO', 'Waiting for DISCO approval'];
   const PM_NOTE = {
-    drawing: () => 'Design is underway. Expect your plan set within 24 hours.',
-    'pe-review': () => 'Your plan set passed QC and is with our engineer for stamping.',
-    submitted: (p) => `Submitted to ${escapeHtml(p.ahj)}. We’re tracking plan check daily and will flag any comments right away.`,
-    approved: () => 'Great news: your permit is approved! The stamped set and permit are in Documents.',
+    drawing: () => 'Design is underway. Expect your design within 24 hours.',
+    'pe-review': () => 'Your design passed QC and is with our engineer for stamping.',
+    submitted: (p) => `Submitted to ${escapeHtml(p.disco)}. We’re following up every week and will flag any objections right away.`,
+    approved: () => 'Great news: your net metering is approved! The stamped design and approval letter are in Documents.',
   };
 
   function docRow(d, showProject = false) {
@@ -510,7 +515,7 @@
     const extraDocs = session.get(`gs_docs_${p.id}`, []);
     const comments = session.get(`gs_comments_${p.id}`, []);
     const docs = [...extraDocs.map((d) => ({ ...d, hrs: (NOW - d.at) / HOUR })), ...p.docs];
-    const latestSet = p.docs.find((d) => d.name.startsWith('Plan set'));
+    const latestSet = p.docs.find((d) => d.name.startsWith('Solar design'));
     const next = p.done < 6 ? NOW_LABEL[p.done] : null;
 
     const timeline = STAGES.map((label, i) => {
@@ -542,7 +547,7 @@
     const who = (w) => (w.photo ? avatar(w.photo, w.name, 'h-9 w-9') : `<span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy-900 text-xs font-bold text-white">${escapeHtml(initials(w.name))}</span>`);
     const details = [
       ['Project type', p.type], ['System size', `${fmtKw(p.kw)} DC`], ['Modules', p.modules], ['Inverter', p.inverter],
-      ['Battery', p.battery || 'None'], ['Roof', p.roof], ['AHJ', p.ahj], ['Utility', p.utility], ['Ordered', fmtDate(at(p.createdHrs))],
+      ['Battery', p.battery || 'None'], ['Roof', p.roof], ['DISCO', p.disco], ['Tariff', p.tariff], ['Ordered', fmtDate(at(p.createdHrs))],
     ];
 
     view.innerHTML = `
@@ -555,13 +560,13 @@
           </div>
           <p class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500">
             <span class="font-semibold text-slate-600">${p.id}</span>
-            <span class="inline-flex items-center gap-1.5">${icon('map-pin', 'h-4 w-4')} ${escapeHtml(p.address)}, ${escapeHtml(p.city)}, ${escapeHtml(p.state)} ${escapeHtml(p.zip || '')}</span>
+            <span class="inline-flex items-center gap-1.5">${icon('map-pin', 'h-4 w-4')} ${[p.address, p.city, p.province].filter(Boolean).map(escapeHtml).join(', ')}</span>
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" class="btn btn-secondary btn-sm max-sm:flex-1" data-action="message">${icon('message-square', 'h-4 w-4')} Message team</button>
           <button type="button" class="btn btn-secondary btn-sm max-sm:flex-1" data-action="revision">${icon('file-check', 'h-4 w-4')} Request revision</button>
-          ${latestSet ? `<button type="button" class="btn btn-primary btn-sm max-sm:w-full" data-download="${escapeHtml(latestSet.name)}">${icon('download', 'h-4 w-4')} Download plan set</button>` : ''}
+          ${latestSet ? `<button type="button" class="btn btn-primary btn-sm max-sm:w-full" data-download="${escapeHtml(latestSet.name)}">${icon('download', 'h-4 w-4')} Download design</button>` : ''}
         </div>
       </div>
 
@@ -690,15 +695,15 @@
           <div class="modal-panel relative w-full rounded-t-3xl bg-white p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] shadow-lift sm:max-w-lg sm:rounded-3xl sm:p-8">
             <button type="button" class="absolute right-3 top-3 grid h-11 w-11 place-items-center rounded-xl text-slate-500 hover:bg-slate-100" aria-label="Close" data-modal-close>${icon('x', 'h-5 w-5')}</button>
             <h2 id="rev-title" class="font-display text-xl font-bold text-navy-900">Request a revision</h2>
-            <p class="mt-1.5 text-sm text-slate-600">Tell us what to change. Revisions for AHJ comments are free.</p>
+            <p class="mt-1.5 text-sm text-slate-600">Tell us what to change. Revisions for DISCO objections are free.</p>
             <form class="mt-6 space-y-4" data-revision-form novalidate>
               <div class="field">
                 <label for="rev-type" class="field-label">What needs to change?</label>
-                <select id="rev-type" class="input"><option>AHJ correction comments</option><option>Layout or equipment change</option><option>Utility requested change</option><option>Something else</option></select>
+                <select id="rev-type" class="input"><option>DISCO objections</option><option>Layout or equipment change</option><option>Society or NOC requirement</option><option>Something else</option></select>
               </div>
               <div class="field">
                 <label for="rev-notes" class="field-label">Details</label>
-                <textarea id="rev-notes" class="input" rows="4" placeholder="For example: move the array to the south roof plane and switch to IQ8M micros." data-autofocus></textarea>
+                <textarea id="rev-notes" class="input" rows="4" placeholder="For example: move the array to the south side of the roof and switch to a 10 kW hybrid inverter." data-autofocus></textarea>
                 <p class="field-error"></p>
               </div>
               <button type="submit" class="btn btn-primary btn-lg w-full">Send request ${icon('send', 'h-4 w-4')}</button>
@@ -775,10 +780,10 @@
       </div>`;
 
     view.innerHTML = `
-      ${pageHead('Billing', 'Invoices are sent weekly. Pay by card or ACH.')}
+      ${pageHead('Billing', 'Invoices are sent weekly. Pay by bank transfer, JazzCash or Easypaisa.')}
       <div class="mt-6 grid gap-4 sm:grid-cols-3">
-        ${tile('Balance due', money(dueTotal, 2), dueTotal ? 'Due within 7 days of invoice' : 'Nothing due. Thank you!', 'receipt')}
-        ${tile('Paid, last 30 days', money(paid30, 2), `${invoices.filter((i) => i.status === 'paid').length} invoices paid`, 'check-circle')}
+        ${tile('Balance due', money(dueTotal), dueTotal ? 'Due within 7 days of invoice' : 'Nothing due. Thank you!', 'receipt')}
+        ${tile('Paid, last 30 days', money(paid30), `${invoices.filter((i) => i.status === 'paid').length} invoices paid`, 'check-circle')}
         ${tile('Projects billed', billedProjects, 'Last 30 days', 'folder')}
       </div>
       <div class="mt-6 grid gap-6 xl:grid-cols-3">
@@ -790,7 +795,7 @@
               <div class="min-w-0 flex-1">
                 <p class="flex flex-wrap items-center gap-2"><span class="font-semibold text-navy-900">${inv.id}</span><span class="badge ${inv.status === 'paid' ? 'badge-paid' : 'badge-due'}">${inv.status === 'paid' ? 'Paid' : 'Due'}</span></p>
                 <p class="mt-1 text-sm text-slate-500">${fmtDate(new Date(NOW - inv.daysAgo * 24 * HOUR))} · ${inv.projects} projects</p>
-                <p class="mt-1 font-display text-lg font-bold text-navy-900">${money(inv.amount, 2)}</p>
+                <p class="mt-1 font-display text-lg font-bold text-navy-900">${money(inv.amount)}</p>
               </div>
               ${inv.status === 'due' ? `<button type="button" class="btn btn-primary btn-sm shrink-0" data-pay="${inv.id}">Pay now</button>` : `<button type="button" class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-slate-50 text-slate-600 hover:text-navy-900" data-download="${inv.id}.pdf" aria-label="Download ${inv.id} PDF">${icon('download', 'h-5 w-5')}</button>`}
             </li>`).join('')}
@@ -806,7 +811,7 @@
                   <td class="whitespace-nowrap px-5 py-3.5 font-semibold text-navy-900">${inv.id}</td>
                   <td class="whitespace-nowrap px-3 py-3.5 text-slate-600">${fmtDate(new Date(NOW - inv.daysAgo * 24 * HOUR))}</td>
                   <td class="px-3 py-3.5 text-slate-600">${inv.projects}</td>
-                  <td class="whitespace-nowrap px-3 py-3.5 text-right font-semibold text-navy-900">${money(inv.amount, 2)}</td>
+                  <td class="whitespace-nowrap px-3 py-3.5 text-right font-semibold text-navy-900">${money(inv.amount)}</td>
                   <td class="px-3 py-3.5"><span class="badge ${inv.status === 'paid' ? 'badge-paid' : 'badge-due'}">${inv.status === 'paid' ? 'Paid' : 'Due'}</span></td>
                   <td class="whitespace-nowrap px-5 py-3.5 text-right">
                     ${inv.status === 'due' ? `<button type="button" class="btn btn-primary btn-sm" data-pay="${inv.id}">Pay now</button>` : `<button type="button" class="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-slate-600 hover:text-navy-900 lg:min-h-[40px]" data-download="${inv.id}.pdf">${icon('download', 'h-4 w-4')} PDF</button>`}
@@ -819,7 +824,7 @@
           ${card(`
             <h2 class="font-display text-lg font-bold text-navy-900">Payment method</h2>
             <div class="mt-4 flex items-center gap-4 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-700 p-5 text-white">
-              ${icon('credit-card', 'h-8 w-8 text-brand-300')}
+              ${icon('banknote', 'h-8 w-8 text-brand-300')}
               <div><p class="font-semibold">${P.paymentMethod}</p><p class="text-xs text-slate-300">Auto-pay on invoice date</p></div>
             </div>
             <button type="button" class="btn btn-secondary btn-sm mt-4 w-full" data-update-card>Update payment method</button>`, 'p-5')}
@@ -840,7 +845,7 @@
       }, 1000);
     }));
     const upd = $('[data-update-card]', view);
-    if (upd) upd.addEventListener('click', () => toast('Demo portal: a secure card form would open here.', 'info'));
+    if (upd) upd.addEventListener('click', () => toast('Demo portal: a secure payment form would open here.', 'info'));
   }
 
   /* ------------------------------------------------------------------------

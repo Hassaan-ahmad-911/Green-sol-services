@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Get a Free Quote: Order a Solar Plan Set | GreenSol Services</title>
-  <meta name="description" content="Order a solar permit plan set, PE stamps or permitting in five quick steps. Upload your files and get your plan set in 24 hours.">
+  <title>Get a Free Quote: Order a Solar Design | GreenSol Services</title>
+  <meta name="description" content="Order a solar design, engineer stamps or net metering approval in five quick steps. Upload your files and get your design in 24 hours.">
   <meta name="theme-color" content="#0B1F3A">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Get a Free Quote | GreenSol Services">
-  <meta property="og:description" content="Five quick steps. Plan sets delivered in 24 hours.">
+  <meta property="og:description" content="Five quick steps. Solar designs delivered in 24 hours.">
   <meta property="og:url" content="https://greensolservices.com/quote">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@
             <p class="mt-3 max-w-xl text-lg text-slate-600">Five quick steps. Most installers finish in under 3 minutes.</p>
           </div>
           <p id="offer-banner" class="inline-flex w-fit items-center gap-2 rounded-full bg-sun-50 px-4 py-2 text-sm font-semibold text-sun-800 ring-1 ring-sun-200" hidden>
-            <i data-icon="sparkles" class="h-4 w-4"></i> First residential plan set free: applied
+            <i data-icon="sparkles" class="h-4 w-4"></i> First residential design free: applied
           </p>
         </div>
       </div>
@@ -95,31 +95,32 @@
               <fieldset data-step="2" hidden>
                 <legend class="sr-only">Project address and system details</legend>
                 <h2 class="font-display text-2xl font-bold text-navy-900" tabindex="-1" data-step-title>Where is the project?</h2>
-                <p class="mt-1.5 text-slate-600">The address tells us which AHJ and utility rules apply.</p>
+                <p class="mt-1.5 text-slate-600">The address tells us which electricity company (DISCO) and society rules apply.</p>
 
                 <div class="mt-7 grid gap-5 sm:grid-cols-6">
                   <div class="field sm:col-span-6">
                     <label for="projectName" class="field-label">Project name <span class="font-normal text-slate-500">(optional)</span></label>
-                    <input id="projectName" name="projectName" class="input" placeholder="Thompson Residence">
+                    <input id="projectName" name="projectName" class="input" placeholder="Butt Residence">
                   </div>
                   <div class="field sm:col-span-6">
-                    <label for="street" class="field-label">Street address <span class="req">*</span></label>
-                    <input id="street" name="street" class="input" autocomplete="address-line1" placeholder="4127 Willow Bend Dr">
+                    <label for="street" class="field-label">Address <span class="req">*</span></label>
+                    <input id="street" name="street" class="input" autocomplete="address-line1" placeholder="House 45, Street 7, DHA Phase 5">
                     <p class="field-error"></p>
                   </div>
                   <div class="field sm:col-span-2">
                     <label for="city" class="field-label">City <span class="req">*</span></label>
-                    <input id="city" name="city" class="input" autocomplete="address-level2" placeholder="Houston">
+                    <input id="city" name="city" class="input" list="quote-cities" autocomplete="address-level2" placeholder="Lahore">
+                    <datalist id="quote-cities"></datalist>
                     <p class="field-error"></p>
                   </div>
                   <div class="field sm:col-span-2">
-                    <label for="state" class="field-label">State <span class="req">*</span></label>
-                    <select id="state" name="state" class="input" autocomplete="address-level1"><option value="">Select</option></select>
+                    <label for="province" class="field-label">Province <span class="req">*</span></label>
+                    <select id="province" name="province" class="input" autocomplete="address-level1"><option value="">Select</option></select>
                     <p class="field-error"></p>
                   </div>
                   <div class="field sm:col-span-2">
-                    <label for="zip" class="field-label">ZIP code <span class="req">*</span></label>
-                    <input id="zip" name="zip" class="input" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" maxlength="5" placeholder="77025">
+                    <label for="postcode" class="field-label">Postal code <span class="font-normal text-slate-500">(optional)</span></label>
+                    <input id="postcode" name="postcode" class="input" inputmode="numeric" pattern="[0-9]*" autocomplete="postal-code" maxlength="5" placeholder="54000">
                     <p class="field-error"></p>
                   </div>
                 </div>
@@ -138,7 +139,7 @@
                   </div>
                   <div class="field">
                     <label for="moduleModel" class="field-label">Module make &amp; model</label>
-                    <input id="moduleModel" name="moduleModel" class="input" placeholder="Qcells Q.TRON 410 W">
+                    <input id="moduleModel" name="moduleModel" class="input" placeholder="Longi Hi-MO 6 585 W">
                   </div>
                   <div class="field">
                     <label for="inverter" class="field-label">Inverter type</label>
@@ -149,7 +150,7 @@
                     <select id="roof" name="roof" class="input"></select>
                   </div>
                   <div class="field">
-                    <label for="panel" class="field-label">Main panel rating</label>
+                    <label for="panel" class="field-label">Sanctioned load</label>
                     <select id="panel" name="panel" class="input"></select>
                   </div>
                 </div>
@@ -166,7 +167,7 @@
                     <div>
                       <div class="field pt-4">
                         <label for="batteryModel" class="field-label">Battery make &amp; model</label>
-                        <input id="batteryModel" name="batteryModel" class="input" placeholder="Tesla Powerwall 3">
+                        <input id="batteryModel" name="batteryModel" class="input" placeholder="Pylontech 10 kWh lithium">
                       </div>
                     </div>
                   </div>
@@ -193,12 +194,12 @@
                 <div class="mt-7 grid gap-5 sm:grid-cols-2">
                   <div class="field">
                     <label for="name" class="field-label">Full name <span class="req">*</span></label>
-                    <input id="name" name="name" class="input" autocomplete="name" placeholder="Jordan Hayes">
+                    <input id="name" name="name" class="input" autocomplete="name" placeholder="Ali Raza">
                     <p class="field-error"></p>
                   </div>
                   <div class="field">
                     <label for="company" class="field-label">Company <span class="req">*</span></label>
-                    <input id="company" name="company" class="input" autocomplete="organization" placeholder="Lakeshore Solar Co.">
+                    <input id="company" name="company" class="input" autocomplete="organization" placeholder="Sunrise Energy">
                     <p class="field-error"></p>
                   </div>
                   <div class="field">
@@ -208,7 +209,7 @@
                   </div>
                   <div class="field">
                     <label for="phone" class="field-label">Phone <span class="req">*</span></label>
-                    <input id="phone" name="phone" type="tel" class="input" autocomplete="tel" placeholder="(555) 123-4567">
+                    <input id="phone" name="phone" type="tel" class="input" autocomplete="tel" placeholder="0300 1234567">
                     <p class="field-error"></p>
                   </div>
                 </div>
@@ -227,7 +228,7 @@
                   </div>
                   <div class="field sm:col-span-2">
                     <label for="notes" class="field-label">Notes for our team</label>
-                    <textarea id="notes" name="notes" class="input" rows="4" placeholder="Anything we should know? Setbacks, preferred layout, HOA rules…"></textarea>
+                    <textarea id="notes" name="notes" class="input" rows="4" placeholder="Anything we should know? Preferred layout, society rules, shading…"></textarea>
                   </div>
                 </div>
               </fieldset>
@@ -268,7 +269,7 @@
                 <li class="rounded-2xl bg-mist p-5 ring-1 ring-slate-200">
                   <span class="grid h-9 w-9 place-items-center rounded-full bg-navy-900 text-sm font-bold text-white">2</span>
                   <p class="mt-4 font-semibold text-navy-900">Design starts</p>
-                  <p class="mt-1 text-sm text-slate-600">Plan set delivered in 24 hours.</p>
+                  <p class="mt-1 text-sm text-slate-600">Design delivered in 24 hours.</p>
                 </li>
                 <li class="rounded-2xl bg-mist p-5 ring-1 ring-slate-200">
                   <span class="grid h-9 w-9 place-items-center rounded-full bg-navy-900 text-sm font-bold text-white">3</span>
@@ -286,7 +287,7 @@
 
         <!-- ================= SIDEBAR ================= -->
         <aside class="lg:col-span-4" aria-label="Order summary">
-          <div class="space-y-5 lg:sticky lg:top-24">
+          <div class="space-y-5 lg:sticky lg:top-[calc(var(--top-h,112px)+1.5rem)]">
             <div class="card p-6">
               <div class="flex items-center justify-between">
                 <h2 class="font-display text-lg font-bold text-navy-900">Your estimate</h2>
@@ -295,16 +296,16 @@
               <ul id="summary-lines" class="mt-5 space-y-3 text-sm" aria-live="polite"></ul>
               <div class="mt-5 flex items-end justify-between border-t border-slate-100 pt-5">
                 <span class="text-sm font-semibold text-slate-600">Estimated total</span>
-                <span id="summary-total" class="font-display text-3xl font-extrabold text-navy-900">$0</span>
+                <span id="summary-total" class="font-display text-3xl font-extrabold text-navy-900">Rs 0</span>
               </div>
               <p id="summary-monthly" class="mt-2 text-right text-sm text-slate-500" hidden></p>
-              <p class="mt-4 text-xs leading-relaxed text-slate-500">AHJ and utility fees are billed at cost. Final price confirmed after file review.</p>
+              <p class="mt-4 text-xs leading-relaxed text-slate-500">DISCO and NEPRA fees are billed at cost. Final price confirmed after file review.</p>
             </div>
 
             <div class="card p-6">
               <ul class="space-y-4 text-sm">
-                <li class="flex items-start gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><i data-icon="zap" class="h-4 w-4"></i></span><span><span class="block font-semibold text-navy-900">Plan set in 24 hours</span><span class="text-slate-500">Rush 12-hour delivery available.</span></span></li>
-                <li class="flex items-start gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><i data-icon="file-check" class="h-4 w-4"></i></span><span><span class="block font-semibold text-navy-900">Free AHJ revisions</span><span class="text-slate-500">Corrections are always on us.</span></span></li>
+                <li class="flex items-start gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><i data-icon="zap" class="h-4 w-4"></i></span><span><span class="block font-semibold text-navy-900">Design in 24 hours</span><span class="text-slate-500">Rush 12-hour delivery available.</span></span></li>
+                <li class="flex items-start gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><i data-icon="file-check" class="h-4 w-4"></i></span><span><span class="block font-semibold text-navy-900">Free DISCO revisions</span><span class="text-slate-500">Corrections are always on us.</span></span></li>
                 <li class="flex items-start gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-700"><i data-icon="lock" class="h-4 w-4"></i></span><span><span class="block font-semibold text-navy-900">Secure file handling</span><span class="text-slate-500">Encrypted uploads, private by default.</span></span></li>
               </ul>
             </div>
@@ -312,7 +313,7 @@
             <div class="relative isolate overflow-hidden rounded-[20px] bg-navy-900 p-6 text-white">
               <div class="dark-glow absolute inset-0 -z-10"></div>
               <p class="font-display text-lg font-bold">Need a hand?</p>
-              <p class="mt-1 text-sm text-slate-300">Talk to a permitting expert. We reply fast.</p>
+              <p class="mt-1 text-sm text-slate-300">Talk to a net metering expert. We reply fast.</p>
               <div class="mt-5 grid gap-2.5">
                 <a data-link="whatsapp" class="btn btn-light btn-sm w-full"><i data-icon="whatsapp" class="h-4 w-4 text-[#1DA851]"></i> WhatsApp us</a>
                 <button type="button" class="btn btn-outline-light btn-sm w-full" data-book-call><i data-icon="calendar" class="h-4 w-4"></i> Book a call</button>

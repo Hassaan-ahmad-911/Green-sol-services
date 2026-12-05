@@ -20,9 +20,12 @@
 
 /* ---------- Base ---------- */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { opacity: 0; transition: opacity .25s ease; }
-body.is-ready { opacity: 1; }
-[id] { scroll-margin-top: 96px; }
+/* Hidden only while scripts run (html.js), so the page still shows without JS */
+body { transition: opacity .25s ease; }
+.js body { opacity: 0; }
+.js body.is-ready { opacity: 1; }
+/* Anchor targets land just below the sticky banner + header (--top-h is set by main.js) */
+[id] { scroll-margin-top: calc(var(--top-h, 104px) + 16px); }
 ::selection { background: #BBF7D0; color: var(--navy); }
 :focus-visible { outline: 3px solid rgba(22, 163, 74, .55); outline-offset: 2px; }
 img { color: transparent; }
@@ -101,8 +104,15 @@ p { text-wrap: pretty; }
 .card-hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); border-color: #CFE6D6; }
 
 /* ---------- Header & navigation ---------- */
+/* Banner + header live in one sticky bar (#site-top), so they never separate.
+   z-index 50 keeps it above page content; menus, overlays and modals sit higher. */
+.site-top { position: sticky; top: 0; z-index: 50; }
 .site-header { transition: background-color .3s ease, box-shadow .3s ease, border-color .3s ease; }
-.site-header.is-scrolled { background: rgba(255, 255, 255, .9); border-bottom-color: rgba(11, 31, 58, .07); box-shadow: 0 10px 30px -18px rgba(11, 31, 58, .25); }
+.site-header.is-scrolled { background: #fff; border-bottom-color: rgba(11, 31, 58, .07); box-shadow: 0 10px 30px -18px rgba(11, 31, 58, .28); }
+/* "Shrinks" on scroll with a transform only, so the content below never shifts */
+.site-header > div > a:first-child { transform-origin: left center; transition: transform .3s var(--ease-out); }
+.site-header.is-scrolled > div > a:first-child { transform: scale(.92); }
+@media (prefers-reduced-motion: reduce) { .site-header > div > a:first-child { transition: none; } }
 
 .nav-link {
   position: relative; display: inline-flex; align-items: center; gap: .3rem;
@@ -274,8 +284,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--green-700); }
 .dropzone:focus-within { outline: 3px solid rgba(22, 163, 74, .45); outline-offset: 2px; }
 
 /* ---------- Scroll reveal ---------- */
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: var(--d, 0ms); }
-.reveal.is-visible { opacity: 1; transform: none; }
+.reveal { transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: var(--d, 0ms); }
+.js .reveal:not(.is-visible) { opacity: 0; transform: translateY(14px); }
 
 .img-fade { opacity: 0; transition: opacity .6s ease; }
 .img-fade.is-loaded { opacity: 1; }
@@ -302,6 +312,130 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--green-700); }
 .float-a { animation: floatY 7s ease-in-out infinite; }
 .float-b { animation: floatY 8s ease-in-out -3s infinite; }
 @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ==========================================================================
+   Home page: images & motion
+   Only transform and opacity are animated. Nothing here hides content
+   unless html.js is set (scripts running); GSAP work lives in home-motion.js.
+   ========================================================================== */
+
+/* Softly drifting sun glow behind the hero */
+.sun-glow {
+  top: -14rem; right: -10rem; width: 44rem; height: 44rem; border-radius: 999px;
+  background: radial-gradient(closest-side, rgba(245, 158, 11, .22), rgba(245, 158, 11, .08) 55%, transparent 72%);
+  animation: sunDrift 18s ease-in-out infinite alternate;
+}
+@keyframes sunDrift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-7rem, 4rem, 0) scale(1.12); } }
+
+/* Hero photo crossfade with a slow Ken Burns zoom on the visible slide */
+.hero-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; will-change: opacity; }
+.hero-slide.is-active { opacity: 1; z-index: 1; }
+.hero-slide.is-active, .hero-slide.is-prev { animation: kenBurns 9s linear forwards; }
+@keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.09); } }
+@keyframes kenBurnsSm { from { transform: scale(1); } to { transform: scale(1.05); } }
+.hero-dots span { width: 6px; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .55); transition: width .4s var(--ease-out), background-color .4s; }
+.hero-dots span.is-on { width: 18px; background: #fff; }
+
+/* Hero chips: GSAP animates --chip-y so it never fights the float animation */
+[data-hero-chip] { translate: 0 var(--chip-y, 0px); }
+
+/* Hero headline split into words by home-motion.js (mask reveal) */
+.hw { display: inline-block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; vertical-align: top; }
+.hw-i { display: inline-block; will-change: transform; }
+
+/* Codes & coverage marquee (pauses on hover; static row with reduced motion) */
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.marquee-list { display: flex; flex-shrink: 0; gap: .75rem; padding-right: .75rem; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+
+/* Background photos under dark or tinted layers */
+.stats-texture { filter: blur(2px) saturate(.7); transform: scale(1.04); }
+.stats-texture.is-loaded { opacity: .2; }
+.ahj-skyline.is-loaded { opacity: .38; }
+.savings-photo { mix-blend-mode: luminosity; }
+.savings-photo.is-loaded { opacity: .9; }
+.testimonials-photo { filter: blur(6px) saturate(.6); transform: scale(1.06); }
+.testimonials-photo.is-loaded { opacity: .14; }
+
+/* Faint solar-cell pattern (pricing) */
+.bg-solar-pattern {
+  background-image:
+    linear-gradient(rgba(22, 163, 74, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 163, 74, .07) 1px, transparent 1px),
+    linear-gradient(rgba(11, 31, 58, .045) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(11, 31, 58, .045) 2px, transparent 2px);
+  background-size: 22px 22px, 22px 22px, 88px 132px, 88px 132px;
+  background-position: -1px -1px, -1px -1px, -2px -2px, -2px -2px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 20%, transparent 85%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 20%, transparent 85%);
+}
+
+/* Image reveal: a curtain lifts off and the photo settles from 1.1x scale.
+   Triggered by the existing scroll-reveal (.reveal → .is-visible). */
+.img-wipe { isolation: isolate; }
+.img-wipe > img { transition: transform 1.3s var(--ease-out), scale .7s var(--ease-out), opacity .6s ease; transition-delay: calc(var(--d, 0ms) + 80ms), 0s, 0s; }
+.js .reveal:not(.is-visible) .img-wipe > img, .js .img-wipe.reveal:not(.is-visible) > img { transform: scale(1.1); }
+.js .img-wipe::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(135deg, #E4ECF6, #DCE7F2);
+  transform-origin: top; transition: transform 1s var(--ease-out) calc(var(--d, 0ms) + 120ms);
+}
+.js .is-visible .img-wipe::after, .js .img-wipe.is-visible::after { transform: scaleY(0); }
+
+/* Desktop only: gentle zoom on card photos when hovering the card */
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .card-media > img { scale: 1.06; }
+  .group:hover .step-media > img { scale: 1.04; }
+}
+/* Touch: a press effect instead of hover */
+@media (hover: none) {
+  [data-page="home"] .card-hover:hover { transform: none; box-shadow: var(--shadow-soft); }
+  .press { transition: transform .18s var(--ease-out), box-shadow .3s ease; }
+  .press:active { transform: scale(.985); }
+}
+
+/* How it works: connecting line + lit steps */
+.step-line { position: absolute; display: block; overflow: hidden; border-radius: 2px; background: #E2E8F0; }
+.step-line-v { inset: 0 auto 0 -1px; width: 2px; }
+.step-line-h { left: 0; right: 0; top: -1px; height: 2px; }
+.step-line-fill { position: absolute; inset: 0; display: block; background: linear-gradient(90deg, var(--green), #4ADE80); transform-origin: left center; }
+.step-line-v .step-line-fill { background: linear-gradient(180deg, var(--green), #4ADE80); transform-origin: center top; }
+/* The line starts empty only when the motion script will draw it */
+.motion-on .step-line-h .step-line-fill { transform: scaleX(0); }
+.motion-on .step-line-v .step-line-fill { transform: scaleY(0); }
+.step-icon { transition: background-color .5s ease, color .5s ease, box-shadow .5s ease, transform .5s var(--ease-out); }
+.step.is-lit .step-icon { background: var(--green-700); color: #fff; box-shadow: 0 0 0 6px rgba(22, 163, 74, .14), 0 14px 30px -12px rgba(22, 163, 74, .7); transform: translateY(-2px); }
+.step-num { transition: background-color .5s ease; }
+.step.is-lit .step-num { background: var(--sun); color: var(--navy); }
+
+/* Scroll reveals feel a little fuller on the home page (smaller on phones) */
+.js [data-page="home"] .reveal { transition-duration: .85s; }
+.js [data-page="home"] .reveal:not(.is-visible) { transform: translateY(28px); }
+@media (max-width: 639.98px) {
+  .js [data-page="home"] .reveal { transition-duration: .6s; }
+  .js [data-page="home"] .reveal:not(.is-visible) { transform: translateY(16px); }
+  .sun-glow { width: 26rem; height: 26rem; top: -10rem; right: -9rem; animation-duration: 24s; }
+  .hero-slide.is-active, .hero-slide.is-prev { animation-name: kenBurnsSm; }
+}
+
+/* Primary buttons on the home page: a soft shine sweeps across on hover */
+[data-page="home"] .btn-primary { position: relative; overflow: hidden; isolation: isolate; }
+[data-page="home"] .btn-primary::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-page="home"] .btn-primary:hover::after { transform: translateX(120%); transition: transform .8s var(--ease-out); }
+}
+
+/* Portal laptop floats gently on desktop */
+@media (min-width: 1024px) {
+  [data-portal] .laptop { animation: floatY 9s ease-in-out infinite; }
+  [data-portal] .phone { animation: floatY 7s ease-in-out -2s infinite; }
+}
 
 /* ---------- Carousel ---------- */
 .carousel-track { transition: transform .65s var(--ease-out); touch-action: pan-y; }
@@ -529,10 +663,18 @@ fieldset { min-width: 0; }
     animation-duration: .01ms !important; animation-iteration-count: 1 !important;
     transition-duration: .01ms !important; scroll-behavior: auto !important;
   }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal:not(.is-visible) { opacity: 1; transform: none; }
   .underline-sun path { stroke-dashoffset: 0; }
+  /* Home: everything static and fully shown */
+  .js .reveal:not(.is-visible) .img-wipe > img { transform: none; }
+  .js .img-wipe::after { display: none; }
+  .sun-glow, .hero-slide, [data-portal] .laptop, [data-portal] .phone { animation: none !important; }
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none !important; width: auto; }
+  .marquee-list { flex-wrap: wrap; justify-content: center; row-gap: .6rem; padding-right: 0; }
+  .marquee-list[aria-hidden="true"] { display: none; }
 }
 @media print {
-  #promo-bar, .site-header, .wa-fab, footer { display: none !important; }
-  body { opacity: 1 !important; }
+  #promo-bar, .site-top, .site-header, .wa-fab, footer { display: none !important; }
+  body, .js body { opacity: 1 !important; }
 }

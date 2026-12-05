@@ -22,10 +22,13 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-  const money = (n, decimals = 0) =>
-    '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  /* Prices are Pakistani rupees, formatted the Pakistani way: Rs 15,000 */
+  const money = (n, decimals = 0) => {
+    const v = Number(n) || 0;
+    return (v < 0 ? '−' : '') + 'Rs ' + Math.abs(v).toLocaleString('en-PK', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+  };
   const number = (n, decimals = 0) =>
-    Number(n).toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    Number(n).toLocaleString('en-PK', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   const escapeHtml = (s) =>
     String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v).trim());
@@ -40,7 +43,7 @@
   };
 
   const waLink = (text = C.whatsappText) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
-  const fullAddress = () => `${C.address.street}, ${C.address.city}, ${C.address.state} ${C.address.zip}`;
+  const fullAddress = () => `${C.address.street}, ${C.address.area}, ${C.address.city}, ${C.address.country}`;
 
   /** Animate a number inside an element (used by calculators). */
   function tween(el, to, format = (v) => v, duration = 450) {
@@ -165,7 +168,7 @@
     users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
     user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
-    dollar: '<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+    banknote: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>',
     search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
     settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>',
@@ -315,17 +318,19 @@
     const active = (id) => (page === id ? 'is-active" aria-current="page' : '');
 
     const html = `
+      <div id="top" aria-hidden="true"></div>
+      <div id="site-top" class="site-top sticky top-0 z-50">
       ${promoClosed ? '' : `
-      <div id="promo-bar" class="relative z-[51] bg-navy-900 text-white">
-        <div class="mx-auto flex max-w-7xl items-center justify-center gap-3 px-12 py-2.5 text-[13px] sm:text-sm">
+      <div id="promo-bar" class="relative bg-navy-900 text-white">
+        <div class="mx-auto flex max-w-7xl items-center justify-center gap-3 px-12 py-2 text-[13px] sm:py-2.5 sm:text-sm">
           <span class="hidden rounded-full bg-sun-500 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-navy-950 sm:inline">Offer</span>
-          <p class="text-center text-white/85"><span class="font-semibold text-white">${C.promo}</span>
+          <p class="truncate text-center text-white/85 sm:overflow-visible sm:whitespace-normal"><span class="font-semibold text-white"><span class="sm:hidden">${C.promoShort}</span><span class="hidden sm:inline">${C.promo}</span></span>
             <a href="quote.html?offer=first-free" class="hit ml-1 inline-flex items-center gap-1 font-semibold text-brand-300 underline-offset-4 hover:underline">Claim it ${icon('arrow-right', 'h-3.5 w-3.5')}</a></p>
         </div>
         <button type="button" data-promo-close class="absolute right-1 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg text-white/60 transition hover:bg-white/10 hover:text-white lg:right-1.5 lg:h-10 lg:w-10" aria-label="Dismiss offer">${icon('x', 'h-4 w-4')}</button>
       </div>`}
 
-      <header id="top" class="site-header sticky top-0 z-50 border-b border-transparent bg-white/80 backdrop-blur-md max-lg:bg-white/95 max-lg:backdrop-blur-none">
+      <header class="site-header relative border-b border-transparent bg-white/80 backdrop-blur-md max-lg:bg-white/95 max-lg:backdrop-blur-none">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4 min-[360px]:px-5 sm:gap-4 sm:px-6 lg:h-[72px] lg:px-8">
           <a href="index.html" class="hit shrink-0 rounded-lg" aria-label="${C.name}, home">${logo()}</a>
 
@@ -366,6 +371,7 @@
           </div>
         </div>
       </header>
+      </div>
 
       <div class="menu-overlay fixed inset-0 z-[60] bg-navy-950/40 backdrop-blur-sm" data-menu-overlay hidden></div>
       <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 z-[70] flex w-full max-w-sm flex-col bg-white shadow-2xl" role="dialog" aria-modal="true" aria-label="Menu" hidden>
@@ -407,12 +413,25 @@
   function initHeader() {
     const header = $('.site-header');
     if (!header) return;
+    const bar = $('#site-top') || header;
 
-    // Shadow once the page scrolls
+    // White background + soft shadow once the page scrolls (the bar stays put)
     let ticking = false;
-    const onScroll = () => { header.classList.toggle('is-scrolled', window.scrollY > 8); ticking = false; };
+    const onScroll = () => {
+      const on = window.scrollY > 8;
+      header.classList.toggle('is-scrolled', on);
+      bar.classList.toggle('is-scrolled', on);
+      ticking = false;
+    };
     window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
     onScroll();
+
+    // Publish the sticky bar's height (banner + header) as --top-h, so
+    // anchor targets and other sticky elements sit just below it.
+    const setTopH = () => document.documentElement.style.setProperty('--top-h', `${Math.round(bar.getBoundingClientRect().height)}px`);
+    setTopH();
+    if ('ResizeObserver' in window) new ResizeObserver(setTopH).observe(bar);
+    else window.addEventListener('resize', setTopH);
 
     // Services mega menu: hover on desktop, click/keyboard everywhere
     $$('[data-mega]').forEach((wrap) => {
@@ -514,7 +533,7 @@
         <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
           <div class="grid gap-6 border-b border-white/10 py-12 lg:grid-cols-2 lg:items-center">
             <div>
-              <p class="font-display text-2xl font-bold text-white">Permit tips & code updates, monthly.</p>
+              <p class="font-display text-2xl font-bold text-white">Net metering tips & NEPRA updates, monthly.</p>
               <p class="mt-2">One short email. Unsubscribe anytime.</p>
             </div>
             <form class="flex flex-col gap-3 sm:flex-row" data-newsletter novalidate>
@@ -534,7 +553,7 @@
               <ul class="mt-6 space-y-1 text-sm sm:space-y-3">
                 <li><a data-link="phone" class="touch-target inline-flex min-h-[44px] items-center gap-3 transition hover:text-white sm:min-h-0">${icon('phone', 'h-4 w-4 shrink-0 text-brand-400')}${C.phone}</a></li>
                 <li><a data-link="email" class="touch-target break-anywhere inline-flex min-h-[44px] min-w-0 items-center gap-3 transition hover:text-white sm:min-h-0">${icon('mail', 'h-4 w-4 shrink-0 text-brand-400')}<span class="min-w-0">${C.email}</span></a></li>
-                <li class="flex items-start gap-3">${icon('map-pin', 'mt-0.5 h-4 w-4 shrink-0 text-brand-400')}<span>${a.street}<br>${a.city}, ${a.state} ${a.zip}</span></li>
+                <li class="flex items-start gap-3">${icon('map-pin', 'mt-0.5 h-4 w-4 shrink-0 text-brand-400')}<span>${a.street}<br>${a.area}, ${a.city}, ${a.country}</span></li>
                 <li class="flex items-center gap-3">${icon('clock', 'h-4 w-4 text-brand-400')}${C.hours.label}</li>
               </ul>
               <div class="mt-6 hidden flex-wrap gap-2 sm:flex lg:hidden">${socialLinks}</div>
@@ -552,13 +571,14 @@
             <div class="col-span-2 sm:col-span-1 lg:col-span-3">
               <h3 class="text-sm font-semibold uppercase tracking-wider text-white">Resources</h3>
               <ul class="mt-3 grid grid-cols-2 gap-x-6 text-[15px] sm:mt-4 sm:block sm:space-y-2.5">
-                ${link('pricing.html#calculator', 'Cost calculator')}${link('index.html#ahj', 'Check your AHJ')}${link('index.html#savings', 'Solar savings calculator')}${link('faq.html', 'FAQ')}
+                ${link('pricing.html#calculator', 'Cost calculator')}${link('index.html#check-area', 'Check your area')}${link('index.html#savings', 'Solar savings calculator')}${link('faq.html', 'FAQ')}
                 <li><button type="button" class="touch-target inline-flex min-h-[44px] min-w-[44px] items-center py-2 transition hover:text-white sm:min-h-[32px] sm:min-w-0 sm:py-0" data-book-call>Book a call</button></li>
               </ul>
               <div class="mt-6 flex flex-wrap gap-2 sm:hidden lg:flex">${socialLinks}</div>
             </div>
           </div>
 
+          <p class="flex items-start gap-2.5 border-t border-white/10 py-6 text-sm leading-relaxed">${icon('map', 'mt-0.5 h-4 w-4 shrink-0 text-brand-400')}<span><span class="font-semibold text-white">${C.serviceArea}:</span> ${C.cities.join(', ')} and more.</span></p>
           <div class="footer-bottom flex flex-col gap-4 border-t border-white/10 py-7 text-sm sm:flex-row sm:items-center sm:justify-between">
             <p>© <span data-year></span> ${C.name}. All rights reserved.</p>
             <div class="flex flex-wrap gap-x-6 gap-y-0 sm:gap-y-2">
@@ -581,13 +601,20 @@
   /** <div data-cta-band data-title="…" data-text="…"></div> → closing CTA section */
   function renderCtaBands() {
     $$('[data-cta-band]').forEach((el) => {
-      const title = el.dataset.title || 'Your next permit, approved faster.';
-      const text = el.dataset.text || 'Send your first project today. Your first residential plan set is on us.';
+      const title = el.dataset.title || 'Your next net metering file, approved faster.';
+      const text = el.dataset.text || 'Send your first project today. Your first residential design is on us.';
+      // Optional data-bg="<image key>": a visible photo under a dark overlay (home page)
+      const bg = el.dataset.bg
+        ? `<div class="cta-photo absolute -inset-y-[12%] inset-x-0 -z-10" data-parallax="cta">
+              <img data-img="${el.dataset.bg}" data-w="1600" data-h="900" data-q="80" data-srcset sizes="(min-width: 1280px) 1216px, 100vw" alt="" loading="lazy" decoding="async" width="1600" height="900" class="img-fade h-full w-full object-cover">
+            </div>
+            <div class="absolute inset-0 -z-10 bg-gradient-to-b from-navy-950/80 via-navy-900/70 to-navy-950/85"></div>`
+        : '<img data-img="ctaTexture" data-w="1200" data-h="560" data-q="55" data-srcset sizes="100vw" alt="" loading="lazy" decoding="async" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-[0.16]">';
       el.outerHTML = `
         <section class="px-5 pb-14 sm:px-6 sm:pb-24 lg:px-8 lg:pb-28 ${el.dataset.class || ''}" aria-label="Get started">
           <div class="reveal relative isolate mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-navy-900 px-5 py-12 text-center sm:px-12 sm:py-20">
-            <img data-img="ctaTexture" data-w="1200" data-h="560" data-q="55" data-srcset sizes="100vw" alt="" loading="lazy" decoding="async" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-[0.16]">
-            <div class="cta-glow absolute inset-0 -z-10"></div>
+            ${bg}
+            <div class="cta-glow absolute inset-0 -z-10 ${el.dataset.bg ? 'opacity-60' : ''}"></div>
             <div class="bg-grid-dark absolute inset-0 -z-10 opacity-60"></div>
             <h2 class="mx-auto max-w-3xl font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">${title}</h2>
             <p class="mx-auto mt-5 max-w-xl text-lg text-slate-300">${text}</p>
@@ -596,9 +623,9 @@
               <button type="button" class="btn btn-outline-light btn-lg" data-book-call>${icon('calendar', 'h-5 w-5')} Book a Call</button>
             </div>
             <ul class="mt-9 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-slate-300">
-              <li class="flex items-center gap-2">${icon('check', 'h-4 w-4 text-brand-400')} 24-hour plan sets</li>
+              <li class="flex items-center gap-2">${icon('check', 'h-4 w-4 text-brand-400')} 24-hour designs</li>
               <li class="flex items-center gap-2">${icon('check', 'h-4 w-4 text-brand-400')} No minimums</li>
-              <li class="flex items-center gap-2">${icon('check', 'h-4 w-4 text-brand-400')} All 50 states</li>
+              <li class="flex items-center gap-2">${icon('check', 'h-4 w-4 text-brand-400')} ${D.stats[3].value}+ cities across Pakistan</li>
             </ul>
           </div>
         </section>`;
@@ -662,7 +689,7 @@
                   <img src="${imgUrl(t.photo, 112, 112, 'crop=faces')}" alt="Portrait of ${t.name}" width="56" height="56" decoding="async" class="h-14 w-14 rounded-full object-cover shadow ring-4 ring-white">
                   <div>
                     <p class="flex flex-wrap items-center gap-2 font-semibold text-navy-900">${t.name}<span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Sample</span></p>
-                    <p class="text-sm text-slate-500">${t.role}, ${t.company}</p>
+                    <p class="text-sm text-slate-500">${t.role}, ${t.company}${t.location ? `, ${t.location}` : ''}</p>
                   </div>
                 </figcaption>
               </div>
@@ -781,6 +808,10 @@
     root.addEventListener('mouseleave', () => { paused = false; });
     root.addEventListener('focusin', () => { paused = true; });
     root.addEventListener('focusout', () => { paused = false; });
+    // Touch: pause while a finger is on the carousel, resume a moment after
+    let touchTimer = null;
+    root.addEventListener('touchstart', () => { clearTimeout(touchTimer); paused = true; }, { passive: true });
+    root.addEventListener('touchend', () => { clearTimeout(touchTimer); touchTimer = setTimeout(() => { paused = false; }, 4000); }, { passive: true });
     root.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') go(index - 1, true);
       if (e.key === 'ArrowRight') go(index + 1, true);
@@ -862,10 +893,10 @@
       if (C.hours.openDays.includes(d.getDay())) {
         days.push({
           date: new Date(d),
-          dow: d.toLocaleDateString('en-US', { weekday: 'short' }),
+          dow: d.toLocaleDateString('en-PK', { weekday: 'short' }),
           day: d.getDate(),
-          mon: d.toLocaleDateString('en-US', { month: 'short' }),
-          long: d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }),
+          mon: d.toLocaleDateString('en-PK', { month: 'short' }),
+          long: d.toLocaleDateString('en-PK', { weekday: 'long', month: 'long', day: 'numeric' }),
         });
       }
     }
@@ -890,7 +921,7 @@
         <div class="p-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] min-[360px]:px-6 sm:p-8" data-book-step="form">
           <span class="grid h-12 w-12 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">${icon('calendar', 'h-6 w-6')}</span>
           <h2 id="book-title" class="mt-5 font-display text-2xl font-bold text-navy-900">Book a 15-minute call</h2>
-          <p class="mt-2 text-slate-600">Talk to a permitting expert about your projects. No pressure, no sales script.</p>
+          <p class="mt-2 text-slate-600">Talk to a net metering expert about your projects. No pressure, no sales script.</p>
           <form class="mt-6 space-y-6" novalidate data-book-form>
             <fieldset>
               <legend class="field-label">Pick a day</legend>
@@ -907,14 +938,14 @@
               </div>
             </fieldset>
             <fieldset class="field">
-              <legend class="field-label">Pick a time <span class="font-normal text-slate-500">(Central Time)</span></legend>
+              <legend class="field-label">Pick a time <span class="font-normal text-slate-500">(${C.hours.zoneLabel})</span></legend>
               <div class="grid grid-cols-3 gap-2" data-slots></div>
               <p class="field-error"></p>
             </fieldset>
             <div class="grid gap-4 sm:grid-cols-2">
               <div class="field">
                 <label class="field-label" for="book-name">Your name</label>
-                <input id="book-name" name="name" class="input" autocomplete="name" placeholder="Alex Johnson">
+                <input id="book-name" name="name" class="input" autocomplete="name" placeholder="Ali Raza">
                 <p class="field-error"></p>
               </div>
               <div class="field">
@@ -1155,6 +1186,8 @@
     initHeader();
     whenStylesSettle(() => requestAnimationFrame(() => {
       document.body.classList.add('is-ready');
+      window.GS.ready = true;
+      document.dispatchEvent(new CustomEvent('gs:ready'));
       setupScrollHints(document);
       fabCheck();
       // Re-apply #hash scrolling once dynamic sections exist

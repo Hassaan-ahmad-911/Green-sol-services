@@ -12,36 +12,40 @@
 (function () {
   'use strict';
 
+  /* Pakistani rupee label used inside this file, e.g. rs(15000) → "Rs 15,000".
+     The rest of the site uses GS.money(), which formats the same way. */
+  const rs = (n) => 'Rs ' + Math.round(Number(n)).toLocaleString('en-PK');
+
   /* ------------------------------------------------------------------------
-     PRICE LIST: single source of truth (USD). Used by the pricing page,
-     cost calculator, quote form and home page.
+     PRICE LIST (DEMO): single source of truth, in Pakistani rupees (PKR).
+     Used by the pricing page, cost calculator, quote form and home page.
      ------------------------------------------------------------------------ */
   const PRICES = {
-    planSet: 130,          // Residential permit plan set, per project
-    peStamp: 99,           // One PE stamp (structural OR electrical)
-    bothStamps: 149,       // Structural + electrical stamps on one project
-    permitting: 75,        // Permit running, per project
-    interconnection: 60,   // Interconnection & PTO application
-    siteSurvey: 45,        // Remote site survey review
-    proposal: 25,          // Sales proposal + shade report
-    battery: 40,           // Battery / ESS add-on to a plan set
-    rush: 50,              // Rush 12-hour delivery
-    wetStamp: 35,          // Wet stamp printing + overnight shipping
+    planSet: 15000,        // Residential solar system design / plan set, per project
+    peStamp: 10000,        // One engineer stamp (structural OR electrical)
+    bothStamps: 18000,     // Structural + electrical stamps on one project
+    permitting: 12000,     // Building / housing society NOC handling, per project
+    interconnection: 25000,// Net metering application & approval handling
+    siteSurvey: 8000,      // Site survey review
+    proposal: 5000,        // Sales proposal + shade report
+    battery: 6000,         // Battery / hybrid add-on to a design
+    rush: 7500,            // Rush 12-hour delivery
+    wetStamp: 3500,        // Printed stamped copies + courier
   };
 
   /* KEY NUMBERS (DEMO): reused in several places across the site. */
   const KEY = {
-    planSets: 10000,        // plan sets delivered
+    planSets: 1500,         // solar systems designed
     approvalRate: 98,       // % approved on first submission
-    turnaroundHrs: 24,      // average plan set turnaround
-    states: 50,             // states covered
-    installers: '650+',     // installer partners
+    turnaroundHrs: 24,      // average design turnaround
+    cities: 40,             // cities served
+    installers: '250+',     // installer partners
   };
 
-  /* "Typical provider" prices used for the savings comparison (DEMO estimates). */
+  /* "Typical provider" prices used for the savings comparison (DEMO estimates, PKR). */
   const TYPICAL = {
-    planSet: 195, peStamp: 150, bothStamps: 275, permitting: 125, interconnection: 95,
-    siteSurvey: 75, proposal: 45, battery: 60, rush: 100, wetStamp: 50,
+    planSet: 25000, peStamp: 15000, bothStamps: 28000, permitting: 20000, interconnection: 40000,
+    siteSurvey: 12000, proposal: 8000, battery: 10000, rush: 12000, wetStamp: 5000,
   };
 
   window.GS_DATA = {
@@ -52,31 +56,36 @@
       name: 'GreenSol Services',
       shortName: 'GreenSol',
       domain: 'greensolservices.com',
-      tagline: 'Solar permit plan sets, PE stamps and permitting for installers in all 50 states.',
+      tagline: 'Solar designs, engineer stamps and net metering approvals for installers across Pakistan.',
       email: 'info@greensolservices.com',
-      phone: '+1 (555) 123-4567',          // DEMO number
-      phoneHref: '+15551234567',           // DEMO, used for tel: links
-      whatsapp: '15551234567',             // DEMO, country code + number, digits only
-      whatsappText: "Hi GreenSol! I'd like a quote for a solar permit plan set.",
+      phone: '+92 300 1234567',            // DEMO number
+      phoneHref: '+923001234567',          // DEMO, used for tel: links
+      whatsapp: '923001234567',            // DEMO, country code + number, digits only (wa.me link)
+      whatsappText: "Hi GreenSol! I'd like a quote for a solar design and net metering approval.",
       address: {                           // DEMO office address
-        street: '5300 Memorial Dr, Suite 200',
-        city: 'Houston',
-        state: 'TX',
-        zip: '77007',
+        street: 'Office 12, 3rd Floor, Main Boulevard',
+        area: 'Gulberg III',
+        city: 'Lahore',
+        country: 'Pakistan',
+        postcode: '54660',
       },
-      mapQuery: 'Houston, TX',             // DEMO, what the contact-page map centers on
+      mapQuery: 'Main Boulevard, Gulberg III, Lahore, Pakistan', // DEMO, what the contact-page map centers on
       hours: {
-        label: 'Mon–Sat, 8 AM–6 PM (CST)',
-        timezone: 'America/Chicago',
+        label: 'Mon–Sat, 9 AM–6 PM (PKT)',
+        zoneLabel: 'Pakistan time, PKT',
+        timezone: 'Asia/Karachi',          // open/closed status is worked out in Pakistan time
         openDays: [1, 2, 3, 4, 5, 6],      // 0 = Sunday … 6 = Saturday
-        openHour: 8,
+        openHour: 9,
         closeHour: 18,
       },
       founded: 2018,                       // DEMO
       approvalRate: KEY.approvalRate + '%',
       trustLine: 'Trusted by ' + KEY.installers + ' installers',
       responseTime: 'within 1 business hour',
-      promo: 'Your first residential plan set is free.',
+      promo: 'Your first residential solar design is free.',
+      promoShort: 'First solar design free.',
+      serviceArea: 'Serving all major cities of Pakistan',
+      cities: ['Lahore', 'Karachi', 'Islamabad', 'Rawalpindi', 'Faisalabad', 'Multan', 'Peshawar', 'Sialkot', 'Gujranwala', 'Okara'],
       social: {                            // DEMO, replace with real profile URLs
         linkedin: 'https://www.linkedin.com/',
         facebook: 'https://www.facebook.com/',
@@ -99,16 +108,45 @@
       aboutRooftop: '1611365892117-00ac5ef43c90',// Commercial rooftop solar
       servicesHero: '1509391366360-2e959784a276',// Solar array under clouds
       contact: '1508514177221-188b1cf16e9d',     // Solar array, blue sky
+
+      // Home page (one per section; services and steps follow the order of the data below)
+      homeHeroArray: '1508514177221-188b1cf16e9d',     // Hero slide 2: commercial solar array
+      homeHeroPlans: '1454165804606-c3d57bc86b40',     // Hero slide 3: engineers reviewing drawings
+      homeStatsTexture: '1625301840055-7c1b7198cfc0',  // Stats band: solar cells (blurred)
+      homeAhj: '1477959858617-67f85cf4f1df',           // AHJ tool: city skyline from above
+      homeWhy: '1621905251918-48416bd8575a',           // Why us: electrician working at a meter
+      homeSavings: '1655300256486-4ec7251bf84e',       // Savings: home with rooftop solar
+      homeTestimonials: '1559302504-64aae6ca6b6d',     // Testimonials: installer wiring a panel (blurred)
+      homeCta: '1611365892117-00ac5ef43c90',           // Final CTA: solar field at sunset
     },
+
+    /* Home page service-card photos, keyed by service id */
+    serviceImages: {
+      'plan-sets': ['1503387837-b154d5074bd2', 'Hand drafting a plan drawing with a scale ruler'],
+      'pe-stamps': ['1450101499163-c8848c66ca85', 'Engineer signing off a printed document with a pen'],
+      permitting: ['1523292562811-8fa7962a78c8', 'Stone columns at the entrance of a civic government building'],
+      interconnection: ['1509390144018-eeaf65052242', 'Electricity grid substation transformer and power lines under a blue sky'],
+      'site-survey': ['1542336391-ae2936d8efe4', 'Crew in hard hats carrying a solar panel across a tiled roof'],
+      proposals: ['1460925895917-afdab827c52f', 'Laptop showing a dashboard of charts and graphs'],
+    },
+
+    /* Home page "How it works" photos, in step order */
+    stepImages: [
+      ['1563986768609-322da13575f3', 'Hands typing on a laptop while holding a phone'],
+      ['1551434678-e076c223a692', 'Designers working side by side at computer screens'],
+      ['1586282391129-76a6df230234', 'Application form on a clipboard beside a laptop'],
+      ['1613665813446-82a78c468a1d', 'Finished rooftop solar installation at sunset'],
+    ],
+
 
     /* ----------------------------------------------------------------------
        HOME: STATS BAND (DEMO numbers)
        ---------------------------------------------------------------------- */
     stats: [
-      { value: KEY.planSets, suffix: '+', label: 'Plan sets delivered' },
+      { value: KEY.planSets, suffix: '+', label: 'Systems designed' },
       { value: KEY.approvalRate, suffix: '%', label: 'First-time approval rate' },
-      { value: KEY.turnaroundHrs, suffix: 'h', label: 'Average plan set turnaround' },
-      { value: KEY.states, suffix: '', label: 'States covered' },
+      { value: KEY.turnaroundHrs, suffix: 'h', label: 'Average design turnaround' },
+      { value: KEY.cities, suffix: '+', label: 'Cities served' },
     ],
 
     /* ----------------------------------------------------------------------
@@ -118,11 +156,11 @@
       {
         id: 'plan-sets',
         icon: 'file-text',
-        title: 'Permit Plan Sets',
+        title: 'Solar Design & Plan Sets',
         menuLine: 'Residential & commercial drawings',
-        short: 'Code-compliant plan sets drafted to your AHJ’s exact rules.',
-        description: 'Clean, complete drawings that plan reviewers approve the first time, for rooftop, ground-mount and battery projects.',
-        bullets: ['Site, roof and attachment plans', 'Single-line diagrams and electrical calcs', 'Labels, placards and spec sheets', 'Battery (ESS) and EV charger add-ons'],
+        short: 'Complete system designs and drawings, built to your DISCO’s net metering rules.',
+        description: 'Clean, complete drawings that DISCO engineers approve the first time, for rooftop, ground-mount and hybrid battery systems.',
+        bullets: ['Site, roof and structure layouts', 'Single-line diagram and electrical calcs', 'Panel, inverter and cable schedules', 'Battery (hybrid) and EV charger add-ons'],
         turnaround: '24 hours',
         priceFrom: PRICES.planSet,
         priceUnit: 'per project',
@@ -133,41 +171,41 @@
       {
         id: 'pe-stamps',
         icon: 'stamp',
-        title: 'PE Stamps',
-        menuLine: 'Structural & electrical, all 50 states',
-        short: 'Structural and electrical PE review and stamps in all 50 states.',
-        description: 'Licensed professional engineers review your design, run the calculations and stamp it, digitally or with a wet stamp.',
-        bullets: ['Structural load calcs and roof letters', 'Electrical calcs, wire sizing and voltage drop', 'Digital stamps or overnight wet stamps', 'Licensed PEs in all 50 states and DC'],
+        title: 'Engineer Stamps',
+        menuLine: 'Structural & electrical, PEC registered',
+        short: 'Structural and electrical review and stamps by PEC-registered engineers.',
+        description: 'PEC-registered engineers review your design, run the calculations and stamp it, digitally or on printed copies.',
+        bullets: ['Structural checks for roofs and steel structures', 'Electrical calcs, cable sizing and protection', 'Digital stamps or printed stamped copies', 'PEC-registered engineers, accepted nationwide'],
         turnaround: '24–48 hours',
         priceFrom: PRICES.peStamp,
         priceUnit: 'per stamp',
         quoteKey: 'pe-stamps',
         image: '1450101499163-c8848c66ca85',
-        alt: 'Professional engineer signing solar engineering documents',
+        alt: 'Engineer signing solar engineering documents',
       },
       {
         id: 'permitting',
         icon: 'send',
-        title: 'Permit Running',
-        menuLine: 'Submit, track & clear comments',
-        short: 'We submit to the AHJ, track plan check and answer every comment.',
-        description: 'Hand off the paperwork. We file with the AHJ, follow up daily and handle corrections until your permit is issued.',
-        bullets: ['Online and in-person AHJ submissions', 'Daily plan-check tracking and updates', 'Fast responses to reviewer comments', 'Permit fees paid for you at cost'],
+        title: 'Building & Society NOCs',
+        menuLine: 'Submit, track & clear objections',
+        short: 'We file building and housing society NOCs, track them and answer every objection.',
+        description: 'Hand off the paperwork. We apply to the building authority or housing society, follow up daily and handle objections until your NOC is issued.',
+        bullets: ['Society and building authority applications', 'Daily tracking and status updates', 'Fast responses to objections', 'Official fees paid for you at cost'],
         turnaround: 'Submitted in 1–2 days',
         priceFrom: PRICES.permitting,
         priceUnit: 'per project',
         quoteKey: 'permitting',
         image: '1586281380349-632531db7ed4',
-        alt: 'Permit checklist on a clipboard next to a laptop',
+        alt: 'Approval checklist on a clipboard next to a laptop',
       },
       {
         id: 'interconnection',
         icon: 'plug',
-        title: 'Interconnection & PTO',
-        menuLine: 'Utility applications to approval',
-        short: 'Utility applications filed and tracked through permission to operate.',
-        description: 'We prepare and file utility interconnection applications, then follow up until you have permission to operate.',
-        bullets: ['Net metering and interconnection filings', 'Utility-specific one-lines and forms', 'Follow-ups until approval', 'PTO request after final inspection'],
+        title: 'Net Metering Approval',
+        menuLine: 'DISCO applications to approval',
+        short: 'Net metering files submitted to your DISCO and tracked through to approval.',
+        description: 'We prepare the complete net metering file, submit it to your local electricity company (DISCO) and follow up until your green meter is installed.',
+        bullets: ['Complete net metering file prepared', 'DISCO forms and single-line diagrams', 'Follow-ups through DISCO and NEPRA approval', 'Bidirectional (green) meter installation tracked'],
         turnaround: 'Filed in 1–2 days',
         priceFrom: PRICES.interconnection,
         priceUnit: 'per project',
@@ -182,7 +220,7 @@
         menuLine: 'Checklists & remote photo review',
         short: 'Photo checklists and remote reviews so crews get it right once.',
         description: 'Give your crews a clear survey checklist. We review photos and measurements remotely and flag issues before design starts.',
-        bullets: ['Survey checklists and photo guides', 'Remote review of photos and measurements', 'Framing, MSP and service upgrade checks', 'Issues flagged before design starts'],
+        bullets: ['Survey checklists and photo guides', 'Remote review of photos and measurements', 'Roof, structure and main DB checks', 'Issues flagged before design starts'],
         turnaround: 'Same day',
         priceFrom: PRICES.siteSurvey,
         priceUnit: 'per project',
@@ -196,7 +234,7 @@
         title: 'Sales Proposals',
         menuLine: 'Shade analysis & savings reports',
         short: 'Branded proposals with shade analysis that help your reps close.',
-        description: 'Win more homeowners with accurate layouts, shade reports and savings estimates, branded with your logo.',
+        description: 'Win more homeowners with accurate layouts, shade reports and savings estimates in rupees, branded with your logo.',
         bullets: ['Panel layouts on satellite imagery', 'Shade analysis and production estimates', 'Savings, payback and financing options', 'White-labeled with your branding'],
         turnaround: '2–4 hours',
         priceFrom: PRICES.proposal,
@@ -209,22 +247,22 @@
 
     /* HOME: "How it works" */
     steps: [
-      { icon: 'cloud-upload', title: 'Upload project', text: 'Send site photos, a utility bill and your equipment.', time: '2 minutes' },
-      { icon: 'compass', title: 'We design', text: 'Engineers draft a plan set built for your AHJ.', time: '24 hours' },
-      { icon: 'stamp', title: 'PE stamp & submit', text: 'A licensed PE stamps it, then we file the permit.', time: '24–48 hours' },
-      { icon: 'badge-check', title: 'Approved', text: 'We clear every comment until your permit is issued.', time: 'Ready to install' },
+      { icon: 'cloud-upload', title: 'Upload project', text: 'Send site photos, an electricity bill and your equipment.', time: '2 minutes' },
+      { icon: 'compass', title: 'We design', text: 'Engineers draft a design built for your DISCO.', time: '24 hours' },
+      { icon: 'stamp', title: 'Stamp & submit', text: 'A PEC-registered engineer stamps it, then we file it with your DISCO.', time: '24–48 hours' },
+      { icon: 'badge-check', title: 'Approved', text: 'We clear every objection until your net metering is approved.', time: 'Ready to install' },
     ],
 
     /* HOME: "Why choose us" */
     whyUs: [
-      { icon: 'zap', title: 'Plan sets in 24 hours', text: 'Fast, reliable delivery, so crews never wait on paperwork.' },
-      { icon: 'shield-check', title: KEY.approvalRate + '% first-time approval', text: 'Every set passes a 3-step quality check before delivery.' },
-      { icon: 'map', title: 'All 50 states', text: 'Licensed PEs and local AHJ know-how, coast to coast.' },
+      { icon: 'zap', title: 'Designs in 24 hours', text: 'Fast, reliable delivery, so crews never wait on paperwork.' },
+      { icon: 'shield-check', title: KEY.approvalRate + '% first-time approval', text: 'Every design passes a 3-step quality check before delivery.' },
+      { icon: 'map', title: KEY.cities + '+ cities', text: 'PEC-registered engineers who know every DISCO, from Karachi to Peshawar.' },
       { icon: 'unlock', title: 'No minimums, no contracts', text: 'Order one project or one thousand. Pay as you go.' },
     ],
 
     /* ----------------------------------------------------------------------
-       PRICING
+       PRICING (all amounts in PKR, DEMO)
        ---------------------------------------------------------------------- */
     pricing: {
       prices: PRICES,
@@ -232,56 +270,56 @@
       plans: [
         {
           id: 'plan-set',
-          name: 'Residential Plan Set',
+          name: 'Residential Solar Design',
           price: PRICES.planSet,
           unit: 'per project',
-          desc: 'Permit-ready drawings for any home solar system.',
-          features: ['Site, roof & attachment plans', 'Single-line diagram & calcs', 'Labels, placards & spec sheets', 'Free revisions for AHJ comments', 'Delivered in 24 hours'],
-          cta: 'Order plan set',
+          desc: 'Approval-ready drawings for any home solar system.',
+          features: ['Site, roof & structure layouts', 'Single-line diagram & calcs', 'Panel, inverter & cable schedules', 'Free revisions for DISCO objections', 'Delivered in 24 hours'],
+          cta: 'Order a design',
           href: 'quote.html?service=plan-set',
         },
         {
           id: 'pe-stamp',
-          name: 'PE Stamp',
+          name: 'Engineer Stamp',
           price: PRICES.peStamp,
           unit: 'per stamp',
-          desc: 'Structural or electrical review and stamp by a licensed PE.',
-          features: ['Structural or electrical', 'Load calcs or wire sizing', 'Digital stamp in 24–48 hours', 'Wet stamp available', 'Valid in all 50 states'],
+          desc: 'Structural or electrical review and stamp by a PEC-registered engineer.',
+          features: ['Structural or electrical', 'Load calcs or cable sizing', 'Digital stamp in 24–48 hours', 'Printed stamped copies available', 'Accepted by all DISCOs'],
           cta: 'Order a stamp',
           href: 'quote.html?service=pe-stamp',
         },
         {
           id: 'both-stamps',
-          name: 'Both PE Stamps',
+          name: 'Both Engineer Stamps',
           price: PRICES.bothStamps,
           unit: 'per project',
           badge: 'Best value',
           popular: true,
-          desc: 'Structural and electrical stamps together. Save $49.',
+          desc: 'Structural and electrical stamps together. Save ' + rs(PRICES.peStamp * 2 - PRICES.bothStamps) + '.',
           features: ['Structural + electrical stamps', 'Full calc package included', 'Digital stamps in 24–48 hours', 'One engineer of record', 'Priority engineer review'],
           cta: 'Order both stamps',
           href: 'quote.html?service=both-stamps',
         },
         {
           id: 'commercial',
-          name: 'Commercial',
+          name: 'Commercial & Industrial',
           price: null,
           priceLabel: 'Custom',
           unit: 'quote in 1 business day',
-          desc: 'C&I rooftop, carport and ground-mount projects of any size.',
-          features: ['Dedicated engineering team', 'Stamped structural & electrical', 'Utility interconnection support', 'Project manager on every job', 'Portfolio & volume pricing'],
+          desc: 'Shops, offices, factories and agricultural projects of any size.',
+          features: ['Dedicated engineering team', 'Stamped structural & electrical', 'Net metering & NEPRA support', 'Project manager on every job', 'Portfolio & volume pricing'],
           cta: 'Request a quote',
           href: 'quote.html?type=commercial',
         },
       ],
       addOns: [
-        { key: 'permitting', name: 'Permit running', icon: 'send', unit: 'per project' },
-        { key: 'interconnection', name: 'Interconnection & PTO', icon: 'plug', unit: 'per project' },
+        { key: 'permitting', name: 'Building & society NOC', icon: 'send', unit: 'per project' },
+        { key: 'interconnection', name: 'Net metering approval', icon: 'plug', unit: 'per project' },
         { key: 'siteSurvey', name: 'Site survey review', icon: 'camera', unit: 'per project' },
         { key: 'proposal', name: 'Sales proposal + shade report', icon: 'presentation', unit: 'per project' },
-        { key: 'battery', name: 'Battery / ESS add-on', icon: 'battery', unit: 'per plan set' },
-        { key: 'rush', name: 'Rush delivery (12 hours)', icon: 'zap', unit: 'per plan set' },
-        { key: 'wetStamp', name: 'Wet stamp + overnight shipping', icon: 'stamp', unit: 'per set' },
+        { key: 'battery', name: 'Battery / hybrid add-on', icon: 'battery', unit: 'per design' },
+        { key: 'rush', name: 'Rush delivery (12 hours)', icon: 'zap', unit: 'per design' },
+        { key: 'wetStamp', name: 'Printed stamped copies + courier', icon: 'stamp', unit: 'per set' },
       ],
       /* Monthly volume discount tiers (projects per month) */
       volumeTiers: [
@@ -293,14 +331,14 @@
       ],
       /* "GreenSol vs typical provider" table: true/false render as icons */
       comparison: [
-        { label: 'Plan set turnaround', us: '24 hours', them: '3–5 business days' },
-        { label: 'Residential plan set', us: '$' + PRICES.planSet, them: '$' + TYPICAL.planSet + '+' },
-        { label: 'Both PE stamps', us: '$' + PRICES.bothStamps, them: '$' + TYPICAL.bothStamps + '+' },
+        { label: 'Design turnaround', us: '24 hours', them: '3–5 business days' },
+        { label: 'Residential solar design', us: rs(PRICES.planSet), them: rs(TYPICAL.planSet) + '+' },
+        { label: 'Both engineer stamps', us: rs(PRICES.bothStamps), them: rs(TYPICAL.bothStamps) + '+' },
         { label: 'Minimum order', us: 'None', them: 'Often 10+ per month' },
-        { label: 'Revisions for AHJ comments', us: 'Free', them: 'Extra fees' },
+        { label: 'Revisions for DISCO objections', us: 'Free', them: 'Extra fees' },
         { label: 'Live project tracking portal', us: true, them: false },
         { label: 'Dedicated project manager', us: true, them: false },
-        { label: 'Coverage', us: 'All 50 states', them: 'Select states' },
+        { label: 'Coverage', us: KEY.cities + '+ cities, every DISCO', them: 'One or two cities' },
       ],
     },
 
@@ -309,23 +347,23 @@
        ---------------------------------------------------------------------- */
     testimonials: [
       {
-        quote: 'We used to wait a week for plan sets. GreenSol turns them around overnight, and our first-time approvals have never been higher.',
-        name: 'Marcus Lee', role: 'Operations Manager', company: 'Bluebonnet Rooftop Solar', location: 'Austin, TX',
+        quote: 'We used to wait a week for designs. GreenSol turns them around overnight, and our net metering files have never moved faster.',
+        name: 'Ali Raza', role: 'Operations Manager', company: 'Sunrise Energy', location: 'Lahore',
         photo: '1507003211169-0a1dd7228f2d',
       },
       {
-        quote: 'Their permit team handles every AHJ comment for us. My crews stay on roofs instead of on hold with the city.',
-        name: 'Rachel Moore', role: 'Founder & CEO', company: 'Harborline Energy', location: 'Tampa, FL',
+        quote: 'Their team handles every K-Electric objection for us. My crews stay on rooftops instead of waiting at the customer centre.',
+        name: 'Mahnoor Iqbal', role: 'Founder & CEO', company: 'Bright Future Solar', location: 'Karachi',
         photo: '1494790108377-be9c29b29330',
       },
       {
         quote: 'Clear pricing, no minimums and real engineers who pick up the phone. The easiest vendor we work with.',
-        name: 'Ryan Mitchell', role: 'Director of Projects', company: 'Granite Peak EPC', location: 'Denver, CO',
+        name: 'Imran Qureshi', role: 'Director of Projects', company: 'Indus Power EPC', location: 'Islamabad',
         photo: '1500648767791-00dcc994a43e',
       },
       {
-        quote: 'The client portal changed how we work. I see every project at a glance and download stamped sets in one click.',
-        name: 'Lauren Price', role: 'Permitting Lead', company: 'Copperleaf Solar', location: 'Phoenix, AZ',
+        quote: 'The client portal changed how we work. I see every project at a glance and download stamped designs in one click.',
+        name: 'Zainab Farooq', role: 'Net Metering Lead', company: 'Crescent Solar', location: 'Faisalabad',
         photo: '1508214751196-bcfd4ca60f91',
       },
     ],
@@ -337,39 +375,40 @@
       {
         id: 'ordering', title: 'Ordering', icon: 'clipboard-check',
         items: [
-          { q: 'How do I place an order?', a: 'Click “Get a Free Quote” or sign in to the client portal, choose your services and upload your site photos and utility bill. It takes about two minutes.' },
-          { q: 'What do you need to start a plan set?', a: 'Site photos (roof, main service panel and meter), a recent utility bill, roof measurements and your equipment choices. We send a simple survey checklist if you need one.' },
-          { q: 'Can I order just one project?', a: 'Yes. There is no minimum order and no contract. Order one plan set or one hundred, whenever you need them.' },
+          { q: 'How do I place an order?', a: 'Click “Get a Free Quote” or sign in to the client portal, choose your services and upload your site photos and electricity bill. It takes about two minutes.' },
+          { q: 'What do you need to start a design?', a: 'Site photos (roof, main distribution board and meter), a recent electricity bill, roof measurements and your equipment choices. We send a simple survey checklist if you need one.' },
+          { q: 'Can I order just one project?', a: 'Yes. There is no minimum order and no contract. Order one design or one hundred, whenever you need them.' },
           { q: 'How do I track my projects?', a: 'Every order appears in your client portal with live status, documents and messages from your project team.' },
-          { q: 'Is my first plan set really free?', a: 'Yes. New clients get their first residential plan set at no charge, so you can judge our quality risk-free.' },
+          { q: 'Is my first design really free?', a: 'Yes. New clients get their first residential solar design at no charge (worth ' + rs(PRICES.planSet) + '), so you can judge our quality risk-free.' },
         ],
       },
       {
-        id: 'pricing', title: 'Pricing', icon: 'dollar',
+        id: 'pricing', title: 'Pricing', icon: 'banknote',
         items: [
-          { q: 'How much does a residential plan set cost?', a: 'A residential plan set is $' + PRICES.planSet + ' per project, including any revisions requested by the AHJ.' },
-          { q: 'How much do PE stamps cost?', a: 'One structural or electrical stamp is $' + PRICES.peStamp + '. Both stamps on the same project are $' + PRICES.bothStamps + '.' },
+          { q: 'How much does a residential solar design cost?', a: 'A residential solar design (plan set) is ' + rs(PRICES.planSet) + ' per project, including any revisions requested by the DISCO.' },
+          { q: 'How much do engineer stamps cost?', a: 'One structural or electrical stamp is ' + rs(PRICES.peStamp) + '. Both stamps on the same project are ' + rs(PRICES.bothStamps) + '.' },
+          { q: 'How much does net metering approval cost?', a: 'We handle the full net metering application and approval for ' + rs(PRICES.interconnection) + ' per project. A site survey review is ' + rs(PRICES.siteSurvey) + '. Commercial and industrial projects get a custom quote.' },
           { q: 'Do you offer volume discounts?', a: 'Yes. Discounts start at 10 projects per month and reach 20% at 100+ projects per month. Use the cost calculator on our pricing page to see your rate.' },
-          { q: 'Are permit and utility fees included?', a: 'No. AHJ permit fees and utility application fees are passed through at cost, with no markup.' },
-          { q: 'How do I pay?', a: 'Pay by card or ACH. Teams with steady volume can be invoiced weekly or monthly.' },
+          { q: 'Are DISCO and government fees included?', a: 'No. DISCO application fees, meter costs and NEPRA licence fees are passed through at cost, with no markup.' },
+          { q: 'How do I pay?', a: 'Pay by bank transfer (IBFT), JazzCash or Easypaisa. Teams with steady volume can be invoiced weekly or monthly.' },
         ],
       },
       {
         id: 'turnaround', title: 'Turnaround', icon: 'clock',
         items: [
-          { q: 'How fast will I get my plan set?', a: 'Most residential plan sets are delivered within 24 hours of receiving complete information. Rush 12-hour delivery is available for $' + PRICES.rush + '.' },
-          { q: 'How long do PE stamps take?', a: 'Digital stamps typically take 24–48 hours. Wet stamps ship overnight once signed.' },
-          { q: 'How long does permitting take?', a: 'We submit within 1–2 business days. Review time depends on your AHJ, typically 3 to 15 business days, and we track it daily.' },
-          { q: 'What happens if the AHJ sends corrections?', a: 'We revise and resubmit fast, usually within 24 hours, at no extra cost.' },
+          { q: 'How fast will I get my design?', a: 'Most residential designs are delivered within 24 hours of receiving complete information. Rush 12-hour delivery is available for ' + rs(PRICES.rush) + '.' },
+          { q: 'How long do engineer stamps take?', a: 'Digital stamps typically take 24–48 hours. Printed stamped copies are couriered the next working day.' },
+          { q: 'How long does net metering approval take?', a: 'We file within 1–2 business days. Approval time depends on your DISCO, typically 30 to 60 days, and we follow up every week.' },
+          { q: 'What happens if the DISCO raises objections?', a: 'We revise and resubmit fast, usually within 24 hours, at no extra cost.' },
         ],
       },
       {
         id: 'coverage', title: 'Coverage', icon: 'globe',
         items: [
-          { q: 'Which states do you cover?', a: 'All 50 US states and Washington, DC, with PE stamps available in every state.' },
-          { q: 'Do you handle commercial projects?', a: 'Yes. We engineer C&I rooftop, carport and ground-mount systems. Contact us for a custom quote within one business day.' },
-          { q: 'Do you design battery storage and EV chargers?', a: 'Yes. We add battery storage (ESS), backup loads and EV charger details to any plan set.' },
-          { q: 'Do you work with my utility?', a: 'We have filed interconnection applications with 300+ US utilities, from small co-ops to the largest investor-owned utilities.' },
+          { q: 'Which cities do you cover?', a: 'We serve all major cities of Pakistan, including Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar, Sialkot, Gujranwala and Okara.' },
+          { q: 'Do you handle commercial projects?', a: 'Yes. We engineer commercial, industrial and agricultural systems, from shop rooftops to factory sheds. Contact us for a custom quote within one business day.' },
+          { q: 'Do you design battery storage and EV chargers?', a: 'Yes. We add hybrid inverters, lithium batteries, backup loads and EV charger details to any design.' },
+          { q: 'Do you work with my DISCO?', a: 'Yes. We file net metering applications with every DISCO, including LESCO, K-Electric, IESCO, FESCO, MEPCO, PESCO, GEPCO, HESCO, SEPCO and QESCO.' },
         ],
       },
     ],
@@ -379,87 +418,102 @@
        ---------------------------------------------------------------------- */
     about: {
       stats: [
-        { value: '2018', label: 'Founded in Houston' },
+        { value: '2018', label: 'Founded in Lahore' },
         { value: KEY.installers, label: 'Installer partners' },
-        { value: '1,800+', label: 'AHJs worked with' },
-        { value: '300+', label: 'Utilities' },
+        { value: KEY.cities + '+', label: 'Cities served' },
+        { value: '11', label: 'Electricity companies' },
       ],
       milestones: [
-        { year: '2018', text: 'Founded in Houston by a small team of solar engineers.' },
-        { year: '2020', text: 'Expanded PE stamping to all 50 states and DC.' },
-        { year: '2023', text: 'Passed 5,000 permit plan sets delivered.' },
+        { year: '2018', text: 'Founded in Lahore by a small team of solar engineers.' },
+        { year: '2020', text: 'Expanded to Karachi, Islamabad and every major DISCO.' },
+        { year: '2023', text: 'Passed 1,000 solar designs delivered.' },
         { year: '2025', text: 'Launched the client portal and 24-hour delivery.' },
       ],
       values: [
         { icon: 'zap', title: 'Speed', text: 'Fast turnaround is our default, not an upsell.' },
-        { icon: 'target', title: 'Accuracy', text: 'Right the first time, so permits clear without delays.' },
-        { icon: 'users', title: 'Partnership', text: 'Real engineers you can call, who know your AHJs.' },
+        { icon: 'target', title: 'Accuracy', text: 'Right the first time, so approvals come through without delays.' },
+        { icon: 'users', title: 'Partnership', text: 'Real engineers you can call, who know your DISCO.' },
       ],
       qcSteps: [
         { icon: 'clipboard-check', title: 'Intake check', text: 'We confirm photos, measurements and equipment before design starts.' },
-        { icon: 'compass', title: 'Design to AHJ rules', text: 'Drafters follow local amendments, setbacks and fire codes.' },
+        { icon: 'compass', title: 'Design to DISCO rules', text: 'Drafters follow DISCO requirements, NEPRA regulations and safety codes.' },
         { icon: 'users', title: 'Engineer peer review', text: 'A second engineer checks every calc, diagram and detail.' },
         { icon: 'badge-check', title: 'Final QA & delivery', text: 'A last checklist review, then delivery to your portal.' },
       ],
       team: [ // DEMO people
-        { name: 'Daniel Brooks, PE', role: 'Founder & Principal Engineer', bio: '15+ years in structural engineering for solar.', photo: '1472099645785-5658abf4ff4e' },
-        { name: 'Grace Turner', role: 'Director of Operations', bio: 'Keeps 24-hour delivery on track, every day.', photo: '1573496359142-b8d87734a5a2' },
-        { name: 'Michael Torres, PE', role: 'Lead Electrical Engineer', bio: 'NEC specialist and engineer of record.', photo: '1560250097-0b93528c311a' },
-        { name: 'Sarah Whitfield', role: 'Head of Permitting', bio: 'Has worked with 1,800+ AHJs and counting.', photo: '1573497019940-1c28c88b4f3e' },
+        { name: 'Engr. Usman Tariq', role: 'Founder & Principal Engineer', bio: '15+ years in structural engineering for solar.', photo: '1472099645785-5658abf4ff4e' },
+        { name: 'Ayesha Khan', role: 'Director of Operations', bio: 'Keeps 24-hour delivery on track, every day.', photo: '1573496359142-b8d87734a5a2' },
+        { name: 'Engr. Bilal Ahmed', role: 'Lead Electrical Engineer', bio: 'Net metering specialist and engineer of record.', photo: '1560250097-0b93528c311a' },
+        { name: 'Sana Malik', role: 'Head of Approvals', bio: 'Has filed with every DISCO in Pakistan.', photo: '1573497019940-1c28c88b4f3e' },
       ],
-      expertise: ['NEC 2017–2023', 'IBC / IRC', 'ASCE 7-16 & 7-22', 'IFC fire setbacks', 'Battery storage (ESS)', 'EV chargers', 'Ground mounts', 'Carports', 'Utility interconnection', 'California Title 24'],
-      certifications: [ // DEMO: replace with the client's real licenses and certifications
-        { icon: 'badge-check', title: 'Licensed PEs', sub: '50 states + DC' },
-        { icon: 'award', title: 'NABCEP', sub: 'Certified PV designers' },
-        { icon: 'zap', title: 'NEC 2023', sub: 'Code-compliant design' },
-        { icon: 'building', title: 'IBC / IRC', sub: 'Structural standards' },
-        { icon: 'shield-check', title: 'ISO 9001', sub: 'Aligned QA process' },
-        { icon: 'hard-hat', title: 'OSHA 30', sub: 'Trained field team' },
+      expertise: ['NEPRA net metering rules', 'Building Code of Pakistan', 'PEC standards', 'Wind & seismic loads', 'Battery storage (hybrid)', 'EV chargers', 'Ground mounts', 'Industrial sheds', 'Net metering approval', 'Agricultural solar'],
+      certifications: [ // DEMO: neutral sample badges, replace with the client's real registrations
+        { icon: 'badge-check', title: 'PEC Registered Engineers', sub: 'Structural & electrical', demo: true },
+        { icon: 'award', title: 'AEDB Certified', sub: 'Solar designer & installer', demo: true },
+        { icon: 'zap', title: 'NEPRA compliant', sub: 'Net metering regulations', demo: true },
+        { icon: 'building', title: 'Building Code of Pakistan', sub: 'Structural standards', demo: true },
+        { icon: 'shield-check', title: 'ISO 9001', sub: 'Aligned QA process', demo: true },
+        { icon: 'hard-hat', title: 'HSE trained', sub: 'Field safety team', demo: true },
       ],
     },
 
     /* ----------------------------------------------------------------------
-       HOME: "CHECK YOUR AHJ" tool (DEMO sample data)
+       HOME: "CHECK YOUR AREA" tool (DEMO sample data)
+       Pick or type a city to see its electricity company (DISCO), a typical
+       net metering approval time and the documents needed.
        ---------------------------------------------------------------------- */
-    ahj: {
-      samples: [
-        { zip: '77002', city: 'Houston', state: 'TX', ahj: 'City of Houston Building Department', utility: 'CenterPoint Energy', review: '5–7 business days', submission: 'Online portal', code: 'NEC 2020 · IRC 2021', stamps: 'Structural + electrical', requirements: ['Wind-load attachment details', 'Structural letter', 'Rapid shutdown labels', 'Online submittal'] },
-        { zip: '78701', city: 'Austin', state: 'TX', ahj: 'City of Austin Development Services', utility: 'Austin Energy', review: '3–5 business days', submission: 'Online portal', code: 'NEC 2020 · IRC 2021', stamps: 'Structural letter', requirements: ['Utility pre-approval', 'Structural letter', 'Line-side tap details', 'Online submittal'] },
-        { zip: '90012', city: 'Los Angeles', state: 'CA', ahj: 'Los Angeles Dept. of Building & Safety', utility: 'LADWP', review: '1–10 business days', submission: 'Online (express permit)', code: 'CEC 2022 · CRC 2022', stamps: 'Structural if non-standard', requirements: ['Express permit eligible', 'Fire department setbacks', 'Title 24 compliance', 'Online submittal'] },
-        { zip: '85004', city: 'Phoenix', state: 'AZ', ahj: 'City of Phoenix Planning & Development', utility: 'APS or SRP', review: '5–10 business days', submission: 'Online portal', code: 'NEC 2017 · IRC 2018', stamps: 'Structural + electrical', requirements: ['Utility application first', 'Structural letter', 'Fire pathways', 'Online submittal'] },
-        { zip: '33101', city: 'Miami', state: 'FL', ahj: 'City of Miami Building Department', utility: 'Florida Power & Light', review: '7–14 business days', submission: 'Online portal', code: 'NEC 2020 · FBC 2023', stamps: 'Structural + electrical', requirements: ['High-velocity hurricane zone', 'Wind-load calcs', 'Product approvals (NOA)', 'Signed & sealed plans'] },
-        { zip: '80202', city: 'Denver', state: 'CO', ahj: 'Denver Community Planning & Development', utility: 'Xcel Energy', review: '5–10 business days', submission: 'Online portal', code: 'NEC 2023 · IRC 2021', stamps: 'Structural letter', requirements: ['Snow-load review', 'Structural letter', 'Rapid shutdown labels', 'Online submittal'] },
-        { zip: '10001', city: 'New York', state: 'NY', ahj: 'NYC Department of Buildings', utility: 'Con Edison', review: '10–20 business days', submission: 'Online portal', code: 'NEC 2017 · NYC BC 2022', stamps: 'PE / RA stamped plans', requirements: ['Registered design professional', 'FDNY setbacks', 'Structural analysis', 'Online submittal'] },
-        { zip: '94103', city: 'San Francisco', state: 'CA', ahj: 'SF Department of Building Inspection', utility: 'PG&E', review: '1–10 business days', submission: 'Online', code: 'CEC 2022 · CRC 2022', stamps: 'Structural if non-standard', requirements: ['Over-the-counter eligible', 'Fire department review', 'Title 24 compliance', 'Online submittal'] },
+    areas: {
+      discos: {
+        LESCO: { name: 'Lahore Electric Supply Company', approval: '30–45 days', apply: 'Online portal or customer service centre' },
+        'K-Electric': { name: 'K-Electric (Karachi)', approval: '45–60 days', apply: 'K-Electric online application' },
+        IESCO: { name: 'Islamabad Electric Supply Company', approval: '30–45 days', apply: 'Online portal or customer service centre' },
+        FESCO: { name: 'Faisalabad Electric Supply Company', approval: '30–40 days', apply: 'Online portal or customer service centre' },
+        MEPCO: { name: 'Multan Electric Power Company', approval: '40–60 days', apply: 'Online portal or customer service centre' },
+        PESCO: { name: 'Peshawar Electric Supply Company', approval: '45–60 days', apply: 'Customer service centre' },
+        GEPCO: { name: 'Gujranwala Electric Power Company', approval: '30–45 days', apply: 'Online portal or customer service centre' },
+        HESCO: { name: 'Hyderabad Electric Supply Company', approval: '45–75 days', apply: 'Customer service centre' },
+        SEPCO: { name: 'Sukkur Electric Power Company', approval: '45–75 days', apply: 'Customer service centre' },
+        QESCO: { name: 'Quetta Electric Supply Company', approval: '60–90 days', apply: 'Customer service centre' },
+      },
+      cities: [
+        ['Lahore', 'Punjab', 'LESCO'], ['Okara', 'Punjab', 'LESCO'], ['Kasur', 'Punjab', 'LESCO'], ['Sheikhupura', 'Punjab', 'LESCO'],
+        ['Karachi', 'Sindh', 'K-Electric'],
+        ['Islamabad', 'Islamabad Capital Territory', 'IESCO'], ['Rawalpindi', 'Punjab', 'IESCO'], ['Attock', 'Punjab', 'IESCO'], ['Jhelum', 'Punjab', 'IESCO'], ['Chakwal', 'Punjab', 'IESCO'],
+        ['Faisalabad', 'Punjab', 'FESCO'], ['Sargodha', 'Punjab', 'FESCO'], ['Jhang', 'Punjab', 'FESCO'],
+        ['Multan', 'Punjab', 'MEPCO'], ['Bahawalpur', 'Punjab', 'MEPCO'], ['Sahiwal', 'Punjab', 'MEPCO'], ['Rahim Yar Khan', 'Punjab', 'MEPCO'], ['Dera Ghazi Khan', 'Punjab', 'MEPCO'],
+        ['Peshawar', 'Khyber Pakhtunkhwa', 'PESCO'], ['Mardan', 'Khyber Pakhtunkhwa', 'PESCO'], ['Abbottabad', 'Khyber Pakhtunkhwa', 'PESCO'], ['Swat', 'Khyber Pakhtunkhwa', 'PESCO'],
+        ['Gujranwala', 'Punjab', 'GEPCO'], ['Sialkot', 'Punjab', 'GEPCO'], ['Gujrat', 'Punjab', 'GEPCO'],
+        ['Hyderabad', 'Sindh', 'HESCO'],
+        ['Sukkur', 'Sindh', 'SEPCO'], ['Larkana', 'Sindh', 'SEPCO'],
+        ['Quetta', 'Balochistan', 'QESCO'],
       ],
-      /* Shown for any other valid ZIP (state is detected from the ZIP prefix) */
-      generic: {
-        ahj: 'Local building department',
-        utility: 'Confirmed at order',
-        review: '5–10 business days',
-        submission: 'Online or in person',
-        code: 'NEC 2020 / 2023',
-        stamps: 'Confirmed for your AHJ',
-        requirements: ['Plan set + spec sheets', 'Structural review', 'Electrical one-line', 'Utility application'],
+      /* Documents a net metering file usually needs (DEMO, confirmed per DISCO at order) */
+      documents: ['Net metering application form', 'Copy of CNIC', 'Latest electricity bill', 'Engineer-stamped single-line diagram', 'AEDB-certified installer details', 'Panel & inverter spec sheets'],
+      extraDocuments: {
+        'K-Electric': ['Proof of ownership or tenancy'],
+        PESCO: ['Undertaking on stamp paper'],
+        QESCO: ['Undertaking on stamp paper'],
       },
     },
 
     /* ----------------------------------------------------------------------
-       HOME: HOMEOWNER SAVINGS CALCULATOR (assumptions, for illustration)
+       HOME: HOMEOWNER SAVINGS CALCULATOR (Pakistani assumptions, DEMO)
        ---------------------------------------------------------------------- */
     savings: {
-      defaultBill: 180,          // $ per month
-      defaultRate: 0.17,         // $ per kWh
-      sunHours: { low: 3.8, average: 4.6, high: 5.6 }, // peak sun hours per day
-      sunExamples: { low: 'e.g. Seattle, Boston', average: 'e.g. Houston, Atlanta', high: 'e.g. Phoenix, Las Vegas' },
-      energyShare: 0.9,          // share of the bill solar can offset (rest = fixed fees)
-      systemDerate: 0.8,         // real-world system losses
-      costPerWatt: 2.8,          // installed cost, $ per watt (DEMO assumption)
-      panelWatts: 410,
-      rateEscalator: 0.03,       // utility price increase per year
+      defaultBill: 25000,        // Rs per month
+      billMin: 5000, billMax: 150000, billStep: 1000,
+      defaultRate: 65,           // Rs per unit (kWh)
+      rateMin: 40, rateMax: 90, rateStep: 1,
+      sunHours: { low: 4.5, average: 5.2, high: 5.8 }, // peak sun hours per day
+      sunExamples: { low: 'e.g. Peshawar, Abbottabad', average: 'e.g. Lahore, Islamabad', high: 'e.g. Karachi, Multan' },
+      energyShare: 0.85,         // share of the bill solar can offset (rest = fixed charges & taxes)
+      systemDerate: 0.8,         // real-world system losses (heat, dust, wiring)
+      costPerKw: 115000,         // installed cost, Rs per kW (DEMO, typically Rs 100,000–130,000)
+      panelWatts: 585,
+      rateEscalator: 0.05,       // electricity price increase per year
       degradation: 0.005,        // panel output loss per year
       years: 25,
-      co2PerKwh: 0.00039,        // metric tons CO₂ per kWh (US grid average)
+      co2PerKwh: 0.00045,        // metric tons CO₂ per unit (approx. Pakistan grid average)
     },
 
     /* ----------------------------------------------------------------------
@@ -468,25 +522,26 @@
     quote: {
       projectTypes: [
         { id: 'residential', label: 'Residential', text: 'Homes and small rooftops', icon: 'home' },
-        { id: 'commercial', label: 'Commercial', text: 'C&I rooftop, carport, ground', icon: 'building' },
-        { id: 'battery', label: 'Battery storage', text: 'ESS retrofits and backup', icon: 'battery' },
+        { id: 'commercial', label: 'Commercial', text: 'Shops, offices and factories', icon: 'building' },
+        { id: 'battery', label: 'Battery storage', text: 'Hybrid and backup systems', icon: 'battery' },
       ],
       services: [
-        { id: 'plan-set', label: 'Permit plan set', price: PRICES.planSet, icon: 'file-text' },
-        { id: 'structural-stamp', label: 'Structural PE stamp', price: PRICES.peStamp, icon: 'stamp' },
-        { id: 'electrical-stamp', label: 'Electrical PE stamp', price: PRICES.peStamp, icon: 'zap' },
-        { id: 'permitting', label: 'Permit running', price: PRICES.permitting, icon: 'send' },
-        { id: 'interconnection', label: 'Interconnection & PTO', price: PRICES.interconnection, icon: 'plug' },
+        { id: 'plan-set', label: 'Solar design / plan set', price: PRICES.planSet, icon: 'file-text' },
+        { id: 'structural-stamp', label: 'Structural engineer stamp', price: PRICES.peStamp, icon: 'stamp' },
+        { id: 'electrical-stamp', label: 'Electrical engineer stamp', price: PRICES.peStamp, icon: 'zap' },
+        { id: 'permitting', label: 'Building & society NOC', price: PRICES.permitting, icon: 'send' },
+        { id: 'interconnection', label: 'Net metering approval', price: PRICES.interconnection, icon: 'plug' },
         { id: 'site-survey', label: 'Site survey review', price: PRICES.siteSurvey, icon: 'camera' },
         { id: 'proposal', label: 'Sales proposal', price: PRICES.proposal, icon: 'presentation' },
       ],
-      inverterTypes: ['Microinverters', 'String inverter', 'String inverter + optimizers', 'Hybrid inverter', 'Not sure yet'],
-      roofTypes: ['Comp shingle', 'Concrete tile', 'Clay tile', 'Metal standing seam', 'Metal corrugated', 'Flat / TPO', 'Ground mount'],
-      panelRatings: ['100 A', '125 A', '150 A', '200 A', '225 A', '400 A', 'Not sure'],
-      referral: ['Google search', 'Referral from another installer', 'LinkedIn', 'Industry event', 'Other'],
+      inverterTypes: ['On-grid inverter', 'Hybrid inverter', 'Off-grid inverter', 'Microinverters', 'Not sure yet'],
+      roofTypes: ['RCC flat roof', 'Elevated steel structure', 'Metal sheet / industrial shed', 'Clay tile', 'Ground mount', 'Other'],
+      sanctionedLoads: ['Up to 5 kW', '5–10 kW', '10–15 kW', '15–25 kW', '25–50 kW', 'Above 50 kW', 'Not sure'],
+      defaultLoad: '5–10 kW',
+      referral: ['Google search', 'Referral from another installer', 'Facebook', 'LinkedIn', 'Industry event', 'Other'],
     },
 
-    contactTopics: ['Get a quote', 'Permit plan sets', 'PE stamps', 'Permit running', 'Interconnection & PTO', 'Volume pricing / partnership', 'Something else'],
+    contactTopics: ['Get a quote', 'Solar design / plan sets', 'Engineer stamps', 'Building & society NOCs', 'Net metering approval', 'Volume pricing / partnership', 'Something else'],
 
     /* ----------------------------------------------------------------------
        CLIENT PORTAL DEMO DATA
@@ -494,79 +549,53 @@
        Status keys: drawing · pe-review · submitted · approved
        ---------------------------------------------------------------------- */
     portal: {
-      user: { name: 'Jordan Hayes', role: 'Operations Lead', company: 'Lakeshore Solar Co.', photo: '1566492031773-4f4e44671857' },
+      user: { name: 'Hamza Sheikh', role: 'Operations Lead', company: 'Shams Power Solutions', photo: '1566492031773-4f4e44671857' },
       team: {
-        pm: { name: 'Emily Carter', role: 'Project Manager', photo: '1580489944761-15a19d654956' },
-        designer: { name: 'Kevin Walsh', role: 'Lead Solar Designer', photo: '1531427186611-ecfd6d936c79' },
-        engineer: { name: 'Michael Torres, PE', role: 'Engineer of Record', photo: '1560250097-0b93528c311a' },
+        pm: { name: 'Fatima Noor', role: 'Project Manager', photo: '1580489944761-15a19d654956' },
+        designer: { name: 'Hassan Javed', role: 'Lead Solar Designer', photo: '1531427186611-ecfd6d936c79' },
+        engineer: { name: 'Engr. Bilal Ahmed', role: 'Engineer of Record', photo: '1560250097-0b93528c311a' },
       },
       avgTurnaroundHrs: 21.4,
       /* Status labels + badge styles (classes live in styles.css) */
       statuses: {
         drawing: { label: 'Drawing', badge: 'badge-drawing', seg: 'seg-drawing', progress: 25 },
-        'pe-review': { label: 'PE Review', badge: 'badge-review', seg: 'seg-review', progress: 55 },
-        submitted: { label: 'Submitted to AHJ', badge: 'badge-submitted', seg: 'seg-submitted', progress: 80 },
+        'pe-review': { label: 'Engineer Review', badge: 'badge-review', seg: 'seg-review', progress: 55 },
+        submitted: { label: 'Submitted to DISCO', badge: 'badge-submitted', seg: 'seg-submitted', progress: 80 },
         approved: { label: 'Approved', badge: 'badge-approved', seg: 'seg-approved', progress: 100 },
       },
-      projects: [
-        { id: 'GS-24817', customer: 'Thompson Residence', address: '4127 Willow Bend Dr', city: 'Houston', state: 'TX', zip: '77025', type: 'Residential', kw: 8.2, modules: '20 × Qcells Q.TRON 410 W', inverter: 'Enphase IQ8M microinverters', battery: '', roof: 'Comp shingle', ahj: 'City of Houston', utility: 'CenterPoint Energy', status: 'pe-review', createdHrs: 31, updatedHrs: 2, services: ['Plan set', 'Both PE stamps', 'Permit running'] },
-        { id: 'GS-24816', customer: 'Garcia Residence', address: '918 Maple Ridge Ln', city: 'Austin', state: 'TX', zip: '78745', type: 'Residential', kw: 10.25, modules: '25 × REC Alpha Pure-R 410 W', inverter: 'Tesla Powerwall 3 (integrated inverter)', battery: 'Tesla Powerwall 3', roof: 'Comp shingle', ahj: 'City of Austin', utility: 'Austin Energy', status: 'drawing', createdHrs: 6, updatedHrs: 5, services: ['Plan set', 'Battery add-on', 'Both PE stamps', 'Interconnection & PTO'], attention: 'Confirm the Powerwall location (garage or exterior wall).' },
-        { id: 'GS-24812', customer: 'Patel Residence', address: '2210 Desert Bloom Ave', city: 'Phoenix', state: 'AZ', zip: '85016', type: 'Residential', kw: 12.3, modules: '30 × Canadian Solar HiKu6 410 W', inverter: 'SolarEdge SE10000H + optimizers', battery: '', roof: 'Concrete tile', ahj: 'City of Phoenix', utility: 'APS', status: 'submitted', createdHrs: 76, updatedHrs: 22, services: ['Plan set', 'Both PE stamps', 'Permit running', 'Interconnection & PTO'] },
-        { id: 'GS-24809', customer: 'Riverside Plaza', address: '1450 Commerce Pkwy', city: 'Sugar Land', state: 'TX', zip: '77479', type: 'Commercial', kw: 96.8, modules: '220 × Jinko Tiger Neo 440 W', inverter: '2 × SolarEdge SE43.2K', battery: '', roof: 'Flat TPO', ahj: 'City of Sugar Land', utility: 'CenterPoint Energy', status: 'drawing', createdHrs: 28, updatedHrs: 20, services: ['Commercial plan set', 'Both PE stamps', 'Permit running', 'Interconnection & PTO'], attention: 'Upload the latest roof survey for the east wing.' },
-        { id: 'GS-24805', customer: 'Nguyen Residence', address: '77 Seabreeze Ct', city: 'San Diego', state: 'CA', zip: '92109', type: 'Residential', kw: 6.88, modules: '16 × REC Alpha Pure-RX 430 W', inverter: 'Enphase IQ8A microinverters', battery: '', roof: 'Clay tile', ahj: 'City of San Diego', utility: 'SDG&E', status: 'approved', createdHrs: 170, updatedHrs: 46, services: ['Plan set', 'Structural PE stamp', 'Permit running'] },
-        { id: 'GS-24801', customer: 'Johnson Residence', address: '3302 Pecan Hollow', city: 'San Antonio', state: 'TX', zip: '78230', type: 'Residential', kw: 9.6, modules: '24 × Qcells Q.PEAK DUO 400 W', inverter: 'SolarEdge SE7600H', battery: 'Enphase IQ Battery 5P', roof: 'Comp shingle', ahj: 'City of San Antonio', utility: 'CPS Energy', status: 'approved', createdHrs: 220, updatedHrs: 70, services: ['Plan set', 'Battery add-on', 'Both PE stamps'] },
-        { id: 'GS-24798', customer: 'Miller Residence', address: '15 Aspen Way', city: 'Denver', state: 'CO', zip: '80220', type: 'Residential', kw: 7.38, modules: '18 × REC Alpha Pure-R 410 W', inverter: 'Enphase IQ8M microinverters', battery: '', roof: 'Comp shingle', ahj: 'City of Denver', utility: 'Xcel Energy', status: 'submitted', createdHrs: 120, updatedHrs: 75, services: ['Plan set', 'Structural PE stamp', 'Permit running'] },
-        { id: 'GS-24794', customer: 'Wilson Residence', address: '640 Palmetto St', city: 'Tampa', state: 'FL', zip: '33606', type: 'Residential', kw: 11.07, modules: '27 × Canadian Solar HiKu6 410 W', inverter: 'Enphase IQ8+ microinverters', battery: '', roof: 'Metal standing seam', ahj: 'City of Tampa', utility: 'TECO', status: 'pe-review', createdHrs: 98, updatedHrs: 9, services: ['Plan set', 'Both PE stamps', 'Permit running'] },
-        { id: 'GS-24790', customer: 'Lakeside Storage', address: '8800 Industrial Blvd', city: 'Katy', state: 'TX', zip: '77494', type: 'Commercial', kw: 148.5, modules: '330 × Jinko Tiger Neo 450 W', inverter: '3 × SMA Sunny Tripower CORE2', battery: '', roof: 'Metal standing seam', ahj: 'Harris County', utility: 'CenterPoint Energy', status: 'submitted', createdHrs: 140, updatedHrs: 30, services: ['Commercial plan set', 'Both PE stamps', 'Permit running', 'Interconnection & PTO'] },
-        { id: 'GS-24786', customer: 'Brown Residence', address: '2905 Oak Meadow Dr', city: 'Plano', state: 'TX', zip: '75025', type: 'Residential', kw: 8.8, modules: '22 × Qcells Q.PEAK DUO 400 W', inverter: 'Enphase IQ8M microinverters', battery: '', roof: 'Comp shingle', ahj: 'City of Plano', utility: 'Oncor', status: 'approved', createdHrs: 260, updatedHrs: 120, services: ['Plan set', 'Both PE stamps'] },
-        { id: 'GS-24781', customer: 'Davis Residence', address: '412 Sunset Ridge', city: 'Las Vegas', state: 'NV', zip: '89135', type: 'Residential', kw: 13.53, modules: '33 × REC Alpha Pure-R 410 W', inverter: 'SolarEdge SE11400H', battery: 'Tesla Powerwall 3', roof: 'Concrete tile', ahj: 'Clark County', utility: 'NV Energy', status: 'approved', createdHrs: 330, updatedHrs: 170, services: ['Plan set', 'Battery add-on', 'Both PE stamps', 'Interconnection & PTO'] },
-        { id: 'GS-24777', customer: 'Clark Residence', address: '1189 Bayview Rd', city: 'Charleston', state: 'SC', zip: '29412', type: 'Residential', kw: 6.97, modules: '17 × Canadian Solar HiKu6 410 W', inverter: 'Enphase IQ8M microinverters', battery: '', roof: 'Metal standing seam', ahj: 'City of Charleston', utility: 'Dominion Energy SC', status: 'approved', createdHrs: 380, updatedHrs: 200, services: ['Plan set', 'Structural PE stamp'] },
+      projects: [ // DEMO customers and addresses
+        { id: 'GS-24817', customer: 'Butt Residence', address: 'House 45, Street 7, DHA Phase 5', city: 'Lahore', province: 'Punjab', postcode: '54792', type: 'Residential', kw: 8.19, modules: '14 × Longi Hi-MO 6 585 W', inverter: 'Growatt 8 kW on-grid', battery: '', roof: 'RCC flat roof', disco: 'LESCO', tariff: 'A-1 Residential', status: 'pe-review', createdHrs: 31, updatedHrs: 2, services: ['Solar design', 'Both engineer stamps', 'Net metering approval'] },
+        { id: 'GS-24816', customer: 'Siddiqui Residence', address: 'Plot 18, Block 6, PECHS', city: 'Karachi', province: 'Sindh', postcode: '75400', type: 'Residential', kw: 10.53, modules: '18 × Jinko Tiger Neo 585 W', inverter: 'Huawei SUN2000 10 kW hybrid', battery: 'Pylontech 10 kWh lithium', roof: 'RCC flat roof', disco: 'K-Electric', tariff: 'A-1 Residential', status: 'drawing', createdHrs: 6, updatedHrs: 5, services: ['Solar design', 'Battery add-on', 'Both engineer stamps', 'Net metering approval'], attention: 'Confirm the battery location (porch or store room).' },
+        { id: 'GS-24812', customer: 'Malik Residence', address: 'House 210, Street 31, F-11/2', city: 'Islamabad', province: 'Islamabad Capital Territory', postcode: '44000', type: 'Residential', kw: 12.29, modules: '21 × Longi Hi-MO 6 585 W', inverter: 'Solis 12 kW on-grid', battery: '', roof: 'RCC flat roof', disco: 'IESCO', tariff: 'A-1 Residential', status: 'submitted', createdHrs: 76, updatedHrs: 22, services: ['Solar design', 'Both engineer stamps', 'Society NOC', 'Net metering approval'] },
+        { id: 'GS-24809', customer: 'Al-Noor Textile Mills', address: 'Plot 45, Sargodha Road Industrial Estate', city: 'Faisalabad', province: 'Punjab', postcode: '38000', type: 'Commercial', kw: 96.53, modules: '165 × Jinko Tiger Neo 585 W', inverter: '2 × Huawei SUN2000 50 kW', battery: '', roof: 'Metal sheet / industrial shed', disco: 'FESCO', tariff: 'B-2 Industrial', status: 'drawing', createdHrs: 28, updatedHrs: 20, services: ['Commercial design', 'Both engineer stamps', 'Building NOC', 'Net metering approval'], attention: 'Upload the latest roof survey for the east shed.' },
+        { id: 'GS-24805', customer: 'Chaudhry Residence', address: 'House 7, Block J, Johar Town', city: 'Lahore', province: 'Punjab', postcode: '54782', type: 'Residential', kw: 6.96, modules: '12 × Canadian Solar 580 W', inverter: 'Inverex Nitrox 6 kW hybrid', battery: '', roof: 'RCC flat roof', disco: 'LESCO', tariff: 'A-1 Residential', status: 'approved', createdHrs: 170, updatedHrs: 46, services: ['Solar design', 'Structural engineer stamp', 'Net metering approval'] },
+        { id: 'GS-24801', customer: 'Hussain Residence', address: 'House 33, Gulgasht Colony', city: 'Multan', province: 'Punjab', postcode: '60000', type: 'Residential', kw: 9.36, modules: '16 × Longi Hi-MO 6 585 W', inverter: 'Growatt 10 kW hybrid', battery: 'Pylontech 5 kWh lithium', roof: 'RCC flat roof', disco: 'MEPCO', tariff: 'A-1 Residential', status: 'approved', createdHrs: 220, updatedHrs: 70, services: ['Solar design', 'Battery add-on', 'Both engineer stamps'] },
+        { id: 'GS-24798', customer: 'Khan Residence', address: 'House 12, Street 4, Hayatabad Phase 3', city: 'Peshawar', province: 'Khyber Pakhtunkhwa', postcode: '25100', type: 'Residential', kw: 7.02, modules: '12 × JA Solar 585 W', inverter: 'Solis 6 kW on-grid', battery: '', roof: 'RCC flat roof', disco: 'PESCO', tariff: 'A-1 Residential', status: 'submitted', createdHrs: 120, updatedHrs: 75, services: ['Solar design', 'Structural engineer stamp', 'Net metering approval'] },
+        { id: 'GS-24794', customer: 'Awan Residence', address: 'House 88, Bahria Town Phase 7', city: 'Rawalpindi', province: 'Punjab', postcode: '46000', type: 'Residential', kw: 11.12, modules: '19 × Longi Hi-MO 6 585 W', inverter: 'Huawei SUN2000 10 kW hybrid', battery: '', roof: 'Elevated steel structure', disco: 'IESCO', tariff: 'A-1 Residential', status: 'pe-review', createdHrs: 98, updatedHrs: 9, services: ['Solar design', 'Both engineer stamps', 'Society NOC'] },
+        { id: 'GS-24790', customer: 'Indus Cold Storage', address: 'Plot 12, Small Industrial Estate', city: 'Sialkot', province: 'Punjab', postcode: '51310', type: 'Commercial', kw: 148.59, modules: '254 × Jinko Tiger Neo 585 W', inverter: '3 × Sungrow 50 kW', battery: '', roof: 'Metal sheet / industrial shed', disco: 'GEPCO', tariff: 'B-2 Industrial', status: 'submitted', createdHrs: 140, updatedHrs: 30, services: ['Commercial design', 'Both engineer stamps', 'Building NOC', 'Net metering approval'] },
+        { id: 'GS-24786', customer: 'Bajwa Residence', address: 'House 5, Block C, Model Town', city: 'Gujranwala', province: 'Punjab', postcode: '52250', type: 'Residential', kw: 8.78, modules: '15 × Longi Hi-MO 6 585 W', inverter: 'Growatt 8 kW on-grid', battery: '', roof: 'RCC flat roof', disco: 'GEPCO', tariff: 'A-1 Residential', status: 'approved', createdHrs: 260, updatedHrs: 120, services: ['Solar design', 'Both engineer stamps'] },
+        { id: 'GS-24781', customer: 'Rana Residence', address: 'House 14, Canal View Housing', city: 'Okara', province: 'Punjab', postcode: '56300', type: 'Residential', kw: 13.46, modules: '23 × Longi Hi-MO 6 585 W', inverter: 'Solis 12 kW hybrid', battery: 'Pylontech 10 kWh lithium', roof: 'RCC flat roof', disco: 'LESCO', tariff: 'A-1 Residential', status: 'approved', createdHrs: 330, updatedHrs: 170, services: ['Solar design', 'Battery add-on', 'Both engineer stamps', 'Net metering approval'] },
+        { id: 'GS-24777', customer: 'Memon Residence', address: 'House 61, Block 13, Gulistan-e-Jauhar', city: 'Karachi', province: 'Sindh', postcode: '75290', type: 'Residential', kw: 6.96, modules: '12 × Canadian Solar 580 W', inverter: 'Inverex Nitrox 6 kW hybrid', battery: '', roof: 'RCC flat roof', disco: 'K-Electric', tariff: 'A-1 Residential', status: 'approved', createdHrs: 380, updatedHrs: 200, services: ['Solar design', 'Structural engineer stamp'] },
       ],
       notifications: [
-        { icon: 'stamp', text: 'PE review started for GS-24817', hrs: 2, project: 'GS-24817' },
+        { icon: 'stamp', text: 'Engineer review started for GS-24817', hrs: 2, project: 'GS-24817' },
         { icon: 'clipboard-check', text: 'GS-24794 passed quality check', hrs: 9, project: 'GS-24794' },
-        { icon: 'send', text: 'GS-24812 submitted to City of Phoenix', hrs: 22, project: 'GS-24812' },
-        { icon: 'badge-check', text: 'GS-24805 approved by City of San Diego', hrs: 46, project: 'GS-24805' },
+        { icon: 'send', text: 'GS-24812 submitted to IESCO', hrs: 22, project: 'GS-24812' },
+        { icon: 'badge-check', text: 'GS-24805 net metering approved by LESCO', hrs: 46, project: 'GS-24805' },
       ],
-      invoices: [
-        { id: 'INV-1048', daysAgo: 2, projects: 7, amount: 1284.0, status: 'due' },
-        { id: 'INV-1041', daysAgo: 9, projects: 11, amount: 2046.5, status: 'paid' },
-        { id: 'INV-1035', daysAgo: 16, projects: 9, amount: 1712.0, status: 'paid' },
-        { id: 'INV-1029', daysAgo: 23, projects: 10, amount: 1968.75, status: 'paid' },
-        { id: 'INV-1022', daysAgo: 30, projects: 6, amount: 1155.0, status: 'paid' },
+      invoices: [ // DEMO amounts in PKR
+        { id: 'INV-1048', daysAgo: 2, projects: 7, amount: 184500, status: 'due' },
+        { id: 'INV-1041', daysAgo: 9, projects: 11, amount: 296000, status: 'paid' },
+        { id: 'INV-1035', daysAgo: 16, projects: 9, amount: 241500, status: 'paid' },
+        { id: 'INV-1029', daysAgo: 23, projects: 10, amount: 268000, status: 'paid' },
+        { id: 'INV-1022', daysAgo: 30, projects: 6, amount: 159000, status: 'paid' },
       ],
-      paymentMethod: 'Visa ending in 4242',
+      paymentMethod: 'Bank transfer · HBL account ending 4242',
     },
 
     /* ----------------------------------------------------------------------
        REFERENCE DATA (no need to edit)
        ---------------------------------------------------------------------- */
-    usStates: [
-      ['AL', 'Alabama'], ['AK', 'Alaska'], ['AZ', 'Arizona'], ['AR', 'Arkansas'], ['CA', 'California'],
-      ['CO', 'Colorado'], ['CT', 'Connecticut'], ['DE', 'Delaware'], ['DC', 'District of Columbia'], ['FL', 'Florida'],
-      ['GA', 'Georgia'], ['HI', 'Hawaii'], ['ID', 'Idaho'], ['IL', 'Illinois'], ['IN', 'Indiana'],
-      ['IA', 'Iowa'], ['KS', 'Kansas'], ['KY', 'Kentucky'], ['LA', 'Louisiana'], ['ME', 'Maine'],
-      ['MD', 'Maryland'], ['MA', 'Massachusetts'], ['MI', 'Michigan'], ['MN', 'Minnesota'], ['MS', 'Mississippi'],
-      ['MO', 'Missouri'], ['MT', 'Montana'], ['NE', 'Nebraska'], ['NV', 'Nevada'], ['NH', 'New Hampshire'],
-      ['NJ', 'New Jersey'], ['NM', 'New Mexico'], ['NY', 'New York'], ['NC', 'North Carolina'], ['ND', 'North Dakota'],
-      ['OH', 'Ohio'], ['OK', 'Oklahoma'], ['OR', 'Oregon'], ['PA', 'Pennsylvania'], ['RI', 'Rhode Island'],
-      ['SC', 'South Carolina'], ['SD', 'South Dakota'], ['TN', 'Tennessee'], ['TX', 'Texas'], ['UT', 'Utah'],
-      ['VT', 'Vermont'], ['VA', 'Virginia'], ['WA', 'Washington'], ['WV', 'West Virginia'], ['WI', 'Wisconsin'],
-      ['WY', 'Wyoming'],
-    ],
-    /* First three ZIP digits → state (used by the AHJ checker) */
-    zipRanges: [
-      [10, 27, 'MA'], [28, 29, 'RI'], [30, 38, 'NH'], [39, 49, 'ME'], [50, 59, 'VT'], [60, 69, 'CT'],
-      [70, 89, 'NJ'], [100, 149, 'NY'], [150, 196, 'PA'], [197, 199, 'DE'], [200, 205, 'DC'],
-      [206, 219, 'MD'], [220, 246, 'VA'], [247, 268, 'WV'], [270, 289, 'NC'], [290, 299, 'SC'],
-      [300, 319, 'GA'], [320, 349, 'FL'], [350, 369, 'AL'], [370, 385, 'TN'], [386, 397, 'MS'],
-      [398, 399, 'GA'], [400, 427, 'KY'], [430, 458, 'OH'], [460, 479, 'IN'], [480, 499, 'MI'],
-      [500, 528, 'IA'], [530, 549, 'WI'], [550, 567, 'MN'], [570, 577, 'SD'], [580, 588, 'ND'],
-      [590, 599, 'MT'], [600, 629, 'IL'], [630, 658, 'MO'], [660, 679, 'KS'], [680, 693, 'NE'],
-      [700, 714, 'LA'], [716, 729, 'AR'], [730, 749, 'OK'], [750, 799, 'TX'], [800, 816, 'CO'],
-      [820, 831, 'WY'], [832, 838, 'ID'], [840, 847, 'UT'], [850, 865, 'AZ'], [870, 884, 'NM'],
-      [885, 885, 'TX'], [889, 898, 'NV'], [900, 961, 'CA'], [967, 968, 'HI'], [970, 979, 'OR'],
-      [980, 994, 'WA'], [995, 999, 'AK'],
-    ],
+    provinces: ['Punjab', 'Sindh', 'Khyber Pakhtunkhwa', 'Balochistan', 'Islamabad Capital Territory', 'Gilgit-Baltistan', 'Azad Jammu & Kashmir'],
   };
 })();

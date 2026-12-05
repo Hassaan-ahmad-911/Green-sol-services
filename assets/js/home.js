@@ -1,7 +1,7 @@
 /* ==========================================================================
    GreenSol Services: Home page
    Renders the data-driven sections and runs the two interactive tools:
-   "Check your AHJ" and the homeowner savings calculator.
+   "Check your area" (city → DISCO) and the homeowner savings calculator.
    ========================================================================== */
 (function () {
   'use strict';
@@ -22,38 +22,82 @@
     ).join('');
   }
 
-  /* ---------- Service cards ---------- */
-  const serviceCards = $('#service-cards');
-  if (serviceCards) {
-    serviceCards.innerHTML = D.services.map((s) => `
-      <a href="services.html#${s.id}" class="reveal card card-hover group flex flex-col p-7">
-        <span class="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100 transition-colors duration-300 group-hover:bg-brand-700 group-hover:text-white">${icon(s.icon, 'h-6 w-6')}</span>
-        <h3 class="mt-6 font-display text-xl font-bold text-navy-900">${s.title}</h3>
-        <p class="mt-2 flex-1 leading-relaxed text-slate-600">${s.short}</p>
-        <div class="mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-slate-100 pt-5">
-          <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-brand-700">Learn more ${icon('arrow-right', 'h-4 w-4 transition-transform group-hover:translate-x-1')}</span>
-          <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-right text-xs font-medium text-slate-500">${icon('clock', 'h-3.5 w-3.5 shrink-0')} ${s.turnaround}</span>
-        </div>
-      </a>`).join('');
+  /* ---------- Codes & coverage marquee ----------
+     The list is written twice so it can loop seamlessly; the copy is hidden
+     from screen readers. */
+  const marquee = $('[data-marquee]');
+  if (marquee) {
+    const items = [
+      ['map', `${D.company.serviceArea}`], ['stamp', 'PEC-registered engineers'], ['file-check', 'NEPRA net metering rules'],
+      ['building', 'Building Code of Pakistan'], ['shield-check', 'Wind & seismic loads'], ['home', 'Residential rooftop'],
+      ['layers', 'Commercial & industrial'], ['battery', 'Battery & hybrid'], ['zap', 'Net metering approval'],
+      ['badge-check', `${D.company.approvalRate} first-time approvals`],
+    ];
+    const list = (hidden) => `
+      <ul class="marquee-list"${hidden ? ' aria-hidden="true"' : ''}>
+        ${items.map(([ic, label]) => `<li class="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-slate-50 px-4 py-2 text-sm font-semibold text-navy-900 ring-1 ring-slate-200/80">${icon(ic, 'h-4 w-4 text-brand-700')} ${label}</li>`).join('')}
+      </ul>`;
+    marquee.innerHTML = `<div class="marquee-track">${list(false)}${list(true)}</div>`;
   }
 
-  /* ---------- How it works ---------- */
+  /* ---------- Service cards (photo on top, icon overlapping it) ---------- */
+  const serviceCards = $('#service-cards');
+  if (serviceCards) {
+    serviceCards.innerHTML = D.services.map((s) => {
+      const [photo, alt] = (D.serviceImages && D.serviceImages[s.id]) || [D.images.servicesHero, ''];
+      return `
+      <a href="services.html#${s.id}" class="reveal card card-hover press group flex flex-col overflow-hidden">
+        <div class="card-media img-wipe relative aspect-[2/1] overflow-hidden bg-gradient-to-br from-slate-100 to-slate-200 sm:aspect-[16/9]">
+          <img data-img="${photo}" data-w="760" data-h="428" data-q="80" data-srcset sizes="(min-width: 1280px) 400px, (min-width: 1024px) 31vw, (min-width: 640px) 48vw, 100vw"
+               alt="${alt}" loading="lazy" decoding="async" width="760" height="428" class="img-fade h-full w-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/35 via-navy-950/0 to-transparent"></div>
+        </div>
+        <div class="relative flex flex-1 flex-col px-6 pb-6 sm:px-7 sm:pb-7">
+          <span class="relative z-[1] -mt-7 grid h-14 w-14 place-items-center rounded-2xl bg-white text-brand-700 shadow-soft ring-4 ring-white transition-colors duration-300 group-hover:bg-brand-700 group-hover:text-white">${icon(s.icon, 'h-6 w-6')}</span>
+          <h3 class="mt-5 font-display text-xl font-bold text-navy-900">${s.title}</h3>
+          <p class="mt-2 flex-1 leading-relaxed text-slate-600">${s.short}</p>
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-t border-slate-100 pt-5">
+            <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-brand-700">Learn more ${icon('arrow-right', 'h-4 w-4 transition-transform group-hover:translate-x-1')}</span>
+            <span class="inline-flex items-center gap-1.5 whitespace-nowrap text-right text-xs font-medium text-slate-500">${icon('clock', 'h-3.5 w-3.5 shrink-0')} ${s.turnaround}</span>
+          </div>
+        </div>
+      </a>`;
+    }).join('');
+  }
+
+  /* ---------- How it works ----------
+     Each step: photo, numbered icon, text. A connecting line runs between the
+     icons (vertical on phones, horizontal on desktop); home-motion.js draws it
+     as the section scrolls into view and lights each step in turn. */
   const steps = $('#steps');
   if (steps) {
     const n = D.steps.length;
-    steps.innerHTML = D.steps.map((s, i) => `
-      <li class="reveal relative flex gap-5 lg:block lg:text-center">
-        ${i < n - 1 ? '<span aria-hidden="true" class="absolute left-8 top-[4.75rem] h-[calc(100%_-_3rem)] border-l-2 border-dashed border-slate-200 lg:left-[calc(50%_+_3rem)] lg:top-8 lg:h-0 lg:w-[calc(100%_-_4rem)] lg:border-l-0 lg:border-t-2"></span>' : ''}
-        <div class="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-white text-brand-700 shadow-soft ring-1 ring-slate-200 lg:mx-auto">
-          ${icon(s.icon, 'h-7 w-7')}
-          <span class="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-navy-900 text-xs font-bold text-white ring-4 ring-white">${i + 1}</span>
+    const line = (dir) => `<span aria-hidden="true" class="step-line step-line-${dir}"><span class="step-line-fill"></span></span>`;
+    steps.innerHTML = D.steps.map((s, i) => {
+      const [photo, alt] = (D.stepImages && D.stepImages[i]) || [D.images.hero, ''];
+      return `
+      <li class="reveal step relative grid grid-cols-[4rem_minmax(0,1fr)] gap-x-5 lg:flex lg:flex-col lg:items-center lg:text-center" data-step>
+        ${i < n - 1 ? `<span class="absolute left-8 top-[4.75rem] h-[calc(100%_-_3rem)] w-0 lg:hidden">${line('v')}</span>` : ''}
+        <div class="col-start-2 row-start-1 mb-4 lg:order-1 lg:mb-0 lg:w-full">
+          <div class="img-wipe step-media relative aspect-[16/9] overflow-hidden rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 shadow-soft ring-1 ring-slate-900/5 lg:aspect-[4/3]">
+            <img data-img="${photo}" data-w="640" data-h="480" data-q="80" data-srcset sizes="(min-width: 1024px) 22vw, (min-width: 448px) 360px, 80vw"
+                 alt="${alt}" loading="lazy" decoding="async" width="640" height="480" class="img-fade h-full w-full object-cover">
+          </div>
         </div>
-        <div class="pt-1 lg:mt-6 lg:pt-0">
+        <div class="relative col-start-1 row-span-2 row-start-1 lg:order-2 lg:mt-7 lg:w-full">
+          ${i < n - 1 ? `<span class="absolute left-[calc(50%_+_3rem)] top-1/2 hidden w-[calc(100%_-_4rem)] -translate-y-1/2 lg:block">${line('h')}</span>` : ''}
+          <div class="step-icon relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-white text-brand-700 shadow-soft ring-1 ring-slate-200 lg:mx-auto">
+            ${icon(s.icon, 'h-7 w-7')}
+            <span class="step-num absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full bg-navy-900 text-xs font-bold text-white ring-4 ring-white">${i + 1}</span>
+          </div>
+        </div>
+        <div class="col-start-2 lg:order-3 lg:mt-6">
           <h3 class="font-display text-lg font-bold text-navy-900">${s.title}</h3>
           <p class="mt-2 text-slate-600 lg:mx-auto lg:max-w-[15rem]">${s.text}</p>
           <span class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-sun-50 px-3 py-1 text-xs font-semibold text-sun-800 ring-1 ring-sun-200">${icon('clock', 'h-3.5 w-3.5')} ${s.time}</span>
         </div>
-      </li>`).join('');
+      </li>`;
+    }).join('');
   }
 
   /* ---------- Why choose us ---------- */
@@ -87,8 +131,21 @@
     ];
     mock.setAttribute('role', 'img');
     mock.setAttribute('aria-label', 'Preview of the GreenSol client portal: project counts and a table of projects with live status badges');
+    const phoneRows = P.projects.slice(0, 3).map((p) => `
+            <div class="rounded-lg border border-slate-100 p-2">
+              <p class="truncate text-[9px] font-semibold text-navy-900">${p.address}</p>
+              <div class="mt-1 flex items-center justify-between gap-1">
+                <span class="text-[8px] text-slate-500">${p.id}</span>
+                <span class="badge ${S[p.status].badge} !gap-1 !px-1.5 !py-0.5 !text-[8px]" data-badge>${S[p.status].label}</span>
+              </div>
+            </div>`).join('');
+    mock.dataset.portal = '';
     mock.innerHTML = `
-      <div class="overflow-hidden rounded-2xl bg-white shadow-[0_40px_80px_-24px_rgba(0,0,0,0.55)] ring-1 ring-white/10">
+      <!-- Laptop: dark bezel around the browser window, aluminium base below -->
+      <div class="laptop lg:mr-[13%]">
+      <div class="rounded-t-[1.1rem] bg-navy-950 p-1.5 shadow-[0_40px_80px_-24px_rgba(0,0,0,0.6)] ring-1 ring-white/15 sm:rounded-t-[1.6rem] sm:p-3">
+      <div class="mx-auto mb-1.5 hidden h-1.5 w-1.5 rounded-full bg-white/20 sm:mb-2 sm:block"></div>
+      <div class="overflow-hidden rounded-md bg-white sm:rounded-lg">
         <div class="flex items-center gap-3 border-b border-slate-100 bg-slate-50 px-4 py-3">
           <div class="flex gap-1.5"><span class="h-3 w-3 rounded-full bg-[#FF5F57]"></span><span class="h-3 w-3 rounded-full bg-[#FEBC2E]"></span><span class="h-3 w-3 rounded-full bg-[#28C840]"></span></div>
           <div class="mx-auto flex items-center gap-1.5 rounded-lg bg-white px-3 py-1 text-[11px] text-slate-500 ring-1 ring-slate-200">${icon('lock', 'h-3 w-3')} portal.${D.company.domain}</div>
@@ -125,18 +182,41 @@
                 <span class="hidden font-semibold text-navy-900 sm:block">${p.id}</span>
                 <span class="min-w-0">
                   <span class="block truncate font-medium text-slate-700">${p.address}, ${p.city}</span>
-                  <span class="mt-1.5 block h-1 w-full max-w-[140px] overflow-hidden rounded-full bg-slate-100"><span class="block h-full rounded-full bg-brand-600" style="width:${S[p.status].progress}%"></span></span>
+                  <span class="mt-1.5 block h-1 w-full max-w-[140px] overflow-hidden rounded-full bg-slate-100"><span class="block h-full origin-left rounded-full bg-brand-600" style="width:${S[p.status].progress}%" data-progress></span></span>
                 </span>
-                <span class="badge ${S[p.status].badge}">${S[p.status].label}</span>
+                <span class="badge ${S[p.status].badge}" data-badge>${S[p.status].label}</span>
               </div>`).join('')}
             </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <div class="relative mx-auto h-2.5 w-[106%] -translate-x-[2.8%] rounded-b-2xl bg-gradient-to-b from-slate-300 to-slate-500 shadow-[0_18px_30px_-12px_rgba(0,0,0,0.6)] sm:h-4">
+        <span class="absolute left-1/2 top-0 h-1 w-[16%] -translate-x-1/2 rounded-b-md bg-slate-400/80 sm:h-1.5"></span>
+      </div>
+      </div>
+      <!-- Phone (desktop only): the same projects on the mobile portal -->
+      <div class="phone absolute -bottom-16 right-0 hidden w-[27%] max-w-[190px] rounded-[1.6rem] bg-navy-950 p-1.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7)] ring-1 ring-white/15 lg:block">
+        <div class="overflow-hidden rounded-[1.25rem] bg-white">
+          <div class="flex items-center justify-between px-3 pb-1.5 pt-2.5">
+            <span class="text-[8px] font-semibold text-navy-900">9:41</span>
+            <span class="h-1.5 w-8 rounded-full bg-navy-950"></span>
+            <span class="flex gap-0.5"><span class="h-1.5 w-1.5 rounded-full bg-navy-900"></span><span class="h-1.5 w-2.5 rounded-sm bg-navy-900"></span></span>
+          </div>
+          <div class="space-y-2 px-2.5 pb-3">
+            <div class="flex items-center gap-1.5">${logoMark('h-4 w-4')}<span class="font-display text-[10px] font-extrabold text-navy-900">Green<span class="text-brand-600">Sol</span></span></div>
+            <div class="rounded-lg bg-brand-50 p-2">
+              <p class="text-[8px] font-medium text-brand-800">Approved this month</p>
+              <p class="font-display text-base font-bold leading-tight text-navy-900">${count(['approved'])}</p>
+            </div>
+            ${phoneRows}
           </div>
         </div>
       </div>
       ${approved ? `
       <div class="float-b absolute -bottom-12 -left-2 flex items-center gap-3 rounded-2xl bg-white p-3.5 pr-5 shadow-lift ring-1 ring-slate-900/5 sm:-left-4 lg:-left-8">
         <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-50 text-brand-700">${icon('bell', 'h-5 w-5')}</span>
-        <div><p class="text-sm font-semibold text-navy-900">${approved.id} approved</p><p class="text-xs text-slate-500">${approved.ahj} · just now</p></div>
+        <div><p class="text-sm font-semibold text-navy-900">${approved.id} approved</p><p class="text-xs text-slate-500">${approved.disco} · just now</p></div>
       </div>` : ''}`;
   }
 
@@ -150,63 +230,63 @@
   }
 
   /* ========================================================================
-     CHECK YOUR AHJ (demo: sample data from data.js → ahj)
+     CHECK YOUR AREA (demo: sample data from data.js → areas)
+     The user picks or types a city; we show its electricity company (DISCO),
+     a typical net metering approval time and the documents needed.
      ======================================================================== */
-  (function initAhj() {
-    const form = $('#ahj-form');
+  (function initArea() {
+    const form = $('#area-form');
     if (!form) return;
-    const input = $('#ahj-input');
-    const out = $('#ahj-result');
-    const err = $('#ahj-error');
+    const A = D.areas;
+    const input = $('#area-input');
+    const out = $('#area-result');
+    const err = $('#area-error');
+    const list = $('#area-cities');
+    if (list) list.innerHTML = A.cities.map(([city]) => `<option value="${city}"></option>`).join('');
 
-    const stateName = (abbr) => (D.usStates.find((s) => s[0] === abbr) || [abbr, abbr])[1];
-    const stateFromZip = (zip) => {
-      const prefix = parseInt(zip.slice(0, 3), 10);
-      const range = D.zipRanges.find(([min, max]) => prefix >= min && prefix <= max);
-      return range ? range[2] : null;
-    };
+    const norm = (v) => v.toLowerCase().replace(/[^a-z]/g, '');
+    const ALIASES = { isb: 'Islamabad', pindi: 'Rawalpindi', khi: 'Karachi', lhr: 'Lahore', fsd: 'Faisalabad', dgkhan: 'Dera Ghazi Khan', mingora: 'Swat', ryk: 'Rahim Yar Khan' };
 
     function lookup(raw) {
-      const q = raw.trim();
-      const zip = (q.match(/\b\d{5}\b/) || [])[0];
-      if (zip) {
-        const sample = D.ahj.samples.find((s) => s.zip === zip);
-        if (sample) return { ...sample, location: `${sample.city}, ${sample.state} ${zip}` };
-        const st = stateFromZip(zip);
-        if (!st) return { error: 'We couldn’t match that ZIP code to a US state. Please check it and try again.' };
-        return { ...D.ahj.generic, zip, state: st, location: `${stateName(st)} · ZIP ${zip}` };
+      const q = norm(raw);
+      if (!q) return { error: 'Please type or pick your city, for example Lahore.' };
+      const alias = ALIASES[q];
+      const row = A.cities.find(([city]) => norm(city) === q || city === alias)
+        || (q.length > 2 && A.cities.find(([city]) => norm(city).startsWith(q) || q.includes(norm(city))));
+      if (!row) {
+        return { error: 'We don’t have that city in our demo list yet. Try Lahore, Karachi, Islamabad, Faisalabad, Multan or Peshawar.' };
       }
-      const byCity = q.length > 2 && D.ahj.samples.find((s) => q.toLowerCase().includes(s.city.toLowerCase()));
-      if (byCity) return { ...byCity, location: `${byCity.city}, ${byCity.state} ${byCity.zip}` };
-      return { error: 'Please enter a 5-digit US ZIP code, for example 77002.' };
+      const [city, province, disco] = row;
+      return { city, province, disco, ...A.discos[disco], documents: A.documents.concat(A.extraDocuments[disco] || []) };
     }
 
     function showLoading() {
       out.innerHTML = `
         <div class="rounded-3xl bg-white p-6 shadow-lift sm:p-8">
-          <div class="flex items-center gap-3 text-navy-900"><span class="spinner text-brand-700"></span><p class="font-semibold">Looking up your AHJ…</p></div>
+          <div class="flex items-center gap-3 text-navy-900"><span class="spinner text-brand-700"></span><p class="font-semibold">Finding your electricity company…</p></div>
           <div class="mt-6 grid grid-cols-2 gap-3">${'<div class="h-[72px] animate-pulse rounded-2xl bg-slate-100"></div>'.repeat(4)}</div>
         </div>`;
     }
 
     function render(r) {
       const rows = [
-        ['Utility', r.utility, 'plug'],
-        ['Typical review', r.review, 'clock'],
-        ['Submission', r.submission, 'send'],
-        ['Code cycle', r.code, 'file-text'],
-        ['PE stamps', r.stamps, 'stamp'],
+        ['Net metering approval', `Typically ${r.approval}`, 'clock'],
+        ['How to apply', r.apply, 'send'],
+        ['Regulator', 'NEPRA', 'shield-check'],
+        ['Engineer stamp', 'Needed on the single-line diagram', 'stamp'],
+        ['Meter', 'Bidirectional (green) meter', 'zap'],
         ['GreenSol coverage', 'Full service', 'badge-check'],
       ];
       out.innerHTML = `
         <div class="rounded-3xl bg-white p-6 shadow-lift sm:p-8">
           <div class="flex items-start justify-between gap-4">
             <div class="flex items-start gap-4">
-              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">${icon('building', 'h-6 w-6')}</span>
+              <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">${icon('plug', 'h-6 w-6')}</span>
               <div>
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Authority having jurisdiction</p>
-                <h3 class="mt-1 font-display text-lg font-bold leading-snug text-navy-900 sm:text-xl">${r.ahj}</h3>
-                <p class="mt-1 flex items-center gap-1.5 text-sm text-slate-500">${icon('map-pin', 'h-4 w-4 shrink-0')} ${r.location}</p>
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Local electricity company (DISCO)</p>
+                <h3 class="mt-1 font-display text-lg font-bold leading-snug text-navy-900 sm:text-xl">${r.disco}</h3>
+                <p class="text-sm text-slate-600">${r.name}</p>
+                <p class="mt-1 flex items-center gap-1.5 text-sm text-slate-500">${icon('map-pin', 'h-4 w-4 shrink-0')} ${r.city}, ${r.province}</p>
               </div>
             </div>
             <span class="shrink-0 rounded-full bg-sun-50 px-2.5 py-1 text-[11px] font-semibold text-sun-800 ring-1 ring-sun-200">Sample data</span>
@@ -218,11 +298,12 @@
               <dd class="mt-1 text-sm font-semibold text-navy-900">${v}</dd>
             </div>`).join('')}
           </dl>
-          <ul class="mt-5 flex flex-wrap gap-2" aria-label="Typical requirements">
-            ${r.requirements.map((x) => `<li class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800 ring-1 ring-brand-100">${icon('check', 'h-3.5 w-3.5')} ${x}</li>`).join('')}
+          <p class="mt-5 text-xs font-semibold uppercase tracking-wider text-slate-500">Documents needed</p>
+          <ul class="mt-2.5 flex flex-wrap gap-2" aria-label="Documents needed">
+            ${r.documents.map((x) => `<li class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-800 ring-1 ring-brand-100">${icon('check', 'h-3.5 w-3.5')} ${x}</li>`).join('')}
           </ul>
           <div class="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href="quote.html?zip=${r.zip}&state=${r.state}" class="btn btn-primary flex-1">Get a quote for this AHJ ${icon('arrow-right', 'arrow h-4 w-4')}</a>
+            <a href="quote.html?service=net-metering&city=${encodeURIComponent(r.city)}&province=${encodeURIComponent(r.province)}" class="btn btn-primary flex-1">Get a quote for ${r.city} ${icon('arrow-right', 'arrow h-4 w-4')}</a>
             <button type="button" class="btn btn-secondary" data-book-call>Ask an expert</button>
           </div>
         </div>`;
@@ -235,10 +316,11 @@
         err.classList.add('is-visible');
         input.classList.add('is-invalid');
         input.setAttribute('aria-invalid', 'true');
-        input.setAttribute('aria-describedby', 'ahj-error');
+        input.setAttribute('aria-describedby', 'area-error');
         input.focus();
         return;
       }
+      input.value = result.city;
       err.classList.remove('is-visible');
       input.classList.remove('is-invalid');
       input.removeAttribute('aria-invalid');
@@ -248,7 +330,7 @@
     }
 
     form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); });
-    $$('[data-zip]').forEach((btn) => btn.addEventListener('click', () => { input.value = btn.dataset.zip; run(btn.dataset.zip); }));
+    $$('[data-city]').forEach((btn) => btn.addEventListener('click', () => { input.value = btn.dataset.city; run(btn.dataset.city); }));
   })();
 
   /* ========================================================================
@@ -259,15 +341,22 @@
     const bill = $('#sv-bill');
     const rate = $('#sv-rate');
     if (!bill || !rate) return;
+    // Ranges come from data.js so the assumptions live in one place
+    Object.assign(bill, { min: S.billMin, max: S.billMax, step: S.billStep });
+    Object.assign(rate, { min: S.rateMin, max: S.rateMax, step: S.rateStep });
     bill.value = S.defaultBill;
     rate.value = S.defaultRate;
+    const setText = (sel, text) => { const n = $(sel); if (n) n.textContent = text; };
+    setText('#sv-bill-min', money(S.billMin)); setText('#sv-bill-max', money(S.billMax));
+    setText('#sv-rate-min', money(S.rateMin)); setText('#sv-rate-max', money(S.rateMax));
 
     const out = {
       bill: $('#sv-bill-out'), rate: $('#sv-rate-out'), hint: $('#sv-sun-hint'),
       total: $('#sv-total'), cost: $('#sv-cost'), size: $('#sv-size'), panels: $('#sv-panels'),
-      payback: $('#sv-payback'), year1: $('#sv-year1'), co2: $('#sv-co2'),
+      payback: $('#sv-payback'), month: $('#sv-month'), year1: $('#sv-year1'), co2: $('#sv-co2'),
     };
     const round100 = (v) => money(Math.round(v / 100) * 100);
+    const round1000 = (v) => money(Math.round(v / 1000) * 1000);
 
     function calculate() {
       const monthly = Number(bill.value);
@@ -278,7 +367,7 @@
       const annualKwh = (monthly * 12 * S.energyShare) / price;
       const kw = annualKwh / (sunHours * 365 * S.systemDerate);
       const panels = Math.ceil((kw * 1000) / S.panelWatts);
-      const cost = kw * 1000 * S.costPerWatt;
+      const cost = kw * S.costPerKw;
       const yearOne = annualKwh * price;
 
       let lifetime = 0;
@@ -290,13 +379,14 @@
       }
 
       out.bill.textContent = money(monthly);
-      out.rate.textContent = `$${price.toFixed(2)}/kWh`;
+      out.rate.textContent = `${money(price)}/unit`;
       out.hint.textContent = S.sunExamples[level];
-      tween(out.total, Math.max(0, lifetime - cost), round100);
-      tween(out.cost, cost, round100);
+      tween(out.total, Math.max(0, lifetime - cost), round1000);
+      tween(out.cost, cost, round1000);
       tween(out.size, kw, (v) => v.toFixed(1));
       tween(out.panels, panels, (v) => String(Math.round(v)));
-      tween(out.year1, yearOne, (v) => money(v));
+      if (out.month) tween(out.month, yearOne / 12, round100);
+      tween(out.year1, yearOne, round100);
       tween(out.co2, annualKwh * S.co2PerKwh, (v) => v.toFixed(1));
       out.payback.textContent = payback === null ? '25+' : payback.toFixed(1);
       setRangeFill(bill);

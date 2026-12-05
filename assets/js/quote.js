@@ -5,7 +5,7 @@
    they appear in the demo client portal.
    URL options: ?service=plan-set|pe-stamp|pe-stamps|both-stamps|permitting|
    interconnection|site-survey|proposal · ?type=residential|commercial|battery
-   · ?services=a,b,c · ?projects=20 · ?zip=77002&state=TX · ?offer=first-free
+   · ?services=a,b,c · ?projects=20 · ?city=Lahore&province=Punjab · ?offer=first-free
    ========================================================================== */
 (function () {
   'use strict';
@@ -56,14 +56,22 @@
     </label>`).join('');
 
   const addOptions = (sel, items) => $(sel).insertAdjacentHTML('beforeend', items.map((v) => `<option value="${v}">${v}</option>`).join(''));
-  $('#state').insertAdjacentHTML('beforeend', D.usStates.map(([abbr, name]) => `<option value="${abbr}">${name}</option>`).join(''));
+  $('#province').insertAdjacentHTML('beforeend', D.provinces.map((name) => `<option value="${name}">${name}</option>`).join(''));
+  $('#quote-cities').innerHTML = D.areas.cities.map(([city]) => `<option value="${city}"></option>`).join('');
   addOptions('#inverter', Q.inverterTypes);
   addOptions('#roof', Q.roofTypes);
-  addOptions('#panel', Q.panelRatings);
+  addOptions('#panel', Q.sanctionedLoads);
+
+  // Electricity company (DISCO) for a city, from the demo list in data.js
+  const discoFor = (city) => {
+    const c = String(city).trim().toLowerCase();
+    const row = D.areas.cities.find(([name]) => name.toLowerCase() === c);
+    return row ? row[2] : 'Confirming your DISCO';
+  };
   addOptions('#referral', Q.referral);
-  form.elements.panel.value = '200 A';
+  form.elements.panel.value = Q.defaultLoad;
   $('[data-rush-fee]').textContent = `(+${money(PRICE.rush)})`;
-  $('[data-battery-fee]').textContent = `Adds battery / ESS design (+${money(PRICE.battery)})`;
+  $('[data-battery-fee]').textContent = `Adds battery / hybrid design (+${money(PRICE.battery)})`;
 
   /* Step labels under the progress bar */
   const labels = $('#step-labels');
@@ -84,10 +92,10 @@
      Validation
      ------------------------------------------------------------------------ */
   const RULES = {
-    street: (v) => (v.trim() ? '' : 'Please enter the street address.'),
+    street: (v) => (v.trim() ? '' : 'Please enter the address.'),
     city: (v) => (v.trim() ? '' : 'Please enter the city.'),
-    state: (v) => (v ? '' : 'Please choose a state.'),
-    zip: (v) => (/^\d{5}$/.test(v.trim()) ? '' : 'Enter a 5-digit ZIP code.'),
+    province: (v) => (v ? '' : 'Please choose a province.'),
+    postcode: (v) => (!v.trim() || /^\d{5}$/.test(v.trim()) ? '' : 'Postal codes have 5 digits, for example 54000.'),
     size: (v) => {
       const n = Number(String(v).replace(',', '.'));
       return n > 0 && n <= 5000 ? '' : 'Enter the system size in kW, for example 8.2.';
@@ -98,7 +106,7 @@
     email: (v) => (isEmail(v) ? '' : 'Enter a valid email, like you@company.com.'),
     phone: (v) => (isPhone(v) ? '' : 'Enter a valid phone number with area code.'),
   };
-  const STEP_FIELDS = { 2: ['street', 'city', 'state', 'zip', 'size', 'modules'], 4: ['name', 'company', 'email', 'phone'] };
+  const STEP_FIELDS = { 2: ['street', 'city', 'province', 'postcode', 'size', 'modules'], 4: ['name', 'company', 'email', 'phone'] };
 
   function checkField(name) {
     const el = form.elements[name];
@@ -194,7 +202,7 @@
   /* Live feedback while typing */
   form.addEventListener('input', (e) => {
     const { name } = e.target;
-    if (name === 'zip' || name === 'modules') e.target.value = e.target.value.replace(/\D/g, '');
+    if (name === 'postcode' || name === 'modules') e.target.value = e.target.value.replace(/\D/g, '');
     if (RULES[name] && e.target.classList.contains('is-invalid')) checkField(name);
     updateSummary();
   });
@@ -223,8 +231,8 @@
      File uploads (drag & drop + browse)
      ------------------------------------------------------------------------ */
   const ZONES = [
-    { key: 'photos', title: 'Site photos', hint: 'Roof, main panel and meter', accept: 'image/*', icon: 'camera' },
-    { key: 'bill', title: 'Utility bill', hint: 'PDF or photo of a recent bill', accept: '.pdf,image/*', icon: 'receipt' },
+    { key: 'photos', title: 'Site photos', hint: 'Roof, main DB and meter', accept: 'image/*', icon: 'camera' },
+    { key: 'bill', title: 'Electricity bill', hint: 'PDF or photo of a recent bill', accept: '.pdf,image/*', icon: 'receipt' },
     { key: 'layout', title: 'Roof layout', hint: 'Sketch, survey or CAD file', accept: '.pdf,.dwg,.dxf,image/*', icon: 'layers' },
   ];
 
@@ -302,17 +310,17 @@
     const structural = svc.includes('structural-stamp');
     const electrical = svc.includes('electrical-stamp');
     const lines = [];
-    if (svc.includes('plan-set')) lines.push(['Permit plan set', PRICE.planSet]);
+    if (svc.includes('plan-set')) lines.push(['Solar design / plan set', PRICE.planSet]);
     if (structural && electrical) lines.push(['Structural + electrical stamps', PRICE.bothStamps]);
-    else if (structural) lines.push(['Structural PE stamp', PRICE.peStamp]);
-    else if (electrical) lines.push(['Electrical PE stamp', PRICE.peStamp]);
-    if (svc.includes('permitting')) lines.push(['Permit running', PRICE.permitting]);
-    if (svc.includes('interconnection')) lines.push(['Interconnection & PTO', PRICE.interconnection]);
+    else if (structural) lines.push(['Structural engineer stamp', PRICE.peStamp]);
+    else if (electrical) lines.push(['Electrical engineer stamp', PRICE.peStamp]);
+    if (svc.includes('permitting')) lines.push(['Building & society NOC', PRICE.permitting]);
+    if (svc.includes('interconnection')) lines.push(['Net metering approval', PRICE.interconnection]);
     if (svc.includes('site-survey')) lines.push(['Site survey review', PRICE.siteSurvey]);
     if (svc.includes('proposal')) lines.push(['Sales proposal', PRICE.proposal]);
-    if (fd.get('battery') && svc.includes('plan-set')) lines.push(['Battery / ESS add-on', PRICE.battery]);
+    if (fd.get('battery') && svc.includes('plan-set')) lines.push(['Battery / hybrid add-on', PRICE.battery]);
     if (fd.get('turnaround') === 'rush') lines.push(['Rush delivery (12 h)', PRICE.rush]);
-    if (state.offer && type !== 'commercial' && svc.includes('plan-set')) lines.push(['First plan set free', -PRICE.planSet, true]);
+    if (state.offer && type !== 'commercial' && svc.includes('plan-set')) lines.push(['First design free', -PRICE.planSet, true]);
 
     const list = $('#summary-lines');
     const totalEl = $('#summary-total');
@@ -327,7 +335,7 @@
     }
     if (!lines.length) {
       list.innerHTML = '<li class="rounded-xl bg-mist p-3 text-slate-500">Pick services to see your estimate.</li>';
-      totalEl.textContent = '$0';
+      totalEl.textContent = money(0);
       return;
     }
     list.innerHTML = lines.map(([label, price, promo]) => `
@@ -367,16 +375,16 @@
       ] },
       { step: 2, title: 'Location & system', icon: 'map-pin', rows: [
         ['Project', v('projectName') || '—'],
-        ['Address', `${v('street')}, ${v('city')}, ${v('state')} ${v('zip')}`],
+        ['Address', [v('street'), v('city'), v('province'), v('postcode')].filter(Boolean).join(', ')],
         ['System size', `${v('size')} kW DC`],
         ['Modules', [v('modules'), v('moduleModel')].filter(Boolean).join(' × ') || '—'],
         ['Inverter', v('inverter')],
         ['Roof', v('roof')],
-        ['Main panel', v('panel')],
+        ['Sanctioned load', v('panel')],
         ['Battery', fd.get('battery') ? (v('batteryModel') || 'Yes') : 'No'],
       ] },
       { step: 3, title: 'Files', icon: 'paperclip', rows: [
-        ['Site photos', filesLine('photos')], ['Utility bill', filesLine('bill')], ['Roof layout', filesLine('layout')],
+        ['Site photos', filesLine('photos')], ['Electricity bill', filesLine('bill')], ['Roof layout', filesLine('layout')],
       ] },
       { step: 4, title: 'Contact', icon: 'user', rows: [
         ['Name', v('name')], ['Company', v('company')], ['Email', v('email')], ['Phone', v('phone')], ['Preferred contact', v('contactPref')],
@@ -413,16 +421,16 @@
         customer: String(fd.get('projectName') || '').trim() || String(fd.get('street')).trim(),
         address: String(fd.get('street')).trim(),
         city: String(fd.get('city')).trim(),
-        state: fd.get('state'),
-        zip: fd.get('zip'),
+        province: fd.get('province'),
+        postcode: fd.get('postcode'),
         type: type && type.id === 'commercial' ? 'Commercial' : 'Residential',
         kw: Number(String(fd.get('size')).replace(',', '.')),
         modules: [fd.get('modules'), fd.get('moduleModel')].filter(Boolean).join(' × ') || 'To be confirmed',
         inverter: fd.get('inverter'),
         battery: fd.get('battery') ? (String(fd.get('batteryModel') || '').trim() || 'Battery storage') : '',
         roof: fd.get('roof'),
-        ahj: `${String(fd.get('city')).trim()} building department`,
-        utility: 'Confirming with your utility',
+        disco: discoFor(String(fd.get('city'))),
+        tariff: type && type.id === 'commercial' ? 'Confirming with your DISCO' : 'A-1 Residential',
         status: 'drawing',
         createdAt: Date.now(),
         services,
@@ -449,7 +457,7 @@
     $('#files-warning').hidden = true;
     $$('.is-invalid', form).forEach((el) => setFieldError(el, ''));
     $$('.has-error', form).forEach((el) => el.classList.remove('has-error'));
-    form.elements.panel.value = '200 A';
+    form.elements.panel.value = Q.defaultLoad;
     $('input[name="type"][value="residential"]', form).checked = true;
     $('input[name="services"][value="plan-set"]', form).checked = true;
     toggleBattery();
@@ -472,7 +480,7 @@
     const map = {
       'plan-set': ['plan-set'], 'pe-stamp': ['structural-stamp'], 'pe-stamps': ['structural-stamp', 'electrical-stamp'],
       'both-stamps': ['structural-stamp', 'electrical-stamp'], permitting: ['permitting'], interconnection: ['interconnection'],
-      'site-survey': ['site-survey'], proposal: ['proposal'],
+      'site-survey': ['site-survey'], proposal: ['proposal'], 'net-metering': ['plan-set', 'interconnection'],
     };
     const typeInput = $(`input[name="type"][value="${Q.projectTypes.some((t) => t.id === typeParam) ? typeParam : 'residential'}"]`, form);
     if (typeInput) typeInput.checked = true;
@@ -481,10 +489,10 @@
     if (!service && !services) check('plan-set');
     if (typeParam === 'commercial') { check('structural-stamp'); check('electrical-stamp'); }
     if (typeParam === 'battery') form.elements.battery.checked = true;
-    const zip = params.get('zip');
-    if (zip && /^\d{5}$/.test(zip)) form.elements.zip.value = zip;
-    const st = params.get('state');
-    if (st && D.usStates.some((s) => s[0] === st)) form.elements.state.value = st;
+    const city = params.get('city');
+    if (city && city.length <= 40) form.elements.city.value = city;
+    const prov = params.get('province');
+    if (prov && D.provinces.includes(prov)) form.elements.province.value = prov;
     if (state.offer) $('#offer-banner').hidden = false;
     toggleBattery();
   })();

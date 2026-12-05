@@ -63,5 +63,6 @@
       </span>
       <p class="mt-4 font-display text-sm font-bold text-navy-900">${c.title}</p>
       <p class="mt-0.5 text-xs text-slate-500">${c.sub}</p>
+      ${c.demo ? '<span class="mt-2 rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Demo</span>' : ''}
     </li>`).join(''));
 })();

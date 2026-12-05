@@ -1,6 +1,6 @@
 # GreenSol Services: demo website
 
-A modern, fully responsive demo website for **GreenSol Services** (greensolservices.com), covering solar permit plan sets, PE stamps, permitting and interconnection for US installers.
+A modern, fully responsive demo website for **GreenSol Services** (greensolservices.com), covering solar system designs (plan sets), PEC-registered engineer stamps, building and society NOCs and net metering approvals for installers across Pakistan. All prices are in Pakistani rupees (PKR) and all locations and contact details are Pakistani demo data.
 
 It's built with **HTML + Tailwind CSS (CDN) + vanilla JavaScript**. There's no build step: deploy the folder as-is.
 
@@ -8,7 +8,7 @@ It's built with **HTML + Tailwind CSS (CDN) + vanilla JavaScript**. There's no b
 
 | Page | File | Highlights |
 |---|---|---|
-| Home | `index.html` | Hero, animated stats, services, 4-step process, **Check your AHJ** tool, pricing preview, portal preview, **homeowner savings calculator**, testimonials, FAQ |
+| Home | `index.html` | Hero, animated stats, services, 4-step process, **Check your area** tool (city → electricity company / DISCO), pricing preview, portal preview, **homeowner savings calculator**, testimonials, FAQ |
 | Services | `services.html` | One section per service with photo, bullets, turnaround, price and CTA |
 | Pricing | `pricing.html` | Price cards, add-ons, **live cost calculator**, volume discounts, comparison table |
 | Get a Quote | `quote.html` | 5-step order form with validation, drag & drop uploads, live estimate, review and success screen |
@@ -20,7 +20,7 @@ It's built with **HTML + Tailwind CSS (CDN) + vanilla JavaScript**. There's no b
 | Legal | `legal.html` | Privacy Policy and Terms of Service |
 | 404 | `404.html` | Friendly not-found page (Vercel serves it automatically) |
 
-Shared on every page: a sticky header with a services mega menu, a mobile menu, a "Book a call" modal, a floating WhatsApp button, a rich footer and a newsletter form.
+Shared on every page: a sticky top bar (offer banner + header, stuck together) with a services mega menu, a mobile menu, a "Book a call" modal, a floating WhatsApp button, a rich footer and a newsletter form.
 
 ## Project structure
 
@@ -35,17 +35,18 @@ Shared on every page: a sticky header with a services mega menu, a mobile menu, 
         ├── theme.js         # Tailwind theme (colors, fonts, shadows)
         ├── data.js          # ★ ALL demo content: edit this file
         ├── main.js          # shared: header, footer, icons, modal, animations
+        ├── home-motion.js   # home page only: GSAP hero intro, parallax, step line, crossfade
         └── home.js, services.js, pricing.js, quote.js, login.js,
             dashboard.js, about.js, faq.js, contact.js   # page scripts
 ```
 
 ## Replacing the demo content
 
-Almost everything lives in **`assets/js/data.js`**: company details, phone, WhatsApp, address, hours, social links, stats, services, prices, testimonials, FAQ, team, badges, AHJ samples and dashboard data. Search the file for `DEMO` to find each placeholder.
+Almost everything lives in **`assets/js/data.js`**: company details, phone, WhatsApp, address, hours, social links, stats, services, prices, testimonials, FAQ, team, badges, cities and DISCOs for the area checker, savings assumptions and dashboard data. Search the file for `DEMO` to find each placeholder.
 
-- **Prices:** change the `PRICES` block at the top. Cards, calculator and quote form all update.
+- **Prices:** change the `PRICES` block at the top (amounts in PKR). Cards, calculator and quote form all update. Amounts are formatted as `Rs 15,000` by `GS.money()` in `main.js`.
 - **Key numbers** (plan sets, approval rate, installers): change the `KEY` block.
-- **Photos:** change the Unsplash IDs in `images`, `services`, `team` and `testimonials`. You can also point them at your own image URLs by editing `imgUrl()` in `main.js`.
+- **Photos:** change the Unsplash IDs in `images`, `serviceImages`, `stepImages`, `services`, `team` and `testimonials`. You can also point them at your own image URLs by editing `imgUrl()` in `main.js`.
 
 ## Run locally
 

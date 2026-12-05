@@ -3,19 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Solar Permit Plan Sets & PE Stamps in 24 Hours | GreenSol Services</title>
-  <meta name="description" content="Solar permit plan sets, structural and electrical PE stamps, permit running and interconnection for US installers. 24-hour turnaround in all 50 states.">
+  <title>Solar Designs, Engineer Stamps & Net Metering in Pakistan | GreenSol Services</title>
+  <meta name="description" content="Solar system designs, PEC-registered engineer stamps, society NOCs and net metering approvals for installers across Pakistan. 24-hour designs in 40+ cities.">
   <meta name="theme-color" content="#0B1F3A">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="GreenSol Services | Solar Permits Approved. Fast.">
-  <meta property="og:description" content="Plan sets, PE stamps and permit running for US solar installers, delivered in 24 hours.">
+  <meta property="og:title" content="GreenSol Services | Net Metering Approved. Fast.">
+  <meta property="og:description" content="Solar designs, engineer stamps and net metering approvals for Pakistani installers, with designs delivered in 24 hours.">
   <meta property="og:url" content="https://greensolservices.com/">
   <meta property="og:image" content="https://images.unsplash.com/photo-1624397640148-949b1732bb0a?auto=format&fit=crop&w=1200&h=630&q=75">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Home motion: GSAP + ScrollTrigger (deferred, so they download alongside Tailwind and never block the first paint).
+       The page works and shows everything if these fail to load. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="assets/js/home-motion.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/theme.js"></script>
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -29,65 +34,74 @@
     <!-- ================================================================
          HERO
          ================================================================ -->
-    <section class="relative isolate overflow-hidden">
+    <section class="relative isolate overflow-hidden" data-hero>
       <div class="hero-glow absolute inset-0 -z-10"></div>
+      <div class="sun-glow pointer-events-none absolute -z-10" aria-hidden="true"></div>
       <div class="bg-grid absolute inset-0 -z-10"></div>
 
       <div class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-8 sm:gap-16 sm:px-6 sm:pb-24 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pb-28 lg:pt-20">
         <div class="lg:col-span-6">
-          <a href="quote.html?offer=first-free" class="hit reveal group inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/80 py-1.5 pl-1.5 pr-3.5 text-sm font-medium text-navy-900 shadow-sm backdrop-blur transition hover:border-brand-300 max-[359px]:text-xs">
+          <a href="quote.html?offer=first-free" data-hero-in class="hit group inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/80 py-1.5 pl-1.5 pr-3.5 text-sm font-medium text-navy-900 shadow-sm backdrop-blur transition hover:border-brand-300 max-[359px]:text-xs">
             <span class="rounded-full bg-brand-700 px-2.5 py-0.5 text-xs font-semibold text-white">New</span>
-            First residential plan set free
+            First residential design free
             <i data-icon="arrow-right" class="h-4 w-4 text-brand-700 transition group-hover:translate-x-0.5"></i>
           </a>
 
-          <h1 class="reveal mt-6 font-display text-[clamp(2.15rem,10.4vw,2.6rem)] font-extrabold leading-[1.05] tracking-tight text-navy-900 sm:text-6xl lg:text-[4.1rem]">
-            Solar permits approved.
+          <h1 data-hero-title class="mt-6 font-display text-[clamp(2.15rem,10.4vw,2.6rem)] font-extrabold leading-[1.05] tracking-tight text-navy-900 sm:text-6xl lg:text-[4.1rem]">
+            Net metering approved.
             <span class="underline-sun text-brand-700">Fast.<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C40 6 120 3 197 9" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/></svg></span>
           </h1>
 
-          <p class="reveal mt-6 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
-            Permit plan sets, PE stamps and permit running for US solar installers, delivered in 24 hours.
+          <p data-hero-in class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 sm:text-xl">
+            Solar designs, engineer stamps and net metering approvals for installers across Pakistan, with designs delivered in 24 hours.
           </p>
 
-          <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href="quote.html" class="btn btn-primary btn-lg">Get a Free Quote <i data-icon="arrow-right" class="arrow h-5 w-5"></i></a>
-            <button type="button" class="btn btn-secondary btn-lg" data-book-call><i data-icon="calendar" class="h-5 w-5 text-brand-700"></i> Book a Call</button>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a href="quote.html" data-hero-in class="btn btn-primary btn-lg">Get a Free Quote <i data-icon="arrow-right" class="arrow h-5 w-5"></i></a>
+            <button type="button" data-hero-in class="btn btn-secondary btn-lg" data-book-call><i data-icon="calendar" class="h-5 w-5 text-brand-700"></i> Book a Call</button>
           </div>
 
-          <ul class="reveal mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-navy-900" aria-label="Highlights">
+          <ul data-hero-in class="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-navy-900" aria-label="Highlights">
             <li class="flex items-center gap-2"><span class="grid h-7 w-7 place-items-center rounded-full bg-brand-100 text-brand-700"><i data-icon="clock" class="h-4 w-4"></i></span>24-hour turnaround</li>
-            <li class="flex items-center gap-2"><span class="grid h-7 w-7 place-items-center rounded-full bg-brand-100 text-brand-700"><i data-icon="map" class="h-4 w-4"></i></span>All 50 states</li>
-            <li class="flex items-center gap-2"><span class="grid h-7 w-7 place-items-center rounded-full bg-brand-100 text-brand-700"><i data-icon="stamp" class="h-4 w-4"></i></span>PE stamped</li>
+            <li class="flex items-center gap-2"><span class="grid h-7 w-7 place-items-center rounded-full bg-brand-100 text-brand-700"><i data-icon="map" class="h-4 w-4"></i></span>40+ cities</li>
+            <li class="flex items-center gap-2"><span class="grid h-7 w-7 place-items-center rounded-full bg-brand-100 text-brand-700"><i data-icon="stamp" class="h-4 w-4"></i></span>PEC engineer stamped</li>
           </ul>
         </div>
 
         <div class="relative lg:col-span-6">
-          <div class="reveal relative mx-auto max-w-xl lg:max-w-none">
+          <div data-hero-media class="relative mx-auto max-w-xl lg:max-w-none">
             <div class="absolute -inset-6 -z-10 rounded-[2.5rem] bg-gradient-to-tr from-brand-200/60 via-white/0 to-sun-200/70 blur-2xl"></div>
-            <div class="relative aspect-[4/3.5] overflow-hidden rounded-[1.75rem] bg-navy-100 shadow-lift ring-1 ring-navy-900/5 sm:aspect-[5/4]">
-              <img data-img="hero" data-w="1400" data-h="1120" data-srcset sizes="(min-width: 1024px) 46vw, 100vw"
-                   alt="Solar installer carrying a panel across a residential rooftop under a clear blue sky"
-                   class="h-full w-full object-cover" fetchpriority="high" decoding="async" width="1400" height="1120">
-              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent"></div>
+            <!-- Three photos crossfade slowly (rooftop → commercial array → engineers). Only the first loads up front. -->
+            <div class="hero-frame relative isolate aspect-[4/3.5] overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-navy-100 to-navy-200 shadow-lift ring-1 ring-navy-900/5 sm:aspect-[5/4]">
+              <div class="absolute inset-x-0 -inset-y-[6%]" data-parallax="hero">
+                <img data-img="hero" data-w="1400" data-h="1120" data-q="80" data-srcset sizes="(min-width: 1024px) 46vw, 100vw"
+                     alt="Solar installer carrying a panel across a residential rooftop under a clear blue sky"
+                     class="hero-slide is-active" fetchpriority="high" decoding="async" width="1400" height="1120">
+                <img data-hero-slide="homeHeroArray" alt="Rows of a large commercial solar array under a bright blue sky"
+                     class="hero-slide" decoding="async" width="1400" height="1120" aria-hidden="true">
+                <img data-hero-slide="homeHeroPlans" alt="Engineers reviewing marked-up plan drawings next to their laptops"
+                     class="hero-slide" decoding="async" width="1400" height="1120" aria-hidden="true">
+              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/50 via-navy-950/5 to-navy-900/10"></div>
+              <div class="hero-dots absolute bottom-4 right-4 hidden gap-1.5 sm:flex" aria-hidden="true"><span class="is-on"></span><span></span><span></span></div>
             </div>
 
             <!-- Floating status cards (illustrative) -->
-            <div class="float-a hero-chip absolute -left-3 top-6 flex origin-top-left items-center gap-3 rounded-2xl bg-white/95 p-3 pr-5 shadow-lift ring-1 ring-slate-900/5 backdrop-blur max-sm:backdrop-blur-none sm:-left-8 sm:top-10">
+            <div data-hero-chip class="float-a hero-chip absolute -left-3 top-6 flex origin-top-left items-center gap-3 rounded-2xl bg-white/95 p-3 pr-5 shadow-lift ring-1 ring-slate-900/5 backdrop-blur max-sm:backdrop-blur-none sm:-left-8 sm:top-10">
               <span class="grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-700"><i data-icon="file-check" class="h-5 w-5"></i></span>
               <div>
-                <p class="text-xs font-medium text-slate-500">Plan set delivered</p>
+                <p class="text-xs font-medium text-slate-500">Design delivered</p>
                 <p class="font-display text-[15px] font-bold text-navy-900">18 hrs 42 min</p>
               </div>
             </div>
-            <div class="float-b hero-chip absolute -right-2 bottom-24 flex origin-bottom-right items-center gap-3 rounded-2xl bg-white/95 p-3.5 pr-5 shadow-lift ring-1 ring-slate-900/5 backdrop-blur max-sm:backdrop-blur-none sm:-right-6">
+            <div data-hero-chip class="float-b hero-chip absolute -right-2 bottom-24 flex origin-bottom-right items-center gap-3 rounded-2xl bg-white/95 p-3.5 pr-5 shadow-lift ring-1 ring-slate-900/5 backdrop-blur max-sm:backdrop-blur-none sm:-right-6">
               <span class="grid h-10 w-10 place-items-center rounded-full bg-brand-700 text-white"><i data-icon="check" class="h-5 w-5"></i></span>
               <div>
-                <p class="font-display text-[15px] font-bold text-navy-900">Permit approved</p>
-                <p class="text-xs text-slate-500">City of Austin · just now</p>
+                <p class="font-display text-[15px] font-bold text-navy-900">Net metering approved</p>
+                <p class="text-xs text-slate-500">LESCO, Lahore · just now</p>
               </div>
             </div>
-            <div class="hero-chip absolute -bottom-6 left-5 flex origin-bottom-left items-center gap-3 rounded-2xl bg-navy-900 p-3 pr-5 text-white shadow-lift sm:left-10">
+            <div data-hero-chip class="hero-chip absolute -bottom-6 left-5 flex origin-bottom-left items-center gap-3 rounded-2xl bg-navy-900 p-3 pr-5 text-white shadow-lift sm:left-10">
               <div id="hero-avatars" class="flex -space-x-2"></div>
               <div>
                 <div class="flex gap-0.5 text-sun-400" role="img" aria-label="Rated 5 out of 5">
@@ -104,7 +118,19 @@
     <!-- ================================================================
          STATS BAND (numbers in data.js → stats)
          ================================================================ -->
+    <!-- ================================================================
+         CODES & COVERAGE STRIP (slow marquee; list in home.js)
+         ================================================================ -->
+    <section class="border-y border-slate-100 bg-white py-5 sm:py-6" aria-label="Codes and project types we cover">
+      <div class="mx-auto flex max-w-7xl items-center gap-6 px-5 sm:px-6 lg:px-8">
+        <p class="hidden shrink-0 text-xs font-bold uppercase tracking-[0.14em] text-slate-400 md:block">Serving every<br>major city</p>
+        <div class="marquee min-w-0 flex-1" data-marquee></div>
+      </div>
+    </section>
+
     <section class="relative isolate overflow-hidden bg-navy-900" aria-label="GreenSol by the numbers">
+      <img data-img="homeStatsTexture" data-w="1400" data-h="500" data-q="60" data-srcset sizes="100vw" alt="" loading="lazy" decoding="async" width="1400" height="500"
+           class="img-fade stats-texture absolute inset-0 -z-10 h-full w-full object-cover">
       <div class="bg-grid-dark absolute inset-0 -z-10"></div>
       <div class="dark-glow absolute inset-0 -z-10 opacity-70"></div>
       <div id="stats-grid" class="mx-auto grid max-w-7xl grid-cols-2 gap-x-3 gap-y-10 px-5 py-12 sm:gap-x-0 sm:gap-y-12 sm:px-6 sm:py-20 lg:grid-cols-4 lg:px-8" data-stagger></div>
@@ -118,7 +144,7 @@
         <div class="mx-auto max-w-2xl text-center">
           <p class="reveal eyebrow">What we do</p>
           <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight text-navy-900 sm:text-4xl lg:text-[2.75rem] lg:leading-tight">Everything to get your project approved</h2>
-          <p class="reveal mt-4 text-lg text-slate-600">One partner for design, engineering, permits and utility paperwork.</p>
+          <p class="reveal mt-4 text-lg text-slate-600">One partner for design, engineering, NOCs and DISCO paperwork.</p>
         </div>
         <div id="service-cards" class="mt-10 sm:mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger></div>
       </div>
@@ -142,45 +168,50 @@
     </section>
 
     <!-- ================================================================
-         CHECK YOUR AHJ (demo tool)
+         CHECK YOUR AREA (demo tool: city → electricity company / DISCO)
          ================================================================ -->
-    <section id="ahj" class="relative isolate overflow-hidden bg-navy-900 py-14 sm:py-24 lg:py-28">
+    <section id="check-area" class="relative isolate overflow-hidden bg-navy-900 py-14 sm:py-24 lg:py-28">
+      <img data-img="homeAhj" data-w="1600" data-h="900" data-q="70" data-srcset sizes="100vw" alt="" loading="lazy" decoding="async" width="1600" height="900"
+           class="img-fade ahj-skyline absolute inset-0 -z-10 h-full w-full object-cover">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900 via-navy-900/90 to-navy-900/70"></div>
       <div class="bg-grid-dark absolute inset-0 -z-10"></div>
       <div class="dark-glow absolute inset-0 -z-10"></div>
       <div class="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:gap-12 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <div>
           <p class="reveal eyebrow eyebrow-light">Free tool</p>
-          <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">Check your AHJ in seconds</h2>
-          <p class="reveal mt-4 max-w-lg text-lg text-slate-300">Enter a ZIP code to see the permit office, utility and what they require.</p>
+          <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">Check your area in seconds</h2>
+          <p class="reveal mt-4 max-w-lg text-lg text-slate-300">Pick or type your city to see your local electricity company (DISCO), the typical net metering approval time and the documents you need.</p>
 
-          <form id="ahj-form" class="reveal mt-8" novalidate>
+          <form id="area-form" class="reveal mt-8" novalidate>
             <div class="flex flex-col gap-3 sm:flex-row">
               <div class="relative flex-1">
-                <label for="ahj-input" class="sr-only">ZIP code or city</label>
+                <label for="area-input" class="sr-only">Your city</label>
                 <i data-icon="search" class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400"></i>
-                <input id="ahj-input" name="zip" class="input input-lg input-dark pl-12" placeholder="Enter a ZIP code, e.g. 77002" autocomplete="postal-code" enterkeyhint="search" maxlength="40">
+                <input id="area-input" name="city" list="area-cities" class="input input-lg input-dark pl-12" placeholder="Type your city, e.g. Lahore" autocomplete="address-level2" enterkeyhint="search" maxlength="40">
+                <datalist id="area-cities"></datalist>
               </div>
-              <button type="submit" class="btn btn-primary btn-lg">Check AHJ</button>
+              <button type="submit" class="btn btn-primary btn-lg">Check area</button>
             </div>
-            <p id="ahj-error" class="field-error field-error-light" role="alert"></p>
+            <p id="area-error" class="field-error field-error-light" role="alert"></p>
           </form>
 
           <div class="reveal mt-5 flex flex-wrap items-center gap-2 text-sm text-slate-400">
             <span class="mr-1">Try:</span>
-            <button type="button" data-zip="77002" class="touch-target min-h-[44px] rounded-full bg-white/5 px-3.5 font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 sm:min-h-[36px]">Houston</button>
-            <button type="button" data-zip="90012" class="touch-target min-h-[44px] rounded-full bg-white/5 px-3.5 font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 sm:min-h-[36px]">Los Angeles</button>
-            <button type="button" data-zip="85004" class="touch-target min-h-[44px] rounded-full bg-white/5 px-3.5 font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 sm:min-h-[36px]">Phoenix</button>
-            <button type="button" data-zip="33101" class="touch-target min-h-[44px] rounded-full bg-white/5 px-3.5 font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 sm:min-h-[36px]">Miami</button>
+            <button type="button" data-city="Lahore" class="touch-target min-h-[44px] rounded-full bg-white/5 px-3.5 font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 sm:min-h-[36px]">Lahore</button>
+            <button type="button" data-city="Karachi" class="touch-target min-h-[44px] rounded-full bg-white/5 px-3.5 font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 sm:min-h-[36px]">Karachi</button>
+            <button type="button" data-city="Islamabad" class="touch-target min-h-[44px] rounded-full bg-white/5 px-3.5 font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 sm:min-h-[36px]">Islamabad</button>
+            <button type="button" data-city="Faisalabad" class="touch-target min-h-[44px] rounded-full bg-white/5 px-3.5 font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 sm:min-h-[36px]">Faisalabad</button>
+            <button type="button" data-city="Peshawar" class="touch-target min-h-[44px] rounded-full bg-white/5 px-3.5 font-medium text-slate-200 ring-1 ring-white/10 transition hover:bg-white/10 sm:min-h-[36px]">Peshawar</button>
           </div>
         </div>
 
-        <div id="ahj-result" class="reveal" aria-live="polite">
+        <div id="area-result" class="reveal" aria-live="polite">
           <div class="rounded-3xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur sm:p-8">
             <div class="flex items-center gap-4">
               <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white/10 text-brand-300"><i data-icon="map-pin" class="h-6 w-6"></i></span>
               <div>
-                <p class="font-display text-lg font-bold text-white">Your AHJ details appear here</p>
-                <p class="text-sm text-slate-400">Permit office, utility, review time and stamp rules.</p>
+                <p class="font-display text-lg font-bold text-white">Your DISCO details appear here</p>
+                <p class="text-sm text-slate-400">Electricity company, approval time and documents needed.</p>
               </div>
             </div>
             <div class="mt-6 grid grid-cols-2 gap-3" aria-hidden="true">
@@ -200,18 +231,18 @@
     <section class="py-14 sm:py-24 lg:py-28">
       <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:gap-16 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
         <div class="reveal relative order-last sm:mx-auto sm:w-full sm:max-w-xl lg:order-first lg:max-w-none">
-          <div class="aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-slate-100 shadow-lift sm:aspect-[5/4] lg:aspect-[4/5]">
-            <img data-img="whyUs" data-w="1000" data-h="1250" data-srcset sizes="(min-width: 1024px) 40vw, 100vw"
-                 alt="Licensed electrician in a hard hat and safety glasses standing beside an electric meter" loading="lazy" decoding="async"
-                 class="img-fade h-full w-full object-cover" width="1000" height="1250">
+          <div class="img-wipe relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-slate-100 to-slate-200 shadow-lift sm:aspect-[5/4] lg:aspect-[4/5]">
+            <img data-img="homeWhy" data-w="1100" data-h="1100" data-q="80" data-srcset sizes="(min-width: 1024px) 40vw, 100vw"
+                 alt="Electrician in a hard hat and work gloves wiring an electric meter on site" loading="lazy" decoding="async"
+                 class="img-fade h-full w-full object-cover object-[38%_50%]" width="1100" height="1100">
           </div>
           <div class="absolute -top-5 left-4 flex items-center gap-2.5 rounded-2xl bg-navy-900 px-4 py-3 text-sm font-semibold text-white shadow-lift sm:-left-6">
-            <i data-icon="shield-check" class="h-5 w-5 text-brand-400"></i> 3-step QC on every set
+            <i data-icon="shield-check" class="h-5 w-5 text-brand-400"></i> 3-step QC on every design
           </div>
           <div class="absolute -bottom-6 right-4 w-56 rounded-2xl bg-white p-5 shadow-lift ring-1 ring-slate-900/5 sm:-right-6">
             <p class="font-display text-4xl font-extrabold tracking-tight text-navy-900" data-bind="company.approvalRate"></p>
             <p class="mt-1 text-sm text-slate-600">first-time approval rate</p>
-            <div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[98%] rounded-full bg-brand-600"></div></div>
+            <div class="mt-3 h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-full w-[98%] origin-left rounded-full bg-brand-600" data-bar></div></div>
           </div>
         </div>
         <div>
@@ -230,7 +261,8 @@
     <!-- ================================================================
          PRICING PREVIEW (prices in data.js → pricing)
          ================================================================ -->
-    <section id="pricing" class="bg-mist py-14 sm:py-24 lg:py-28">
+    <section id="pricing" class="relative isolate overflow-hidden bg-mist py-14 sm:py-24 lg:py-28">
+      <div class="bg-solar-pattern absolute inset-0 -z-10" aria-hidden="true"></div>
       <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <p class="reveal eyebrow">Pricing</p>
@@ -240,7 +272,7 @@
         <div id="pricing-preview" class="mx-auto mt-10 sm:mt-16 grid max-w-5xl items-stretch gap-6 max-lg:max-w-xl lg:grid-cols-3" data-stagger></div>
         <div class="reveal mt-10 sm:mt-14 flex flex-col items-center gap-2 text-center">
           <a href="pricing.html#calculator" class="hit link-arrow text-base">See all prices and try the cost calculator <i data-icon="arrow-right" class="h-4 w-4"></i></a>
-          <p class="text-sm text-slate-500">Volume discounts up to 20%. First residential plan set free.</p>
+          <p class="text-sm text-slate-500">Volume discounts up to 20%. First residential design free.</p>
         </div>
       </div>
     </section>
@@ -255,11 +287,11 @@
         <div class="lg:col-span-5">
           <p class="reveal eyebrow eyebrow-light">Client portal</p>
           <h2 class="reveal mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-tight">Track every project in one place</h2>
-          <p class="reveal mt-4 text-lg text-slate-300">Order, upload files and download stamped plan sets from one simple dashboard.</p>
+          <p class="reveal mt-4 text-lg text-slate-300">Order, upload files and download stamped designs from one simple dashboard.</p>
           <ul class="mt-8 space-y-5" data-stagger>
             <li class="reveal flex items-start gap-4">
               <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-brand-300"><i data-icon="cloud-upload" class="h-5 w-5"></i></span>
-              <div><p class="font-semibold text-white">Upload files in seconds</p><p class="text-base text-slate-400 sm:text-sm">Drag and drop photos, bills and roof layouts.</p></div>
+              <div><p class="font-semibold text-white">Upload files in seconds</p><p class="text-base text-slate-400 sm:text-sm">Drag and drop photos, electricity bills and roof layouts.</p></div>
             </li>
             <li class="reveal flex items-start gap-4">
               <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-brand-300"><i data-icon="activity" class="h-5 w-5"></i></span>
@@ -267,7 +299,7 @@
             </li>
             <li class="reveal flex items-start gap-4">
               <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/10 text-brand-300"><i data-icon="download" class="h-5 w-5"></i></span>
-              <div><p class="font-semibold text-white">Stamped sets, anytime</p><p class="text-base text-slate-400 sm:text-sm">Every document for every project, in one place.</p></div>
+              <div><p class="font-semibold text-white">Stamped designs, anytime</p><p class="text-base text-slate-400 sm:text-sm">Every document for every project, in one place.</p></div>
             </li>
           </ul>
           <div class="reveal mt-10 flex flex-col gap-3 sm:flex-row">
@@ -296,11 +328,11 @@
           <form id="savings-form" class="p-5 sm:p-10" novalidate>
             <div>
               <div class="flex items-end justify-between gap-4">
-                <label for="sv-bill" class="field-label mb-0">Average monthly electric bill</label>
-                <output id="sv-bill-out" for="sv-bill" class="font-display text-2xl font-bold text-navy-900">$180</output>
+                <label for="sv-bill" class="field-label mb-0">Average monthly electricity bill</label>
+                <output id="sv-bill-out" for="sv-bill" class="font-display text-2xl font-bold text-navy-900">Rs 25,000</output>
               </div>
-              <input id="sv-bill" type="range" min="50" max="600" step="10" value="180" class="range mt-2 lg:mt-5">
-              <div class="flex justify-between text-xs text-slate-500 lg:mt-2"><span>$50</span><span>$600</span></div>
+              <input id="sv-bill" type="range" min="5000" max="150000" step="1000" value="25000" class="range mt-2 lg:mt-5">
+              <div class="flex justify-between text-xs text-slate-500 lg:mt-2"><span id="sv-bill-min">Rs 5,000</span><span id="sv-bill-max">Rs 150,000</span></div>
             </div>
 
             <fieldset class="mt-9">
@@ -310,30 +342,33 @@
                 <label><input type="radio" name="sun" value="average" checked><span><i data-icon="cloud-sun" class="h-4 w-4"></i> Average</span></label>
                 <label><input type="radio" name="sun" value="high"><span><i data-icon="sun" class="h-4 w-4"></i> High</span></label>
               </div>
-              <p id="sv-sun-hint" class="field-hint">e.g. Houston, Atlanta</p>
+              <p id="sv-sun-hint" class="field-hint">e.g. Lahore, Islamabad</p>
             </fieldset>
 
             <div class="mt-9">
               <div class="flex items-end justify-between gap-4">
-                <label for="sv-rate" class="field-label mb-0">Electricity rate</label>
-                <output id="sv-rate-out" for="sv-rate" class="font-display text-lg font-bold text-navy-900">$0.17/kWh</output>
+                <label for="sv-rate" class="field-label mb-0">Electricity rate (per unit)</label>
+                <output id="sv-rate-out" for="sv-rate" class="font-display text-lg font-bold text-navy-900">Rs 65/unit</output>
               </div>
-              <input id="sv-rate" type="range" min="0.10" max="0.40" step="0.01" value="0.17" class="range mt-2 lg:mt-5">
-              <div class="flex justify-between text-xs text-slate-500 lg:mt-2"><span>$0.10</span><span>$0.40</span></div>
+              <input id="sv-rate" type="range" min="40" max="90" step="1" value="65" class="range mt-2 lg:mt-5">
+              <div class="flex justify-between text-xs text-slate-500 lg:mt-2"><span id="sv-rate-min">Rs 40</span><span id="sv-rate-max">Rs 90</span></div>
             </div>
 
             <p class="mt-9 flex gap-2.5 rounded-xl bg-slate-50 p-4 text-xs leading-relaxed text-slate-500">
               <i data-icon="info" class="h-4 w-4 shrink-0 text-slate-400"></i>
-              Estimates are for illustration only. Actual results depend on the roof, usage, incentives and local utility rates.
+              Estimates are for illustration only, assuming about Rs 115,000 per kW installed. Actual results depend on the roof, usage, net metering rates and your DISCO tariff.
             </p>
           </form>
 
           <div class="relative isolate overflow-hidden bg-gradient-to-br from-brand-700 to-brand-900 p-5 text-white sm:p-10" aria-live="polite">
+            <img data-img="homeSavings" data-w="1000" data-h="1000" data-q="75" data-srcset sizes="(min-width: 1024px) 560px, 100vw" alt="" loading="lazy" decoding="async" width="1000" height="1000"
+                 class="img-fade savings-photo absolute inset-0 -z-10 h-full w-full object-cover">
+            <div class="absolute inset-0 -z-10 bg-gradient-to-br from-brand-800/80 via-brand-800/70 to-brand-900/90"></div>
             <div class="absolute -right-24 -top-24 -z-10 h-72 w-72 rounded-full bg-sun-400/25 blur-3xl"></div>
             <div class="bg-grid-dark absolute inset-0 -z-10 opacity-60"></div>
             <p class="text-sm font-semibold uppercase tracking-wider text-brand-100">Estimated 25-year savings</p>
-            <p id="sv-total" class="mt-2 font-display text-5xl font-extrabold tracking-tight sm:text-6xl">$0</p>
-            <p class="mt-2 text-sm text-brand-100">after paying for the system (<span id="sv-cost">$0</span> estimated installed cost)</p>
+            <p id="sv-total" class="mt-2 whitespace-nowrap font-display text-[clamp(2.1rem,10vw,3rem)] font-extrabold tracking-tight sm:text-6xl lg:text-[clamp(2.75rem,4.4vw,3.75rem)]">Rs 0</p>
+            <p class="mt-2 text-sm text-brand-100">after paying for the system (<span id="sv-cost">Rs 0</span> estimated installed cost)</p>
             <dl class="mt-8 grid grid-cols-2 gap-3 max-[359px]:grid-cols-1">
               <div class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
                 <dt class="flex items-center gap-1.5 text-xs font-medium text-brand-100"><i data-icon="zap" class="h-3.5 w-3.5"></i> System size</dt>
@@ -346,9 +381,9 @@
                 <dd class="text-xs text-brand-100">simple payback</dd>
               </div>
               <div class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
-                <dt class="flex items-center gap-1.5 text-xs font-medium text-brand-100"><i data-icon="trending-up" class="h-3.5 w-3.5"></i> Year-one savings</dt>
-                <dd id="sv-year1" class="mt-1.5 font-display text-xl font-bold">$0</dd>
-                <dd class="text-xs text-brand-100">on the electric bill</dd>
+                <dt class="flex items-center gap-1.5 text-xs font-medium text-brand-100"><i data-icon="trending-up" class="h-3.5 w-3.5"></i> Savings per month</dt>
+                <dd id="sv-month" class="mt-1.5 font-display text-xl font-bold">Rs 0</dd>
+                <dd class="text-xs text-brand-100"><span id="sv-year1">Rs 0</span> per year</dd>
               </div>
               <div class="rounded-2xl bg-white/10 p-4 ring-1 ring-white/15">
                 <dt class="flex items-center gap-1.5 text-xs font-medium text-brand-100"><i data-icon="leaf" class="h-3.5 w-3.5"></i> CO₂ avoided</dt>
@@ -365,7 +400,10 @@
     <!-- ================================================================
          TESTIMONIALS (data.js → testimonials)
          ================================================================ -->
-    <section class="bg-mist py-14 sm:py-24 lg:py-28">
+    <section class="relative isolate overflow-hidden bg-mist py-14 sm:py-24 lg:py-28">
+      <img data-img="homeTestimonials" data-w="1600" data-h="900" data-q="60" data-srcset sizes="100vw" alt="" loading="lazy" decoding="async" width="1600" height="900"
+           class="img-fade testimonials-photo absolute inset-0 -z-10 h-full w-full object-cover">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-mist via-mist/80 to-mist"></div>
       <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div class="mx-auto max-w-2xl text-center">
           <p class="reveal eyebrow">Testimonials</p>
@@ -394,7 +432,7 @@
     </section>
 
     <!-- FINAL CTA (rendered by main.js) -->
-    <div data-cta-band></div>
+    <div data-cta-band data-bg="homeCta"></div>
   </main>
 
   <div id="site-footer"></div>

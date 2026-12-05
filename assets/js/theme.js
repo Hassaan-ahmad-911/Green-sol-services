@@ -36,7 +36,14 @@ tailwind.config = {
   },
 };
 
-/* Safety net: always reveal the page, even if a script fails to load. */
+/* Scripts are running: CSS may now hide content that JS will animate in.
+   Without JavaScript nothing is hidden (see .js rules in styles.css). */
+document.documentElement.classList.add('js');
+
+/* Safety net: always reveal the page, even if a script fails to load.
+   If the main script never started, drop the .js class so scroll-reveal
+   content isn't left invisible. */
 setTimeout(function () {
+  if (!window.GS) document.documentElement.classList.remove('js');
   if (document.body) document.body.classList.add('is-ready');
 }, 2500);

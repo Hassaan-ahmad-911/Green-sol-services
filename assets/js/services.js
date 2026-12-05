@@ -54,8 +54,8 @@
               </li>`).join('')}
             </ul>
             <div class="mt-8 flex flex-wrap items-center gap-2.5 border-t border-slate-200/80 pt-7">
-              <span class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-navy-900 ring-1 ring-slate-200">${icon('dollar', 'h-4 w-4 text-brand-700')} From ${money(s.priceFrom)} <span class="font-normal text-slate-500">${s.priceUnit}</span></span>
-              <span class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-navy-900 ring-1 ring-slate-200">${icon('map', 'h-4 w-4 text-brand-700')} All 50 states</span>
+              <span class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-navy-900 ring-1 ring-slate-200">${icon('banknote', 'h-4 w-4 text-brand-700')} From ${money(s.priceFrom)} <span class="font-normal text-slate-500">${s.priceUnit}</span></span>
+              <span class="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-sm font-semibold text-navy-900 ring-1 ring-slate-200">${icon('map', 'h-4 w-4 text-brand-700')} ${D.stats[3].value}+ cities in Pakistan</span>
             </div>
             <div class="mt-8 flex flex-col gap-3 sm:flex-row">
               <a href="quote.html?service=${s.quoteKey}" class="btn btn-primary">Order now ${icon('arrow-right', 'arrow h-4 w-4')}</a>

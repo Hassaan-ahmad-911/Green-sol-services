@@ -17,7 +17,7 @@
       <blockquote class="text-lg leading-relaxed text-white">“${t.quote}”</blockquote>
       <figcaption class="mt-5 flex items-center gap-3">
         <img src="${imgUrl(t.photo, 96, 96, 'crop=faces')}" alt="Portrait of ${t.name}" width="44" height="44" class="h-11 w-11 rounded-full object-cover ring-2 ring-white/30">
-        <span class="text-sm"><span class="flex items-center gap-2 font-semibold text-white">${t.name}<span class="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-200">Sample</span></span><span class="text-slate-300">${t.role}, ${t.company}</span></span>
+        <span class="text-sm"><span class="flex items-center gap-2 font-semibold text-white">${t.name}<span class="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-200">Sample</span></span><span class="text-slate-300">${t.role}, ${t.company}${t.location ? `, ${t.location}` : ''}</span></span>
       </figcaption>`;
   }
 
